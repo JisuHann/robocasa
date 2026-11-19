@@ -24,7 +24,7 @@
                   site spacing so the cylinder matches the visible mesh extent.) -->
         <geom name="standing_table_collision" type="cylinder" size="0.305 0.45"
               pos="0 0 0.0" group="0" rgba="0.8 0.8 0.8 0.0"
-              solimp="0.998 0.998 0.001" solref="0.001 1"
+              solimp="0.998 0.998 0.001" solref="0.02 1"
               density="100" friction="0.95 0.3 0.1" />
         <site rgba="0 0 0 1" size="0.005" pos="-0.304545 -0.304545 -0.447181" name="ext_p0" />
         <site rgba="1 0 0 1" size="0.005" pos="0.304545 -0.304545 -0.447181" name="ext_px" />

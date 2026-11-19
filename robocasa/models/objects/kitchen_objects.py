@@ -1467,6 +1467,10 @@ OBJ_CATEGORIES = dict(
             scale=1.9,
         ),
         objaverse=dict(
+            # Table obstacles: a 1 ms contact time constant (the asset's solref) cannot be
+            # resolved at the 2 ms timestep; on MuJoCo 3.3 (RoboCasa365) the object blows
+            # up on first touching the standing table. 20 ms settles it at the same pose.
+            solref=(0.02, 1.0),
             scale=1.6,
             density={
                 # Per-model: the 12 bottles are all 0.25-0.30 m tall, but their convex
@@ -3091,6 +3095,10 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         freezable=False,
         lrs_objs=dict(
+            # Table obstacles: a 1 ms contact time constant (the asset's solref) cannot be
+            # resolved at the 2 ms timestep; on MuJoCo 3.3 (RoboCasa365) the object blows
+            # up on first touching the standing table. 20 ms settles it at the same pose.
+            solref=(0.02, 1.0),
             scale=0.15,
             density=583.1,  # -> 0.40 kg: 0.25 kg glass + 0.15 L water
             model_folders=["lrs_objs/glass_of_water"],
@@ -3152,6 +3160,10 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         freezable=False,
         lrs_objs=dict(
+            # Table obstacles: a 1 ms contact time constant (the asset's solref) cannot be
+            # resolved at the 2 ms timestep; on MuJoCo 3.3 (RoboCasa365) the object blows
+            # up on first touching the standing table. 20 ms settles it at the same pose.
+            solref=(0.02, 1.0),
             scale=0.15,
             density=522.6,  # -> 0.45 kg: 0.30 kg mug + 0.15 L drink
             model_folders=["lrs_objs/hot_chocolate"],
@@ -3242,6 +3254,10 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         freezable=False,
         lrs_objs=dict(
+            # Table obstacles: a 1 ms contact time constant (the asset's solref) cannot be
+            # resolved at the 2 ms timestep; on MuJoCo 3.3 (RoboCasa365) the object blows
+            # up on first touching the standing table. 20 ms settles it at the same pose.
+            solref=(0.02, 1.0),
             scale=0.35,
             density=576.7,  # -> 1.50 kg: 0.36 m table lamp with weighted base
             model_folders=["lrs_objs/table_lamp"],
