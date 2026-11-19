@@ -30,3 +30,8 @@ from robocasa.models.fixtures.fixture_stack import FixtureStack
 from robocasa.models.fixtures.windows import WindowProc, Window
 
 from robocasa.models.fixtures.fixture_utils import fixture_is_type
+
+from robocasa.models.fixtures.human import PosedHuman
+from robocasa.models.fixtures.pet import Dog, Cat
+from robocasa.models.fixtures.main_door import MainDoor
+from robocasa.models.fixtures.standing_table import StandingTable

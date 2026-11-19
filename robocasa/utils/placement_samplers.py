@@ -1,6 +1,7 @@
 import collections
 import random
 from copy import copy
+from tqdm import tqdm
 
 import numpy as np
 from robosuite.models.objects import MujocoObject
@@ -409,7 +410,14 @@ class UniformRandomSampler(ObjectPositionSampler):
                     return True
                 return False
 
-            for i in range(5000):  # 5000 retries
+            pbar = None
+            max_iter = 5000
+            location_valid = False  # Initialize before the loop
+            for i in range(max_iter):  # 5000 retries
+                if i == 1000:
+                    pbar = tqdm(total=max_iter, desc=f"Placing {obj.name}", initial=1000)
+                elif pbar is not None:
+                    pbar.update(1)
                 # sample object coordinates
                 relative_x = self._sample_x(obj_size)
                 relative_y = self._sample_y(obj_size)
@@ -485,10 +493,12 @@ class UniformRandomSampler(ObjectPositionSampler):
                     placed_objects[obj.name] = (pos, quat, obj)
                     success = True
                     break
-
+                
             if not success:
                 raise PlacementError(f"Cannot place all objects, failed for {obj.name}")
 
+        if pbar is not None:
+            pbar.close()
         return placed_objects
 
 

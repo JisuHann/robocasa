@@ -116,6 +116,8 @@ def fixture_is_type(fixture, fixture_type):
         return isinstance(fixture, Drawer)
     elif fixture_type == FixtureType.WINDOW:
         return isinstance(fixture, Window)
+    elif fixture_type == FixtureType.POSED_HUMAN:
+        return isinstance(fixture, PosedHuman)
     else:
         raise ValueError
 

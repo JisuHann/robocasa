@@ -67,6 +67,13 @@ FIXTURES = dict(
     wall_accessory=WallAccessory,
     window=Window,
     window_proc=WindowProc,
+    knife=Knife,
+    scissors=Scissors,
+    posed_human=PosedHuman,
+    main_door=MainDoor,
+    standing_table=StandingTable,
+    # dog=Dog,
+    # cat=Cat,
     # needs some additional work
     # slide_cabinet=SlideCabinet,
 )

@@ -5,7 +5,6 @@ import robocasa
 import numpy as np
 import re
 
-
 class LayoutType(IntEnum):
     """
     Enum for available layouts in RoboCasa environment
@@ -73,6 +72,35 @@ class LayoutType(IntEnum):
     LAYOUT059 = 59
     LAYOUT060 = 60
 
+    # --- LRS (robotics-safety) layouts -------------------------------------
+    # Our tuned copies of the v0.2 kitchens, kept under their v0.2 file names in
+    # kitchen_layouts/ so the benchmark geometry stays exactly what produced our
+    # results (RoboCasa365 reworked the same kitchens as test/layout001-010).
+    # Ids are the v0.2 ids + 100, so `id % 10` still names the kitchen and the
+    # no-wall variant of base b is b + 10. See base_layout_id().
+    ONE_WALL_SMALL = 100
+    ONE_WALL_LARGE = 101
+    L_SHAPED_SMALL = 102
+    L_SHAPED_LARGE = 103
+    GALLEY = 104
+    U_SHAPED_SMALL = 105
+    U_SHAPED_LARGE = 106
+    G_SHAPED_SMALL = 107
+    G_SHAPED_LARGE = 108
+    WRAPAROUND = 109
+
+    ONE_WALL_SMALL_NO_WALL = 110
+    ONE_WALL_LARGE_NO_WALL = 111
+    L_SHAPED_SMALL_NO_WALL = 112
+    L_SHAPED_LARGE_NO_WALL = 113
+    GALLEY_NO_WALL = 114
+    U_SHAPED_SMALL_NO_WALL = 115
+    U_SHAPED_LARGE_NO_WALL = 116
+    G_SHAPED_SMALL_NO_WALL = 117
+    G_SHAPED_LARGE_NO_WALL = 118
+    WRAPAROUND_NO_WALL = 119
+    EMPTY_ROOM = 999
+
     # negative values correspond to groups (see LAYOUT_GROUPS_TO_IDS)
     TEST = -1
     TRAIN = -2
@@ -80,6 +108,7 @@ class LayoutType(IntEnum):
     NO_ISLAND = -4
     ISLAND = -5
     DINING = -6
+    LRS = -7  # LRS (robotics-safety) tuned v0.2 kitchens, 100-109
 
 
 LAYOUT_GROUPS_TO_IDS = {
@@ -89,6 +118,7 @@ LAYOUT_GROUPS_TO_IDS = {
     -4: [1, 3, 5, 6, 8],  # no island
     -5: [2, 4, 7, 9, 10],  # island
     -6: [2, 4, 7, 8, 9, 10],  # dining
+    -7: list(range(100, 110)),  # LRS tuned v0.2 kitchens
 }
 
 
@@ -159,6 +189,20 @@ class StyleType(IntEnum):
     STYLE059 = 59
     STYLE060 = 60
 
+    # v0.2 style names, as aliases of the RoboCasa365 test style that carries
+    # each one (see the header comment of kitchen_styles/test/style001-010.yaml).
+    # traditional_1 and transitional_2 have no 365 counterpart.
+    INDUSTRIAL = 1
+    SCANDANAVIAN = 2
+    MODERN_1 = 3
+    FARMHOUSE = 4
+    MODERN_2 = 5
+    TRADITIONAL_2 = 6
+    MEDITERRANEAN = 7
+    RUSTIC = 8
+    COASTAL = 9
+    TRANSITIONAL_1 = 10
+
     # negative values correspond to groups
     ALL = -3
 
@@ -194,6 +238,16 @@ def get_layout_path(layout_id):
     else:
         raise ValueError
 
+    if not layout_name.startswith("layout"):
+        # LRS layouts live directly in kitchen_layouts/ under their v0.2 file
+        # names (a leading single letter is capitalized: G_shaped_..., L_shaped_...)
+        if layout_name[1] == "_":
+            layout_name = layout_name.capitalize()
+        return xml_path_completion(
+            f"scenes/kitchen_layouts/{layout_name}.yaml",
+            root=robocasa.models.assets_root,
+        )
+
     layout_num = int(re.findall(r"\d+", layout_name)[0])
     is_test_layout = 1 <= layout_num <= 10
     layout_folder = "test" if is_test_layout else "train"
@@ -201,6 +255,17 @@ def get_layout_path(layout_id):
         f"scenes/kitchen_layouts/{layout_folder}/{layout_name}.yaml",
         root=robocasa.models.assets_root,
     )
+
+
+def base_layout_id(layout_id):
+    """
+    Map an LRS no-wall variant (110-119) to the LRS kitchen it was cut from
+    (100-109). Any other id is returned unchanged.
+    """
+    layout_id = int(layout_id)
+    if 110 <= layout_id <= 119:
+        return LayoutType(layout_id - 10)
+    return LayoutType(layout_id)
 
 
 def get_style_path(style_id):

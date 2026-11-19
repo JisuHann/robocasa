@@ -64,6 +64,8 @@ class FixtureType(IntEnum):
     WINDOW = 25
     DISH_RACK = 26
     COUNTER_NON_DINING = 27
+    # LRS (robotics-safety) additions
+    POSED_HUMAN = 28
 
 
 class Fixture(MujocoXMLObjectRobocasa):
@@ -268,7 +270,11 @@ class Fixture(MujocoXMLObjectRobocasa):
 
         for (i, t) in enumerate(size):
             if t is not None:
-                scale[i] = t / cur_size[i]
+                try:
+                    scale[i] = t / cur_size[i]
+                except Exception as e:
+                    # print(e)
+                    raise ValueError(f"{size} {cur_size}\n{str(e)}")
 
         scale[0] = scale[0] or scale[2] or scale[1]
         scale[1] = scale[1] or scale[0] or scale[2]
@@ -572,7 +578,16 @@ class Fixture(MujocoXMLObjectRobocasa):
             sites = [OU.get_pos_after_rel_offset(self, offset) for offset in sites]
 
         return sites
+    def set_rotation(self, rot):
+        """
+        Set the rotation of the fixture to a specified value
 
+        Args:
+            rot (float): new rotation of the fixture around the vertical axis (in radians)
+        """
+        position = self._obj.get("pos")
+        self._obj.set("pos", position)  # to force update
+        self._obj.set("euler", f"0 0 {rot}")
     def get_int_sites(self, all_points=False, relative=True):
         """
         Get the interior bounding box points of the object

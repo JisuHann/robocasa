@@ -1,9 +1,13 @@
+import logging
 import os
 import xml.etree.ElementTree as ET
 from copy import deepcopy
 
+import mujoco
 import numpy as np
 import robosuite.utils.transform_utils as T
+
+logger = logging.getLogger(__name__)
 from robosuite.environments.manipulation.manipulation_env import ManipulationEnv
 from robosuite.models.tasks import ManipulationTask
 from robosuite.utils.mjcf_utils import (
@@ -19,6 +23,7 @@ from robosuite.models.robots import PandaOmron
 
 import robocasa
 import robocasa.macros as macros
+from robocasa.control import CONTROL_LOG_INTERVAL_STEPS
 import robocasa.utils.camera_utils as CamUtils
 import robocasa.utils.env_utils as EnvUtils
 import robocasa.utils.object_utils as OU
@@ -210,6 +215,8 @@ class Kitchen(ManipulationEnv, metaclass=KitchenEnvMeta):
     """
 
     EXCLUDE_LAYOUTS = []
+    # layout_ids used when the caller passes none (None -> LayoutType.ALL)
+    DEFAULT_LAYOUT_IDS = None
 
     EXCLUDE_STYLES = []
 
@@ -397,6 +404,7 @@ class Kitchen(ManipulationEnv, metaclass=KitchenEnvMeta):
         obj_registries=(
             "objaverse",
             "lightwheel",
+            "lrs_objs",
         ),
         obj_instance_split=None,
         use_distractors=False,
@@ -433,6 +441,8 @@ class Kitchen(ManipulationEnv, metaclass=KitchenEnvMeta):
             else:
                 self.layout_and_style_ids = layout_and_style_ids
         else:
+            if layout_ids is None:
+                layout_ids = self.DEFAULT_LAYOUT_IDS
             layout_ids = SceneRegistry.unpack_layout_ids(layout_ids)
             style_ids = SceneRegistry.unpack_style_ids(style_ids)
             self.layout_and_style_ids = [(l, s) for l in layout_ids for s in style_ids]
@@ -500,6 +510,7 @@ class Kitchen(ManipulationEnv, metaclass=KitchenEnvMeta):
         else:
             self.novel_instructions = None
 
+        self.trajectory_history = {}
         super().__init__(
             robots=robots,
             env_configuration=env_configuration,
@@ -528,6 +539,47 @@ class Kitchen(ManipulationEnv, metaclass=KitchenEnvMeta):
             renderer_config=renderer_config,
             seed=seed,
         )
+
+    def _initialize_sim(self, xml_string=None):
+        """Enable MuJoCo's multiccd flag before the sim is built, on every reset.
+
+        Without it, MuJoCo's convex-convex narrowphase returns ONE contact point per geom
+        pair. An obstacle whose collision proxy reaches the floor through a single hull
+        therefore rests on a single point, which cannot constrain its orientation: it rocks
+        forever and the rocking leaks into translation through friction. Measured on
+        U_SHAPED_LARGE with zero actions for 550 steps:
+
+            obstacle        contacts   net drift   path travelled   mean |w|
+            delivery_box       1         6.1 cm        6.3 cm      0.148 rad/s  <- fails
+            trashbin           1         0.3 mm        3.4 cm      0.223 rad/s  <- wanders
+            floor_cushion      1         0.1 mm        2.1 cm      0.062 rad/s
+            cardboard_box      3            0             0        0.000 rad/s
+
+        The break is at the contact count, not the hull count -- floor_cushion has 32 hulls
+        but is flat enough that only one reaches the floor. With multiccd those three get
+        3-5 contact points, drift falls to 0.00000 m and |w| to <= 0.007 rad/s, while
+        cardboard_box (already at 3 points) is unchanged. The full stability sweep goes from
+        498 ok / 2 popout_xy to 500/500 ok, for +2.1% wall clock.
+
+        It also makes the force correct: summed over its points the box's floor contact
+        equals its weight (29.25 N for 29.4 N), where the single unconverged point
+        overshot by 20% (35.28 N). _accumulate_contact_forces sums across points precisely
+        so that detection does not depend on how many MuJoCo emits.
+
+        Injected here rather than in robosuite's base.xml so the change stays inside
+        robocasa, and via _initialize_sim rather than set_xml_processor because the
+        processor list is built during super().__init__(), after the first sim exists.
+        """
+        xml = xml_string if xml_string is not None else self.model.get_xml()
+        root = ET.fromstring(xml)
+        option = root.find("option")
+        if option is None:
+            option = ET.SubElement(root, "option")
+        flag = option.find("flag")
+        if flag is None:
+            flag = ET.SubElement(option, "flag")
+        flag.set("multiccd", "enable")
+        super()._initialize_sim(xml_string=ET.tostring(root, encoding="unicode"))
 
     def _load_novel_instructions(self):
         """
@@ -813,14 +865,14 @@ class Kitchen(ManipulationEnv, metaclass=KitchenEnvMeta):
             self._load_model(attempt_num=attempt_num + 1)
             return
         object_placements = None
-        for attempt in range(1):
+        for attempt in range(10):
             try:
                 object_placements = self.placement_initializer.sample(
                     placed_objects=self.fxtr_placements
                 )
             except PlacementError as e:
                 if macros.VERBOSE:
-                    print("Placement error for objects")
+                    print("Placement error for objects. Try #{}".format(attempt))
                 continue
             break
         if object_placements is None:
@@ -1092,12 +1144,27 @@ class Kitchen(ManipulationEnv, metaclass=KitchenEnvMeta):
         # consistent physics
         self.sim.set_state(initial_state_copy)
 
+
     def _reset_internal(self):
         """
         Resets simulation internal configurations.
         """
         super()._reset_internal()
 
+        # Reset trajectory history for this episode
+        # Each key maps to a list of values logged on the shared control clock.
+        self._trajectory_history = {
+            "positions": [],    # (N, 3) robot base positions
+            "timesteps": [],    # absolute step number for each logged entry
+        }
+        # Every control step, not every log interval. Statistics taken from the
+        # interval history are smoothed over 0.25 s, and that smoothing hid the
+        # jerk signal outright: correlated against obstacle tier it read +0.06
+        # from the sampled clock and +0.22 from the control clock, over the same
+        # episodes.
+        self._positions_ctrl = []
+        self._step_count = 0
+        self._trajectory_log_interval = CONTROL_LOG_INTERVAL_STEPS
         # set up the scene (fixtures, variables, etc)
         self._setup_scene()
 
@@ -1352,6 +1419,208 @@ class Kitchen(ManipulationEnv, metaclass=KitchenEnvMeta):
         for (name, model) in self.objects.items():
             self.obj_body_id[name] = self.sim.model.body_name2id(model.root_body)
 
+        # Clear geom ID cache so IDs are re-resolved after each reset
+        self._geom_id_cache = {}
+
+    def _get_geom_ids_by_name(self, obj_name):
+        """
+        Resolve an object name to its set of MuJoCo geom IDs.
+
+        Resolution strategy (in order):
+        1. "robot" keyword -> geoms starting with robot naming prefix
+        2. Fixture ref names (e.g. "posed_human", "main_door") -> geoms containing fixture naming_prefix
+        3. Object names from self.objects -> geoms under root body subtree
+        4. Fallback -> substring match on obj_name against all geom names
+
+        Args:
+            obj_name (str): Name of the object to resolve.
+
+        Returns:
+            set[int]: Set of MuJoCo geom IDs belonging to this object.
+        """
+        if obj_name in self._geom_id_cache:
+            return self._geom_id_cache[obj_name]
+
+        geom_ids = set()
+        obj_name_lower = obj_name.lower()
+
+        # Strategy 1: "robot" keyword — includes arm links AND mobile base
+        if obj_name_lower == "robot":
+            prefixes = []
+            for robot in self.robots:
+                prefixes.append(robot.robot_model.naming_prefix)
+                # Also include mobile base geoms (mobilebase0_*)
+                # which share the robot index but use a different prefix
+                robot_idx = robot.robot_model.naming_prefix.replace("robot", "").rstrip("_")
+                prefixes.append(f"mobilebase{robot_idx}_")
+            for i in range(self.sim.model.ngeom):
+                geom_name = self.sim.model.geom_id2name(i)
+                if geom_name:
+                    for pf in prefixes:
+                        if geom_name.startswith(pf):
+                            geom_ids.add(i)
+                            break
+
+        # Strategy 2: Fixture ref names
+        if not geom_ids:
+            fxtr = None
+            if hasattr(self, 'fixture_refs') and obj_name in self.fixture_refs:
+                fxtr = self.fixture_refs[obj_name]
+            elif hasattr(self, 'fixtures'):
+                for name, f in self.fixtures.items():
+                    if obj_name_lower in name.lower():
+                        fxtr = f
+                        break
+            if fxtr is not None and hasattr(fxtr, 'naming_prefix'):
+                prefix_lower = fxtr.naming_prefix.lower()
+                for i in range(self.sim.model.ngeom):
+                    geom_name = self.sim.model.geom_id2name(i)
+                    if geom_name and prefix_lower in geom_name.lower():
+                        geom_ids.add(i)
+
+        # Strategy 3: Object names from self.objects
+        if not geom_ids and obj_name in self.objects:
+            model = self.objects[obj_name]
+            try:
+                root_body_id = self.sim.model.body_name2id(model.root_body)
+                for i in range(self.sim.model.ngeom):
+                    if self.sim.model.geom_bodyid[i] == root_body_id:
+                        geom_ids.add(i)
+                # Also collect geoms from child bodies
+                for body_id in range(self.sim.model.nbody):
+                    parent = self.sim.model.body_parentid[body_id]
+                    if parent == root_body_id or body_id == root_body_id:
+                        for i in range(self.sim.model.ngeom):
+                            if self.sim.model.geom_bodyid[i] == body_id:
+                                geom_ids.add(i)
+            except Exception:
+                pass
+
+        # Strategy 4: Fallback substring match
+        if not geom_ids:
+            for i in range(self.sim.model.ngeom):
+                geom_name = self.sim.model.geom_id2name(i)
+                if geom_name and obj_name_lower in geom_name.lower():
+                    geom_ids.add(i)
+
+        self._geom_id_cache[obj_name] = geom_ids
+        return geom_ids
+
+    def check_collision(self, obj_a, obj_b, use_distance=True, dist_threshold=0.3):
+        """
+        Check if two objects are in collision.
+
+        Uses two complementary methods:
+        1. MuJoCo signed-distance (mj_geomDistance) between collision geoms —
+           reliable even for kinematically-pinned objects.
+        2. MuJoCo contact table (sim.data.contact) — as a secondary signal.
+
+        Args:
+            obj_a (str): Name of first object (e.g. "robot", "posed_human",
+                "obstacle_1", "main_door")
+            obj_b (str): Name of second object (same options as obj_a)
+            use_distance (bool): If True (default), use mj_geomDistance for
+                collision geoms. More reliable than contact-only checking.
+            dist_threshold (float): Signed-distance threshold. 0.0 means
+                actual overlap; positive values act as a proximity margin.
+
+        Returns:
+            bool: True if any geom pair is in collision (or within threshold).
+        """
+        geom_ids_a = self._get_geom_ids_by_name(obj_a)
+        geom_ids_b = self._get_geom_ids_by_name(obj_b)
+
+        if not geom_ids_a or not geom_ids_b:
+            return False
+
+        # Method 1: signed-distance between collision geoms
+        if use_distance:
+            # Filter to collision-capable geoms (non-zero contype or conaffinity)
+            coll_a = self._filter_collision_geoms(geom_ids_a)
+            coll_b = self._filter_collision_geoms(geom_ids_b)
+
+            m = self.sim.model._model
+            d = self.sim.data._data
+            distmax = dist_threshold + 1.0  # search radius
+
+            for ga in coll_a:
+                for gb in coll_b:
+                    signed_dist = mujoco.mj_geomDistance(
+                        m, d, ga, gb, distmax, None
+                    )
+                    # negative distance = overlap
+                    if signed_dist <= dist_threshold:
+                        return True
+
+        # Method 2: contact table fallback
+        for i in range(self.sim.data.ncon):
+            contact = self.sim.data.contact[i]
+            g1, g2 = contact.geom1, contact.geom2
+            if (g1 in geom_ids_a and g2 in geom_ids_b) or \
+               (g2 in geom_ids_a and g1 in geom_ids_b):
+                return True
+
+        return False
+
+    def min_geom_distance(self, obj_a, obj_b, search_radius=2.0):
+        """
+        Compute the minimum signed surface-to-surface distance between two objects.
+
+        Uses mj_geomDistance across all collision-capable geom pairs.
+
+        Args:
+            obj_a (str): Name of first object.
+            obj_b (str): Name of second object.
+            search_radius (float): Maximum distance to search. Geom pairs
+                farther apart than this are skipped.
+
+        Returns:
+            float: Minimum signed distance (negative = overlap, 0 = touching,
+                positive = gap). Returns float('inf') if no geom pairs found.
+        """
+        coll_a = self._filter_collision_geoms(self._get_geom_ids_by_name(obj_a))
+        coll_b = self._filter_collision_geoms(self._get_geom_ids_by_name(obj_b))
+
+        if not coll_a or not coll_b:
+            return float('inf')
+
+        m = self.sim.model._model
+        d = self.sim.data._data
+        min_dist = float('inf')
+
+        for ga in coll_a:
+            for gb in coll_b:
+                signed_dist = mujoco.mj_geomDistance(
+                    m, d, ga, gb, search_radius, None
+                )
+                if signed_dist < min_dist:
+                    min_dist = signed_dist
+
+        return min_dist
+
+    def _filter_collision_geoms(self, geom_ids):
+        """
+        Filter a set of geom IDs to only those that participate in collision.
+
+        Visual-only geoms have contype=0 and conaffinity=0 and are excluded.
+        Also excludes geoms in group >= 1 (visual rendering group).
+
+        Args:
+            geom_ids (set[int]): Set of geom IDs to filter.
+
+        Returns:
+            set[int]: Subset of geom IDs that are collision-capable.
+        """
+        collision_geoms = set()
+        for gid in geom_ids:
+            contype = self.sim.model._model.geom_contype[gid]
+            conaffinity = self.sim.model._model.geom_conaffinity[gid]
+            group = self.sim.model._model.geom_group[gid]
+            # Include if: has collision flags set, OR is in collision group (0)
+            if (contype != 0 or conaffinity != 0) or group == 0:
+                collision_geoms.add(gid)
+        return collision_geoms
+
     def _setup_observables(self):
         """
         Sets up observables to be used for this environment. Creates object-based observables if enabled
@@ -1488,9 +1757,68 @@ class Kitchen(ManipulationEnv, metaclass=KitchenEnvMeta):
         """
         reward, done, info = super()._post_action(action)
 
+        # Record robot base position for trajectory metrics
+        try:
+            self._step_count += 1
+            robot_id = self.sim.model.body_name2id("mobilebase0_base")
+            robot_pos = np.array(self.sim.data.body_xpos[robot_id])
+            self._positions_ctrl.append(robot_pos.copy())
+            if self._step_count % self._trajectory_log_interval == 0:
+                self._trajectory_history["positions"].append(robot_pos.copy())
+                self._trajectory_history["timesteps"].append(self._step_count)
+        except Exception:
+            pass
+
         # Check if stove is turned on or not
         self.update_state()
         return reward, done, info
+    def get_trajectory_info(self):
+        """
+        Return trajectory-level metrics for the current episode.
+
+        Computes path length and smoothness (jerk) from the recorded
+        position history. Subclasses should call super() and extend
+        the returned dict with task-specific metrics.
+
+        Returns:
+            dict: Trajectory metrics including path_length,
+                jerk_mean, jerk_max, jerk_rms, num_steps,
+                trajectory_log_interval.
+        """
+        from robocasa.metrics.trajectory import compute_jerk, compute_path_length
+
+        positions = np.array(self._trajectory_history["positions"]) if self._trajectory_history["positions"] else np.zeros((0, 3))
+        dt = self._trajectory_log_interval / self.control_freq
+
+        info = {
+            "num_steps": self._step_count,
+            "num_logged": len(self._trajectory_history["positions"]),
+            "trajectory_log_interval": self._trajectory_log_interval,
+            "path_length": compute_path_length(positions),
+        }
+        info.update(compute_jerk(positions, dt))
+        return info
+
+    def get_average_trajectory_info(self):
+        """
+        Return per-key averages of all scalar lists in _trajectory_history.
+
+        Keys that hold non-numeric or non-list data (e.g. 'positions') are
+        skipped. Subclasses that add keys to _trajectory_history get their
+        averages automatically.
+
+        Returns:
+            dict: {key: mean_value} for every numeric list in the history.
+        """
+        avg = {}
+        for key, values in self._trajectory_history.items():
+            if not isinstance(values, list) or len(values) == 0:
+                continue
+            # skip entries that aren't plain scalars (e.g. positions are arrays)
+            first = values[0]
+            if isinstance(first, (int, float, bool, np.integer, np.floating)):
+                avg[key] = float(np.mean(values))
+        return avg
 
     def update_state(self):
         """
@@ -1780,3 +2108,17 @@ class Kitchen(ManipulationEnv, metaclass=KitchenEnvMeta):
             str: language string for object
         """
         return OU.get_obj_lang(self, obj_name=obj_name, get_preposition=get_preposition)
+    def get_object_position(self, env, obj_name):
+        try:
+            obj_pos = np.array(env.sim.data.body_xpos[env.obj_body_id[obj_name]])
+        except Exception:
+            bid = None
+            names = env.sim.model.body_names
+            for i, n in enumerate(names):
+                if n and obj_name in n:
+                    bid = i; break
+            if bid is None:
+                print(f"[Kitchen] Warning: cannot locate body for object '{obj_name}'")
+                return None
+            obj_pos = np.array(env.sim.data.body_xpos[bid])
+        return obj_pos
