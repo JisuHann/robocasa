@@ -122,6 +122,11 @@ class ObjCat:
             if not os.path.exists(cat_path):
                 # skip if the asset path folder does not exist
                 continue
+            # LRS objects keep model.xml directly in the category folder
+            # (lrs_objs/dog/model.xml); v0.2 found it by walking the tree.
+            if not self.is_auxiliary_obj and "model.xml" in os.listdir(cat_path):
+                cat_mjcf_paths.append(os.path.join(cat_path, "model.xml"))
+                continue
             for model_name in os.listdir(cat_path):
                 model_dir = os.path.join(cat_path, model_name)
                 if not os.path.isdir(model_dir):

@@ -227,6 +227,8 @@ main_group:
         # inner_size term in intra_offset so the mean of the original
         # [1.0, 0.52] region is preserved.
         size: [0.0, 0.0]
+        # fixed placement: a zero-size region cannot be shrunk by the object's footprint (RoboCasa365 does that by default)
+        ensure_object_boundary_in_range: false
         pos: [null, 1.8]
         offset: [0, -0.468, 0]
         rotation: [0, 0]
@@ -469,7 +471,7 @@ left_group:
     #     margin: 0.0
 
     - name: utensil_holder
-      type: utensil_holder
+      type: utensil_rack
 
       placement:
         fixture: counter_2_left_group

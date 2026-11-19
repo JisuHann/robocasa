@@ -344,7 +344,7 @@ main_group:
       type: paper_towel
 
       placement:
-        fixture: counter_2
+        fixture: counter_2_main_group
         sample_region_kwargs:
           ref: shelves
         size: [1.0, 0.40]
@@ -355,13 +355,15 @@ main_group:
       type: coffee_machine
 
       placement:
-        fixture: counter_3
+        fixture: counter_3_main_group
         sample_region_kwargs:
           ref: cab_3
         # Fixed placement: size=[0,0] removes sampling. offset compensates the
         # inner_size term in intra_offset so the mean of the original
         # [1.0, 0.52] region is preserved.
         size: [0.0, 0.0]
+        # fixed placement: a zero-size region cannot be shrunk by the object's footprint (RoboCasa365 does that by default)
+        ensure_object_boundary_in_range: false
         pos: [null, 1.8]
         offset: [0, -0.468, 0]
         rotation: [0, 0]
@@ -469,7 +471,7 @@ island_group:
       type: knife_block
 
       placement:
-        fixture: island_counter
+        fixture: island_counter_island_group
         sample_region_kwargs:
           ref: island_cab_left_island_group_1
         size: [0.40, 0.40]

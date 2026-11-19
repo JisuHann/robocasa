@@ -218,7 +218,7 @@ main_group:
   #       rotation: [0, 0]
 
   #   - name: utensil_holder
-  #     type: utensil_holder
+  #     type: utensil_rack
 
   #     placement:
   #       fixture: counter_main
@@ -399,7 +399,7 @@ left_group:
       type: coffee_machine
 
       placement:
-        fixture: counter_1_left
+        fixture: counter_1_left_left_group
         sample_region_kwargs:
           ref: sink
           loc: right

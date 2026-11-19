@@ -10,6 +10,8 @@
       <site rgba="0 0 0 0" size="0.005" pos="-7.466442056569544e-06 0.000804786252479095 -0.40312058557528985" name="bottom_site" />
       <site rgba="0 0 0 0" size="0.005" pos="-7.466442056569544e-06 0.000804786252479095 0.3998977486298696" name="top_site" />
       <site rgba="0 0 0 0" size="0.005" pos="0.5075607259338284 0.4477678213302088 -0.0016114184727101244" name="horizontal_radius_site" />
+      <!-- RoboCasa365 reads object extents from a reg_bbox region geom; same box v0.2 derived from bottom/top/horizontal_radius sites -->
+      <geom name="reg_bbox" type="box" pos="-7.46644206e-06 0.000804786252 -0.00161141847" size="0.507560726 0.447767821 0.401509167" group="1" contype="0" conaffinity="0" rgba="0 1 0 0" mass="0"/>
     </body>
   </worldbody>
 </mujoco>

@@ -265,7 +265,7 @@ main_group:
       type: coffee_machine
 
       placement:
-        fixture: counter_main
+        fixture: counter_main_main_group
         sample_region_kwargs:
           ref: cab_4
         size: [1.0, 0.52]
@@ -277,7 +277,7 @@ main_group:
       type: toaster
 
       placement:
-        fixture: counter_right
+        fixture: counter_right_main_group
         size: [1.0, 0.40]
         pos: [null, 1.0]
         rotation: [0, 0]

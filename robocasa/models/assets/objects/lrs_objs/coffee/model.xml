@@ -12,10 +12,14 @@
       <site rgba="0 0 0 0" size="0.005" pos="1.7607856839241265e-09 0.0015888930301451165 -0.39606117518923334" name="bottom_site" />
       <site rgba="0 0 0 0" size="0.005" pos="1.7607856839241265e-09 0.0015888930301451165 0.3918176127047994" name="top_site" />
       <site rgba="0 0 0 0" size="0.005" pos="0.5075757593899004 0.35007374170555483 -0.0021217812422169857" name="horizontal_radius_site" />
+      <!-- RoboCasa365 reads object extents from a reg_bbox region geom; same box v0.2 derived from bottom/top/horizontal_radius sites -->
+      <geom name="reg_bbox" type="box" pos="1.76078568e-09 0.00158889303 -0.00212178124" size="0.507575759 0.350073742 0.393939394" group="1" contype="0" conaffinity="0" rgba="0 1 0 0" mass="0"/>
       <site rgba="0 0 0 0" size="0.005" pos="-0.507576 -0.346896 -0.396061" name="ext_p0" />
       <site rgba="0 0 0 0" size="0.005" pos="0.507576 -0.346896 -0.396061" name="ext_px" />
       <site rgba="0 0 0 0" size="0.005" pos="-0.507576 0.350074 -0.396061" name="ext_py" />
       <site rgba="0 0 0 0" size="0.005" pos="-0.507576 -0.346896 0.391818" name="ext_pz" />
+      <!-- RoboCasa365 sizes fixtures from a reg_main region geom (it no longer reads ext_* sites); same box as ext_p0/px/py/pz -->
+      <geom name="reg_main" type="box" pos="0 0.001589 -0.0021215" size="0.507576 0.348485 0.393939" group="1" contype="0" conaffinity="0" rgba="0 1 0 0" mass="0"/>
       <site rgba="0 0 0 0" size="0.005" pos="-0.497576 -0.336896 -0.386061" name="int_p0" />
       <site rgba="0 0 0 0" size="0.005" pos="0.497576 -0.336896 -0.386061" name="int_px" />
       <site rgba="0 0 0 0" size="0.005" pos="-0.497576 0.340074 -0.386061" name="int_py" />

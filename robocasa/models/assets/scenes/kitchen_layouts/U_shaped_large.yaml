@@ -294,7 +294,7 @@ main_group:
         rotation: [0, 0]
     
     - name: utensil_holder
-      type: utensil_holder
+      type: utensil_rack
 
       placement:
         fixture: counter_main_main_group
@@ -659,6 +659,8 @@ right_group:
         # making the coffee machine's xy position fully deterministic (centered
         # on the reset region of counter_1_right_group, ref=cab_1_right_group).
         size: [0.0, 0.0]
+        # fixed placement: a zero-size region cannot be shrunk by the object's footprint (RoboCasa365 does that by default)
+        ensure_object_boundary_in_range: false
         pos: [0, 0]
         rotation: [0, 0]
         margin: 0.0

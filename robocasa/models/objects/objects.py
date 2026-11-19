@@ -403,9 +403,13 @@ class MJCFObject(MujocoXMLObjectRobocasa):
 
         # modify geoms according to the attributes
         for i, (parent, element) in enumerate(geom_pairs):
-            element.set("solref", array_to_string(self.solref))
+            # solref / density are opt-in (None keeps the asset's value): see the
+            # note in __init__ on why main_door and the obstacle masses need that.
+            if self.solref is not None:
+                element.set("solref", array_to_string(self.solref))
             element.set("solimp", array_to_string(self.solimp))
-            element.set("density", str(self.density))
+            if self.density is not None:
+                element.set("density", str(self.density))
             element.set("friction", array_to_string(self.friction))
             if self.margin is not None:
                 element.set("margin", str(self.margin))

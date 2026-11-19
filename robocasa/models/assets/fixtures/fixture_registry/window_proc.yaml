@@ -1,0 +1,4 @@
+# LRS (robotics-safety): procedural framed window (WindowProc), the RoboCasa365
+# successor of v0.2's framed_window used by our tuned kitchen layouts. It builds
+# its geometry procedurally, so no xml/texture overrides are needed here.
+default: {}

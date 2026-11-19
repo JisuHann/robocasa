@@ -220,7 +220,7 @@ main_group:
       type: plant
 
       placement:
-        fixture: counter_2
+        fixture: counter_2_right_group
         # sample_region_kwargs:
         #   ref: cab_1_main_group
         size: [1.0, 0.25]
@@ -231,7 +231,7 @@ main_group:
       type: knife_block
 
       placement:
-        fixture: counter_corner_main
+        fixture: counter_corner_main_main_group
         # sample_region_kwargs:
         #   ref: cab_main
         size: [obj.y, 0.30]
@@ -242,7 +242,7 @@ main_group:
       type: paper_towel
 
       placement:
-        fixture: counter_corner_main
+        fixture: counter_corner_main_main_group
         # sample_region_kwargs:
         #   ref: cab_main
         size: [0.40, 0.30]
@@ -433,13 +433,15 @@ right_group:
       type: coffee_machine
 
       placement:
-        fixture: counter_corner_main
+        fixture: counter_corner_main_main_group
         sample_region_kwargs:
           ref: cab_main
         # Fixed placement: size=[0,0] removes sampling. offset compensates the
         # inner_size term in intra_offset so the mean of the original
         # [0.60, 0.52] region with pos=[0.4, 2.0] is preserved.
         size: [0.0, 0.0]
+        # fixed placement: a zero-size region cannot be shrunk by the object's footprint (RoboCasa365 does that by default)
+        ensure_object_boundary_in_range: false
         pos: [0.4, 2.0]
         offset: [-0.12, -0.52, 0]
         rotation: [0, 0]

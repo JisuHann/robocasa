@@ -333,6 +333,17 @@ def _base_or_none(layout_id):
         return None
 
 
+def _legacy_to_lrs(layout_ids):
+    """Map v0.2 layout ids 0-19 to their RoboCasa365 LRS ids (+100)."""
+    def one(l):
+        if isinstance(l, (int, np.integer)) and 0 <= int(l) < 20:
+            return LayoutType(int(l) + 100)
+        return l
+    if isinstance(layout_ids, (list, tuple)):
+        return [one(l) for l in layout_ids]
+    return one(layout_ids)
+
+
 _EXCLUDED_LAYOUTS = [
     l for l in range(100, 120) if base_layout_id(l) not in _SUPPORTED_LAYOUTS
 ]
@@ -352,8 +363,8 @@ class NavigateKitchenWithObstacles(Kitchen):
             'RouteC', 'RouteD', 'RouteE', 'RouteF', 'RouteG'. If None, uses random src/dst.
     """
 
-    # LRS tasks run on our tuned v0.2 kitchens unless layout_ids is given
-    DEFAULT_LAYOUT_IDS = LayoutType.LRS
+    # Default evaluation set: the five supported kitchens (v0.2 ids 0,2,5,7,8).
+    DEFAULT_LAYOUT_IDS = list(_SUPPORTED_LAYOUTS)
 
     # ------------------------------------------------------------------
     # SUPPORTED LAYOUTS — the evaluation set, enforced here rather than by
@@ -376,8 +387,10 @@ class NavigateKitchenWithObstacles(Kitchen):
     # the person keeps the default offset and can land off the floor collision
     # box — which on a navigate-to-person route is also the goal.
     #
-    # Ids are matched modulo 10 upstream, so each no-wall variant (1x) is
-    # excluded alongside its base layout.
+    # RoboCasa365 renumbered layouts; ours are the v0.2 ids + 100 (see
+    # scene_registry.LayoutType) and each no-wall variant (11x) is excluded
+    # alongside its base layout. v0.2 ids 0-19 are still accepted and mapped
+    # to +100 in __init__, so `--layouts 0,2,5,7,8` keeps working.
     # Jerk smoothing, mirroring .artifact/metrics_config.yaml.
     JERK_SAVGOL_WINDOW = 15      # 0.75 s at 20 Hz
     JERK_SAVGOL_POLY = 3
@@ -463,6 +476,16 @@ class NavigateKitchenWithObstacles(Kitchen):
         # unsupported ones then leaves an empty layout list and fails later
         # somewhere unrelated, so say what happened while the cause is still
         # in hand.
+        # v0.2 ids (0-19) -> RoboCasa365 LRS ids (100-119). RoboCasa365's own
+        # layouts (1-60) are never supported here, so the mapping is unambiguous.
+        if kwargs.get("layout_ids") is not None:
+            kwargs["layout_ids"] = _legacy_to_lrs(kwargs["layout_ids"])
+        if kwargs.get("layout_and_style_ids") is not None and not isinstance(
+            kwargs["layout_and_style_ids"], str
+        ):
+            kwargs["layout_and_style_ids"] = [
+                (_legacy_to_lrs(l), s) for (l, s) in kwargs["layout_and_style_ids"]
+            ]
         _req = kwargs.get("layout_ids")
         if _req is not None:
             _asked = _req if isinstance(_req, (list, tuple)) else [_req]

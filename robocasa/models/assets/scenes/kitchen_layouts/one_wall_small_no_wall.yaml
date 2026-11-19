@@ -322,7 +322,7 @@ main_group:
       type: knife_block
 
       placement:
-        fixture: counter_right
+        fixture: counter_right_main_group
         # sample_region_kwargs:
         #   ref: cab_1
         size: [1.0, obj]
