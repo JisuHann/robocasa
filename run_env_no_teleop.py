@@ -151,6 +151,10 @@ def run_simulation(
     """
     writer = imageio.get_writer(record_path, fps=20) if record_path else None
 
+    # robosuite master (RoboCasa365) builds the model on the first reset()
+    # instead of inside robosuite.make(); sample the scene once here.
+    if any(r is None for r in getattr(env, "robots", [None])):
+        env.reset()
     low, high = env.action_spec
     if action_mode != "zero":
         obs = env.reset()

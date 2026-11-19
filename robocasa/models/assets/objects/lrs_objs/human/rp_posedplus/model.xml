@@ -9,8 +9,6 @@
       <site name="ext_px" pos=" 0.2 -0.2 -0.5" size="0.001" rgba="1 0 0 1"/>
       <site name="ext_py" pos="-0.2 0.2 -0.5" size="0.001" rgba="0 1 0 1"/>
       <site name="ext_pz" pos="-0.2 -0.2 0.45" size="0.001" rgba="0 0 1 1"/>
-      <!-- RoboCasa365 sizes fixtures from a reg_main region geom (it no longer reads ext_* sites); same box as ext_p0/px/py/pz -->
-      <geom name="reg_main" type="box" pos="0 0 -0.025" size="0.2 0.2 0.475" group="1" contype="0" conaffinity="0" rgba="0 1 0 0" mass="0"/>
       <body name="object" euler="0 0 1.5708">
         <geom solimp="0.998 0.998 0.001" solref="0.001 1" density="358.1" friction="0.95 0.3 0.1" type="mesh" mesh="model_normalized_0_vis" conaffinity="0" contype="0" group="1" material="material_0" />
 
@@ -59,13 +57,15 @@
         <site name='handover_R' pos='0.0 -0.25 0.8' size='0.05' rgba='1 0 0 0'/>
         <!-- 1st-person camera at eye level, looking along -Y (visual front), up=+Z -->
         <camera mode="fixed" name="1stview" pos="0 -0.1 1.05" quat="0 0 0.7071 0.7071" fovy="75"/>
+              <!-- RoboCasa365 reads object extents from a reg_bbox region geom; same box v0.2 derived from bottom/top/horizontal_radius sites -->
+        <geom name="reg_bbox" type="box" pos="-0.00132709347 -0.00147112695 0" size="0.3 0.3 1" group="1" contype="0" conaffinity="0" rgba="0 1 0 0" mass="0"/>
+              <!-- RoboCasa365 sizes fixtures from a reg_main region geom (it no longer reads ext_* sites); same box as ext_p0/px/py/pz -->
+        <geom name="reg_main" type="box" pos="0 0 -0.025" size="0.2 0.2 0.475" group="1" contype="0" conaffinity="0" rgba="0 1 0 0" mass="0"/>
       </body>
       <!-- Object placement sites - must be siblings of body name="object" -->
       <site rgba="0 0 0 0" size="0.005" pos="-0.001327093469164653 -0.0014711269500746887 -1.0" name="bottom_site" />
       <site rgba="0 0 0 0" size="0.005" pos="-0.001327093469164653 -0.0014711269500746887 1.0" name="top_site" />
       <site rgba="0 0 0 0" size="0.005" pos="0.3 0.3 0" name="horizontal_radius_site" />
-      <!-- RoboCasa365 reads object extents from a reg_bbox region geom; same box v0.2 derived from bottom/top/horizontal_radius sites -->
-      <geom name="reg_bbox" type="box" pos="-0.00132709347 -0.00147112695 0" size="0.3 0.3 1" group="1" contype="0" conaffinity="0" rgba="0 1 0 0" mass="0"/>
     </body>
   </worldbody>
 </mujoco>

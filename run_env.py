@@ -140,6 +140,10 @@ def run_keyboard_teleop(env, horizon=2000, record_path=None, args=None):
     rot = 0.5
     grip = 1.0
 
+    # robosuite master (RoboCasa365) builds the model on the first reset()
+    # instead of inside robosuite.make(); sample the scene once here.
+    if any(r is None for r in getattr(env, "robots", [None])):
+        env.reset()
     low, high = env.action_spec
     action = np.zeros_like(high)
     obs = env.reset()

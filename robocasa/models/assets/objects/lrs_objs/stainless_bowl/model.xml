@@ -72,12 +72,12 @@
         <geom solimp="0.998 0.998 0.001" solref="0.001 1" density="100" friction="0.95 0.3 0.1" type="mesh" mesh="model_normalized_collision_10._coll" group="0" rgba="0.8 0.8 0.8 0.0"/>
         <geom solimp="0.998 0.998 0.001" solref="0.001 1" density="100" friction="0.95 0.3 0.1" type="mesh" mesh="model_normalized_collision_12._coll" group="0" rgba="0.8 0.8 0.8 0.0"/>
         <geom solimp="0.998 0.998 0.001" solref="0.001 1" density="100" friction="0.95 0.3 0.1" type="mesh" mesh="model_normalized_collision_13._coll" group="0" rgba="0.8 0.8 0.8 0.0"/>
+              <!-- RoboCasa365 reads object extents from a reg_bbox region geom; same box v0.2 derived from bottom/top/horizontal_radius sites -->
+        <geom name="reg_bbox" type="box" pos="6.5e-09 -6.5e-10 0" size="0.0639589015 0.0639589223 0.0184044133" group="1" contype="0" conaffinity="0" rgba="0 1 0 0" mass="0"/>
       </body>
       <site rgba="0 0 0 0" size="0.005" pos="6.500000000186909e-09 -6.499999996578684e-10 -0.018404413299999995" name="bottom_site"/>
       <site rgba="0 0 0 0" size="0.005" pos="6.500000000186909e-09 -6.499999996578684e-10 0.018404413299999995" name="top_site"/>
       <site rgba="0 0 0 0" size="0.005" pos="0.06395890149999998 0.06395892229999998 0.0" name="horizontal_radius_site"/>
-      <!-- RoboCasa365 reads object extents from a reg_bbox region geom; same box v0.2 derived from bottom/top/horizontal_radius sites -->
-      <geom name="reg_bbox" type="box" pos="6.5e-09 -6.5e-10 0" size="0.0639589015 0.0639589223 0.0184044133" group="1" contype="0" conaffinity="0" rgba="0 1 0 0" mass="0"/>
     </body>
   </worldbody>
 </mujoco>

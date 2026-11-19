@@ -178,6 +178,11 @@ def run_simulation(
     """
     writer = imageio.get_writer(record_path, fps=20) if record_path else None
 
+    # robosuite master (RoboCasa365) builds the model on the first reset()
+    # instead of inside robosuite.make(); do that one reset here so the scene is
+    # sampled exactly once, as make() used to.
+    if any(r is None for r in getattr(env, "robots", [None])):
+        env.reset()
     low, high = env.action_spec
     # NOTE: do not call env.reset() here — robosuite.make() already runs
     # _load_model() + _reset_internal() once, so an extra reset would
