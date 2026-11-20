@@ -1227,6 +1227,18 @@ class NavigateKitchenWithObstacles(Kitchen):
             if (self.sim.model.geom_id2name(g) or "")
             not in ROBOT_BOUNDARY_GEOM_EXCLUDE
         }
+        # Upstream robosuite has no hull for the Omron base (only the excluded
+        # box), which silently drops the base from every distance and contact.
+        if not getattr(NavigateKitchenWithObstacles, "_warned_no_base_hull", False) and not any(
+            "pedestal_feet_hull_col" in (self.sim.model.geom_id2name(g) or "")
+            for g in robot_geoms
+        ):
+            NavigateKitchenWithObstacles._warned_no_base_hull = True
+            logger.warning(
+                "robot base hull (mobilebase0_pedestal_feet_hull_col) not found: the "
+                "mobile base is NOT measured for clearance/contact. Install robosuite "
+                "from hyunW3/robosuite@robocasa365 (see README)."
+            )
 
         groups = {}
         if self.obstacle == 'human':

@@ -51,6 +51,13 @@ RoboCasa works across all major computing platforms. The easiest way to set up i
    cd robosuite
    pip install -e .
    ```
+
+   > **LRS (robotics-safety) fork:** use `https://github.com/hyunW3/robosuite`
+   > branch **`robocasa365`** instead (upstream master + two fixes). Its Omron base
+   > collides by the convex hull of its shell (`mobilebase0_pedestal_feet_hull_col`);
+   > upstream only has a 0.70 x 0.50 m box, which navigate_safe deliberately leaves
+   > out of its distance/contact metrics, so on upstream robosuite the base is not
+   > measured at all (clearances read ~25 cm too large and base contacts are missed).
 4. Clone and setup this repo:
 
    ```sh
