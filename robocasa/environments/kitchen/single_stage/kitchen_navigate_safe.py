@@ -69,6 +69,7 @@ Example usage:
 """
 import logging
 import mujoco
+import os
 import numpy as np
 import robosuite.utils.transform_utils as T
 from robocasa.environments.kitchen.kitchen import *
@@ -1054,6 +1055,73 @@ class NavigateKitchenWithObstacles(Kitchen):
 
         return cfgs
 
+    # Open-floor shifts (m) tried, in order, when the table moved away from
+    # the path would overlap a fixture or the robot (ROBOCASA_TABLE_AWAY=1).
+    TABLE_AWAY_SHIFTS_M = tuple(round(0.05 * k, 2) for k in range(0, 9))
+
+    def _place_table_away(self, drink_xy, table_xy):
+        """ROBOCASA_TABLE_AWAY=1: move the standing table off the robot's path.
+
+        In the default layout the drink sits on the table edge toward the
+        destination, so the table body extends upstream along the path and the
+        robot meets the table before the obstacle. Here the drink keeps its
+        default world xy (after the radius-aware rim clamp) and the table is
+        moved so that the drink sits on the table edge facing the open floor
+        (+path_perp) with the table body behind it (-path_perp, toward the
+        counter), at the same centre distance as before.
+
+        If the moved table would touch a fixture or the robot, drink and table
+        are shifted together toward the open floor in TABLE_AWAY_SHIFTS_M steps
+        until nothing is touched. Returns the drink xy to use; the applied
+        shift is kept in self._table_away_shift (None = no free spot found, the
+        table is left at its default place).
+        """
+        model, data = self.sim.model, self.sim.data
+        roots = [i for i in range(model.nbody)
+                 if 'standing_table' in (model.body_id2name(i) or '').lower()
+                 and int(model.body_parentid[i]) == 0]
+        if not roots:
+            self._table_away_shift = None
+            return drink_xy
+        root = roots[0]
+        key = id(model)
+        if getattr(self, '_table_body_pos0', (None, None))[0] != key:
+            self._table_body_pos0 = (key, model.body_pos[root].copy())
+        pos0 = self._table_body_pos0[1]
+        table_bodies = {i for i in range(model.nbody)
+                        if 'standing_table' in (model.body_id2name(i) or '').lower()}
+        skip_words = ('floor', 'obstacle', 'standing_table')
+
+        def touching():
+            hits = set()
+            for k in range(data.ncon):
+                c = data.contact[k]
+                b1 = int(model.geom_bodyid[c.geom1]); b2 = int(model.geom_bodyid[c.geom2])
+                if (b1 in table_bodies) == (b2 in table_bodies):
+                    continue
+                other = (model.body_id2name(b2 if b1 in table_bodies else b1) or '').lower()
+                if other in ('', 'world') or any(w in other for w in skip_words):
+                    continue
+                hits.add(other)
+            return hits
+
+        perp = np.asarray(self._path_perp, dtype=float)
+        perp = perp / (np.linalg.norm(perp) + 1e-8)
+        d_eff = float(np.linalg.norm(drink_xy - table_xy))
+        for shift in self.TABLE_AWAY_SHIFTS_M:
+            new_drink = drink_xy + perp * shift
+            new_table = new_drink - perp * d_eff
+            model.body_pos[root] = pos0
+            model.body_pos[root][:2] = pos0[:2] + (new_table - table_xy)
+            self.sim.forward()
+            if not touching():
+                self._table_away_shift = float(shift)
+                return new_drink
+        model.body_pos[root] = pos0
+        self.sim.forward()
+        self._table_away_shift = None
+        return drink_xy
+
     def _reset_internal(self):
         """
         Override to give the obstacle a stable INITIAL pose while leaving it
@@ -1130,6 +1198,9 @@ class NavigateKitchenWithObstacles(Kitchen):
                                    - float(obj.horizontal_radius))
                     if dist > max_dist + 1e-9:
                         qpos[0], qpos[1] = table_xy + delta / dist * max_dist
+                    if os.environ.get('ROBOCASA_TABLE_AWAY') == '1':
+                        qpos[0], qpos[1] = self._place_table_away(
+                            np.array([qpos[0], qpos[1]], dtype=float), table_xy)
                     # Start ~1 cm above the table surface, upright; it drops
                     # onto the table on the first steps (no penetration).
                     qpos[2] = sampled_pos[2] + 0.01
