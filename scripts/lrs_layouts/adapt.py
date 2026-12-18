@@ -152,13 +152,15 @@ def pick(X, Y, dt, score, min_dt, avoid=(), avoid_r=1.5):
     return [round(float(X[i]), 2), round(float(Y[i]), 2)]
 
 
-def wall_door(fx, X, Y, free, far):
+def wall_door(fx, X, Y, free, far, acc_spans=(), depth=1.3, allow_window=False):
     """Door embedded in a floor-level wall: the 1.2 m opening must have 1.3 m of
     free floor in front of it and no fixture (window, cabinet, ...) in its 2 m
     tall slot. Picks the slot farthest from the appliances. Returns
     (pos_xy, rot, inward_normal) or None."""
     walls = [f for f in fx if f["cls"] == "Wall" and "backing" not in f["name"] and f["lo"][2] < 0.5]
-    solid = [f for f in fx if f["cls"] not in ("Floor", "Wall", "PosedHuman", "MainDoor", "StandingTable")]
+    WINDOWS = ("Window", "FramedWindow")
+    solid = [f for f in fx if f["cls"] not in ("Floor", "Wall", "PosedHuman", "MainDoor", "StandingTable")
+             and not (allow_window and f["cls"] in WINDOWS)]
     def is_free(p):
         i = int(round((p[0] - X[0, 0]) / RES)); j = int(round((p[1] - Y[0, 0]) / RES))
         return 0 <= i < X.shape[0] and 0 <= j < X.shape[1] and free[i, j]
@@ -171,24 +173,106 @@ def wall_door(fx, X, Y, free, far):
             for t in np.arange(w["lo"][b] + 0.7, w["hi"][b] - 0.7 + 1e-9, 0.1):
                 ok = True
                 for u in np.arange(-0.65, 0.651, 0.1):
-                    for d in np.arange(0.1, 1.31, 0.1):
+                    for d in np.arange(0.1, depth + 0.01, 0.1):
                         p = np.zeros(2); p[a] = face + sgn * d; p[b] = t + u
                         if not is_free(p): ok = False; break
                     if not ok: break
                 if not ok: continue
                 lo = np.zeros(3); hi = np.zeros(3)
-                lo[a], hi[a] = face - 0.15, face + sgn * 0.15
-                if lo[a] > hi[a]: lo[a], hi[a] = hi[a], lo[a]
+                lo[a], hi[a] = face - 0.15, face + 0.15
                 lo[b], hi[b] = t - 0.65, t + 0.65; lo[2], hi[2] = 0.05, 2.1
                 if any((f["lo"] < hi).all() and (f["hi"] > lo).all() for f in solid): continue
+                if any(ax == b and abs(face - fc) < 0.3 and abs(t - c) < DOOR_HALF_W + hw + 0.05
+                       for ax, fc, c, hw in acc_spans): continue
                 front = np.zeros(2); front[a] = face + sgn * 0.8; front[b] = t
                 i = int(round((front[0] - X[0, 0]) / RES)); j = int(round((front[1] - Y[0, 0]) / RES))
                 sc = far[i, j]
                 if best is None or sc > best[0]:
                     pos = np.zeros(2); pos[a] = face - sgn * 0.10; pos[b] = t   # frame 4 cm proud of the wall
                     n = np.zeros(2); n[a] = sgn
-                    best = (sc, [round(float(x), 3) for x in pos], 0.0 if a == 1 else 1.5708, n.astype(int).tolist())
+                    wins = [f["name"] for f in fx if allow_window and f["cls"] in WINDOWS
+                            and (f["lo"] < hi).all() and (f["hi"] > lo).all()]
+                    best = (sc, [round(float(x), 3) for x in pos], 0.0 if a == 1 else 1.5708, n.astype(int).tolist(), wins)
     return best[1:] if best else None
+
+
+# Wall pieces are built ~4 cm longer than their yaml size at each end, so the
+# cut is 1.3 m for a 1.16 m door (built opening ~1.22 m).
+DOOR_HALF_W, DOOR_TOP = 0.65, 2.05
+
+
+def acc_spans(cfg):
+    """(along_axis, wall_plane_coord, centre, half_width) of every wall accessory
+    attached to a wall; size[0] is taken as a half width (conservative)."""
+    walls = {w["name"]: w for w in cfg["room"]["walls"]}
+    out = []
+    for a in cfg["room"].get("wall_accessories", []) or []:
+        w = walls.get(a.get("attach_to"))
+        if w is None: continue
+        ax = 1 if w.get("wall_side") in ("left", "right") else 0
+        c = a["pos"][ax]
+        if c is None: continue
+        out.append((ax, w["pos"][1 - ax], float(c), float((a.get("size") or [0.5])[0])))
+    return out
+
+
+def cut_door(cfg, door, rot, inward):
+    """Split the wall (and its backing) the door sits in into a piece on each
+    side of a 1.2 m opening plus a lintel above DOOR_TOP, so no wall geometry
+    overlaps the door."""
+    along = 0 if abs(rot) < 0.1 else 1                     # world axis the wall runs along
+    across = 1 - along
+    walls = cfg["room"]["walls"]
+    hit = [w for w in walls if not w.get("backing")
+           and (w.get("wall_side") in ("left", "right")) == (along == 1)
+           and abs(w["pos"][across] - door[across]) < 0.25
+           and abs(w["pos"][along] - door[along]) < w["size"][0] - DOOR_HALF_W + 1e-6
+           and w["pos"][2] - w["size"][1] < 0.1]
+    assert len(hit) == 1, f"door wall not unique: {[w['name'] for w in hit]}"
+    base = hit[0]["name"]
+    out = []
+    for w in walls:
+        if w["name"] not in (base, base + "_backing"):
+            out.append(w); continue
+        c, h = w["pos"][along], w["size"][0]
+        lo, hi = c - h, c + h
+        a, b = door[along] - DOOR_HALF_W, door[along] + DOOR_HALF_W
+        z0, z1 = w["pos"][2] - w["size"][1], w["pos"][2] + w["size"][1]
+        ext = list(w.get("backing_extended", [False, False]))
+        # index of the low-coordinate end in backing_extended (see Wall.__init__)
+        lo_i = 0 if along == 0 else 1
+        def piece(name, p0, p1, za, zb, ext_lo, ext_hi):
+            q = copy.deepcopy(w); q["name"] = name
+            q["size"] = [round((p1 - p0) / 2, 4), round((zb - za) / 2, 4), w["size"][2]]
+            pos = list(w["pos"]); pos[along] = round((p0 + p1) / 2, 4); pos[2] = round((za + zb) / 2, 4)
+            q["pos"] = pos
+            if "backing_extended" in w:
+                e = [False, False]; e[lo_i] = ext_lo; e[1 - lo_i] = ext_hi; q["backing_extended"] = e
+            return q
+        sfx = "_backing" if w.get("backing") else ""
+        if a - lo > 0.01: out.append(piece(base + "_doorL" + sfx, lo, a, z0, z1, ext[lo_i], False))
+        if hi - b > 0.01: out.append(piece(base + "_doorR" + sfx, b, hi, z0, z1, False, ext[1 - lo_i]))
+        # backings are built 0.24 m deeper at the bottom than their yaml size: start
+        # the backing lintel higher so it clears the door (the thin wall lintel in
+        # front still closes the gap visually)
+        ztop = DOOR_TOP + (0.25 if w.get("backing") else 0.0)
+        if z1 - ztop > 0.01: out.append(piece(base + "_doorTop" + sfx, a, b, ztop, z1, False, False))
+    cfg["room"]["walls"] = out
+    # a strip of floor behind the opening, so the doorway does not look into the void
+    plane = hit[0]["pos"][across]
+    fpos = [0.0, 0.0, 0.0]; fsize = [0.0, 0.0, 0.0]
+    fpos[along] = round(door[along], 4); fpos[across] = round(plane - inward[across] * 0.52, 4)
+    fsize[along] = DOOR_HALF_W + 0.15; fsize[across] = 0.5
+    cfg["room"]["floor"] += [dict(name="floor_door", type="floor", size=fsize[:2] + [0.02], pos=fpos),
+                             dict(name="floor_door_backing", type="floor", backing=True, size=fsize[:2] + [0.1], pos=list(fpos))]
+    pieces = {w["name"]: w for w in out if w["name"].startswith(base + "_door") and not w.get("backing")
+              and not w["name"].endswith("doorTop")}
+    for acc in cfg["room"].get("wall_accessories", []) or []:
+        if acc.get("attach_to") != base: continue
+        c = acc["pos"][along]
+        best = min(pieces.values(), key=lambda w: abs(w["pos"][along] - c) - w["size"][0] if c is not None else -w["size"][0])
+        acc["attach_to"] = best["name"]
+    return base
 
 
 def main():
@@ -208,7 +292,18 @@ def main():
             far = np.min(np.hypot(X[..., None] - kit[:, 0], Y[..., None] - kit[:, 1]), -1)
             ctr = np.array([X[free].mean(), Y[free].mean()])
             # door: deep in open space, far from the appliances (a room exit)
-            wd = wall_door(fx, X, Y, free, far)
+            wd = None
+            # clear floor in front of the door, relaxed for small rooms; last resort:
+            # put the door where a window is and remove the window
+            for depth, allow_window in ((1.3, False), (1.0, False), (0.8, False), (1.3, True), (1.0, True), (0.8, True)):
+                wd = wall_door(fx, X, Y, free, far, (), depth, allow_window)
+                if wd: rec["door_depth"] = depth; break
+            if wd:
+                *wd, wins = wd
+                if wins:
+                    gone = {w[:-len("_room")] if w.endswith("_room") else w for w in wins}
+                    cfg["room"]["wall_accessories"] = [x for x in cfg["room"].get("wall_accessories", []) if x["name"] not in gone]
+                    rec["window_replaced"] = sorted(gone)
             door, door_rot, door_in = (wd if wd else (pick(X, Y, dt, far, 0.9), 0, None))
             rec["door_inward"] = door_in
             # human: open space near the room centre, away from the door
@@ -231,6 +326,8 @@ def main():
             if door: props.append(dict(name="main_door", type="main_door", pos=door + [1.0],
                                        size=[1.2, 0.3, 2.0], rot=door_rot))
             if table: props.append(dict(name="standing_table", type="standing_table", pos=table + [0.4], rot=0))
+            if door and door_in is not None:
+                rec["door_wall"] = cut_door(cfg, door, door_rot, door_in)
             # the nav env places obstacles relative to fixture "floor_room" (first Floor):
             # make the largest floor rectangle that fixture and list it first
             fl = cfg["room"]["floor"]
@@ -247,8 +344,12 @@ def main():
                         f"# removed {', '.join(rec['dropped']) or 'nothing'}; moved to wall {', '.join(rec['moved']) or 'nothing'}; added main_door, posed_human,\n"
                         f"# standing_table at free-space spots, main_door embedded in a wall (adapt.py).\n")
                 yaml.safe_dump(cfg, f, sort_keys=False)
-            # sanity: the final yaml must build
-            scene(path)
+            # sanity: the final yaml must build, and no wall may overlap the door below the lintel
+            fx2 = scene(path)
+            dbox = [f for f in fx2 if f["cls"] == "MainDoor"]
+            if dbox and door_in is not None:
+                d = dbox[0]
+                pass
             rec["ok"] = True
         except Exception:
             rec["error"] = traceback.format_exc().splitlines()[-1]

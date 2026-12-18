@@ -9,7 +9,11 @@
 (31: sink island pushed to the empty wall instead), drops floor clutter, renames the
 largest floor rectangle to `floor` (obstacle placement reference) and adds
 `posed_human` and `standing_table` on free floor and `main_door` embedded in a free
-wall slot (1.2 m opening, 1.3 m clear floor in front). `sync_params.py` writes the
+wall slot (1.3 m clear floor in front, relaxed to 1.0/0.8 m; if every slot is blocked
+the door replaces a window, as in 036). The wall and its backing are cut into two
+side pieces and a lintel so no wall geometry overlaps the door
+(`verify_doors.py` checks this on the built MuJoCo geoms), and a 1.6 m x 1 m
+`floor_door` strip is laid behind the opening. `sync_params.py` writes the
 human spot (`HUMAN_PARK_XY`) and the door's inward normal (`DOOR_INWARD_NORMAL`;
 route E's goal is `DOOR_APPROACH_M` = 0.6 m in front of the door) into
 `nav_placement_params.py`. 011: the human stands in the side room behind the sink

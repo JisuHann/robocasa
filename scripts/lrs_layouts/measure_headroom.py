@@ -48,7 +48,8 @@ for lid in layouts:
                 except Exception:
                     continue
                 if cls == "Floor":
-                    if "backing" not in n: floors.append((lo[:2], hi[:2]))
+                    # floor_door: the strip behind a wall door is outside the room
+                    if "backing" not in n and "floor_door" not in n: floors.append((lo[:2], hi[:2]))
                 elif cls == "Wall":
                     if "backing" not in n and lo[2] < 0.5: boxes.append((lo[:2], hi[:2]))
                 elif cls not in SKIP and lo[2] < 0.3 and hi[2] - lo[2] > 0.3:

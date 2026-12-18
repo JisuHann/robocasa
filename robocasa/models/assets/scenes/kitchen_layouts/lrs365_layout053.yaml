@@ -157,33 +157,89 @@ room:
     - -5.648636
     - 2.783008
     wall_side: front
-  - name: wall_left_1
+  - name: wall_left_1_doorL
     type: wall
     enclosing_wall: true
     size:
-    - 2.821241
+    - 0.8548
     - 1.5
     - 0.02
     pos:
     - -0.7696
-    - -2.827414
+    - -4.7938
     - 1.5
     wall_side: left
-  - name: wall_left_1_backing
+  - name: wall_left_1_doorR
+    type: wall
+    enclosing_wall: true
+    size:
+    - 1.3164
+    - 1.5
+    - 0.02
+    pos:
+    - -0.7696
+    - -1.3226
+    - 1.5
+    wall_side: left
+  - name: wall_left_1_doorTop
+    type: wall
+    enclosing_wall: true
+    size:
+    - 0.65
+    - 0.475
+    - 0.02
+    pos:
+    - -0.7696
+    - -3.289
+    - 2.525
+    wall_side: left
+  - name: wall_left_1_doorL_backing
+    type: wall
+    enclosing_wall: true
+    backing: true
+    backing_extended:
+    - false
+    - true
+    size:
+    - 0.8548
+    - 1.5
+    - 0.1
+    pos:
+    - -0.7696
+    - -4.7938
+    - 1.5
+    wall_side: left
+  - name: wall_left_1_doorR_backing
     type: wall
     enclosing_wall: true
     backing: true
     backing_extended:
     - true
-    - true
+    - false
     size:
-    - 2.821241
+    - 1.3164
     - 1.5
     - 0.1
     pos:
     - -0.7696
-    - -2.827414
+    - -1.3226
     - 1.5
+    wall_side: left
+  - name: wall_left_1_doorTop_backing
+    type: wall
+    enclosing_wall: true
+    backing: true
+    backing_extended:
+    - false
+    - false
+    size:
+    - 0.65
+    - 0.35
+    - 0.1
+    pos:
+    - -0.7696
+    - -3.289
+    - 2.65
     wall_side: left
   - name: wall_right_2
     type: wall
@@ -256,6 +312,27 @@ room:
     - 6.631302
     - -1.213488
     - 0
+  - name: floor_door
+    type: floor
+    size:
+    - 0.5
+    - 0.8
+    - 0.02
+    pos:
+    - -1.2896
+    - -3.289
+    - 0.0
+  - name: floor_door_backing
+    type: floor
+    backing: true
+    size:
+    - 0.5
+    - 0.8
+    - 0.1
+    pos:
+    - -1.2896
+    - -3.289
+    - 0.0
   wall_accessories:
   - name: wallaccessory_1
     type: wall_accessory

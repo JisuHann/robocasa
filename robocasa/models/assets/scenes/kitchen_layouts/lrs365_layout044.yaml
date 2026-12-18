@@ -155,34 +155,90 @@ room:
     - -4.442504
     - 1.5
     wall_side: right
-  - name: wall_front
+  - name: wall_front_doorL
     type: wall
     enclosing_wall: true
     wall_side: front
     size:
-    - 2.556797
+    - 1.8552
     - 1.5
     - 0.02
     pos:
-    - 2.595385
+    - 1.8938
     - -6.614584
     - 1.5
-  - name: wall_front_backing
+  - name: wall_front_doorR
+    type: wall
+    enclosing_wall: true
+    wall_side: front
+    size:
+    - 0.0516
+    - 1.5
+    - 0.02
+    pos:
+    - 5.1006
+    - -6.614584
+    - 1.5
+  - name: wall_front_doorTop
+    type: wall
+    enclosing_wall: true
+    wall_side: front
+    size:
+    - 0.65
+    - 0.475
+    - 0.02
+    pos:
+    - 4.399
+    - -6.614584
+    - 2.525
+  - name: wall_front_doorL_backing
     type: wall
     enclosing_wall: true
     wall_side: front
     backing: true
     backing_extended:
     - true
-    - true
+    - false
     size:
-    - 2.556797
+    - 1.8552
     - 1.5
     - 0.02
     pos:
-    - 2.595385
+    - 1.8938
     - -6.614584
     - 1.5
+  - name: wall_front_doorR_backing
+    type: wall
+    enclosing_wall: true
+    wall_side: front
+    backing: true
+    backing_extended:
+    - false
+    - true
+    size:
+    - 0.0516
+    - 1.5
+    - 0.02
+    pos:
+    - 5.1006
+    - -6.614584
+    - 1.5
+  - name: wall_front_doorTop_backing
+    type: wall
+    enclosing_wall: true
+    wall_side: front
+    backing: true
+    backing_extended:
+    - false
+    - false
+    size:
+    - 0.65
+    - 0.35
+    - 0.02
+    pos:
+    - 4.399
+    - -6.614584
+    - 2.65
   - name: wall_left_2
     type: wall
     enclosing_wall: true
@@ -254,6 +310,27 @@ room:
     - 0.828993
     - -4.793527
     - 0
+  - name: floor_door
+    type: floor
+    size:
+    - 0.8
+    - 0.5
+    - 0.02
+    pos:
+    - 4.399
+    - -7.1346
+    - 0.0
+  - name: floor_door_backing
+    type: floor
+    backing: true
+    size:
+    - 0.8
+    - 0.5
+    - 0.1
+    pos:
+    - 4.399
+    - -7.1346
+    - 0.0
   wall_accessories:
   - name: wallaccessory.001
     type: wall_accessory
@@ -757,18 +834,18 @@ lrs_props_group:
   - name: main_door
     type: main_door
     pos:
-    - 5.273
-    - -5.955
+    - 4.399
+    - -6.715
     - 1.0
     size:
     - 1.2
     - 0.3
     - 2.0
-    rot: 1.5708
+    rot: 0.0
   - name: standing_table
     type: standing_table
     pos:
-    - 3.73
+    - 0.58
     - -6.03
     - 0.4
     rot: 0

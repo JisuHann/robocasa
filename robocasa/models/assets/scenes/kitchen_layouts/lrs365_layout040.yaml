@@ -103,34 +103,90 @@ room:
     - 0.700033
     - -0.895918
     - 1.5
-  - name: wall_left_2
+  - name: wall_left_2_doorL
     type: wall
     enclosing_wall: true
     wall_side: left
     size:
-    - 2.199
+    - 1.005
     - 1.5
     - 0.02
     pos:
     - 0.0
-    - -3.095
+    - -4.289
     - 1.5
-  - name: wall_left_2_backing
+  - name: wall_left_2_doorR
+    type: wall
+    enclosing_wall: true
+    wall_side: left
+    size:
+    - 0.544
+    - 1.5
+    - 0.02
+    pos:
+    - 0.0
+    - -1.44
+    - 1.5
+  - name: wall_left_2_doorTop
+    type: wall
+    enclosing_wall: true
+    wall_side: left
+    size:
+    - 0.65
+    - 0.475
+    - 0.02
+    pos:
+    - 0.0
+    - -2.634
+    - 2.525
+  - name: wall_left_2_doorL_backing
+    type: wall
+    enclosing_wall: true
+    wall_side: left
+    backing: true
+    backing_extended:
+    - false
+    - true
+    size:
+    - 1.005
+    - 1.5
+    - 0.1
+    pos:
+    - 0.0
+    - -4.289
+    - 1.5
+  - name: wall_left_2_doorR_backing
     type: wall
     enclosing_wall: true
     wall_side: left
     backing: true
     backing_extended:
     - true
-    - true
+    - false
     size:
-    - 2.199
+    - 0.544
     - 1.5
     - 0.1
     pos:
     - 0.0
-    - -3.095
+    - -1.44
     - 1.5
+  - name: wall_left_2_doorTop_backing
+    type: wall
+    enclosing_wall: true
+    wall_side: left
+    backing: true
+    backing_extended:
+    - false
+    - false
+    size:
+    - 0.65
+    - 0.35
+    - 0.1
+    pos:
+    - 0.0
+    - -2.634
+    - 2.65
   - name: wall_front
     type: wall
     enclosing_wall: true
@@ -201,6 +257,27 @@ room:
     pos:
     - 0.721
     - -3.095
+    - 0.0
+  - name: floor_door
+    type: floor
+    size:
+    - 0.5
+    - 0.8
+    - 0.02
+    pos:
+    - -0.52
+    - -2.634
+    - 0.0
+  - name: floor_door_backing
+    type: floor
+    backing: true
+    size:
+    - 0.5
+    - 0.8
+    - 0.1
+    pos:
+    - -0.52
+    - -2.634
     - 0.0
   wall_accessories:
   - name: lightswitch

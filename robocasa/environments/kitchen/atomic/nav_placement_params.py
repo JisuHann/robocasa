@@ -62,7 +62,7 @@ DOOR_INWARD_NORMAL = {
     LayoutType.LRS365_LAYOUT031: (0, 1),
     LayoutType.LRS365_LAYOUT036: (0, -1),
     LayoutType.LRS365_LAYOUT040: (1, 0),
-    LayoutType.LRS365_LAYOUT044: (-1, 0),
+    LayoutType.LRS365_LAYOUT044: (0, 1),
     LayoutType.LRS365_LAYOUT046: (1, 0),
     LayoutType.LRS365_LAYOUT049: (0, 1),
     LayoutType.LRS365_LAYOUT053: (1, 0),

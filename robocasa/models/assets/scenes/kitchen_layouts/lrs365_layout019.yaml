@@ -174,30 +174,80 @@ room:
     - -4.085
     - 1.5
     wall_side: left
-  - name: wall_front
+  - name: wall_front_doorL
     type: wall
     enclosing_wall: true
     size:
-    - 2.1
+    - 0.405
     - 1.5
     - 0.02
     pos:
-    - 2.1
+    - 0.405
     - -4.5
     - 1.5
     wall_side: front
-  - name: wall_front_backing
+  - name: wall_front_doorR
+    type: wall
+    enclosing_wall: true
+    size:
+    - 1.045
+    - 1.5
+    - 0.02
+    pos:
+    - 3.155
+    - -4.5
+    - 1.5
+    wall_side: front
+  - name: wall_front_doorTop
+    type: wall
+    enclosing_wall: true
+    size:
+    - 0.65
+    - 0.475
+    - 0.02
+    pos:
+    - 1.46
+    - -4.5
+    - 2.525
+    wall_side: front
+  - name: wall_front_doorL_backing
     type: wall
     enclosing_wall: true
     backing: true
     size:
-    - 2.1
+    - 0.405
     - 1.5
     - 0.1
     pos:
-    - 2.1
+    - 0.405
     - -4.5
     - 1.5
+    wall_side: front
+  - name: wall_front_doorR_backing
+    type: wall
+    enclosing_wall: true
+    backing: true
+    size:
+    - 1.045
+    - 1.5
+    - 0.1
+    pos:
+    - 3.155
+    - -4.5
+    - 1.5
+    wall_side: front
+  - name: wall_front_doorTop_backing
+    type: wall
+    enclosing_wall: true
+    backing: true
+    size:
+    - 0.65
+    - 0.35
+    - 0.1
+    pos:
+    - 1.46
+    - -4.5
+    - 2.65
     wall_side: front
   floor:
   - name: floor
@@ -220,6 +270,27 @@ room:
     pos:
     - 2.074
     - -2.336
+    - 0.0
+  - name: floor_door
+    type: floor
+    size:
+    - 0.8
+    - 0.5
+    - 0.02
+    pos:
+    - 1.46
+    - -5.02
+    - 0.0
+  - name: floor_door_backing
+    type: floor
+    backing: true
+    size:
+    - 0.8
+    - 0.5
+    - 0.1
+    pos:
+    - 1.46
+    - -5.02
     - 0.0
   wall_accessories:
   - name: wall_accessory_1

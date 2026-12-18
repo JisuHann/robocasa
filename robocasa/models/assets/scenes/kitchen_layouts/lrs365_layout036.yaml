@@ -29,30 +29,78 @@ room:
     - -0.618989
     - 1.5
     wall_side: left
-  - name: wall_main_1
+  - name: wall_main_1_doorL
     type: wall
     size:
-    - 1.482145
+    - 0.455
     - 1.5
     - 0.02
     pos:
-    - 1.482144
+    - 0.455
     - 0
     - 1.5
-  - name: wall_main_1_backing
+  - name: wall_main_1_doorR
+    type: wall
+    size:
+    - 0.3771
+    - 1.5
+    - 0.02
+    pos:
+    - 2.5871
+    - 0
+    - 1.5
+  - name: wall_main_1_doorTop
+    type: wall
+    size:
+    - 0.65
+    - 0.475
+    - 0.02
+    pos:
+    - 1.56
+    - 0
+    - 2.525
+  - name: wall_main_1_doorL_backing
     type: wall
     backing: true
     backing_extended:
     - true
     - false
     size:
-    - 1.482145
+    - 0.455
     - 1.5
     - 0.1
     pos:
-    - 1.482144
+    - 0.455
     - 0
     - 1.5
+  - name: wall_main_1_doorR_backing
+    type: wall
+    backing: true
+    backing_extended:
+    - false
+    - false
+    size:
+    - 0.3771
+    - 1.5
+    - 0.1
+    pos:
+    - 2.5871
+    - 0
+    - 1.5
+  - name: wall_main_1_doorTop_backing
+    type: wall
+    backing: true
+    backing_extended:
+    - false
+    - false
+    size:
+    - 0.65
+    - 0.35
+    - 0.1
+    pos:
+    - 1.56
+    - 0
+    - 2.65
   - name: wall_right_1
     type: wall
     size:
@@ -304,6 +352,27 @@ room:
     - 1.0052
     - -4.965
     - -0.0
+  - name: floor_door
+    type: floor
+    size:
+    - 0.8
+    - 0.5
+    - 0.02
+    pos:
+    - 1.56
+    - 0.52
+    - 0.0
+  - name: floor_door_backing
+    type: floor
+    backing: true
+    size:
+    - 0.8
+    - 0.5
+    - 0.1
+    pos:
+    - 1.56
+    - 0.52
+    - 0.0
   wall_accessories:
   - name: wallaccessory
     type: wall_accessory
@@ -333,17 +402,6 @@ room:
     - null
     - -2.185
     - 1.107
-  - name: window_group
-    type: window
-    pos:
-    - 1.5105
-    - null
-    - 1.1981
-    size:
-    - 0.9856
-    - 0.03
-    - 2.0089
-    attach_to: wall_main_1
 front_group_1:
   group_origin:
   - 0
