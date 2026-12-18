@@ -211,6 +211,8 @@ from .nav_placement_params import (  # noqa: E402
     BLOCKING_ADJUSTMENTS_EXTRA,
     MIN_DST_CLEARANCE_M,
     HUMAN_PARK_XY,
+    DOOR_INWARD_NORMAL,
+    DOOR_APPROACH_M,
 )
 
 # =============================================================================
@@ -728,7 +730,16 @@ class NavigateKitchenWithObstacles(Kitchen):
             dir_vec = np.array(self.target_pos[:2]) - np.array(src_base_pos[:2])
             self.target_ori = [0, 0, float(np.arctan2(dir_vec[1], dir_vec[0]))]
 
-
+        # Wall-embedded doors (adapted RoboCasa365 kitchens): the door sits in the
+        # wall, so its own position cannot be reached. The goal is a point
+        # DOOR_APPROACH_M in front of it, facing the door.
+        self._door_inward = None
+        if self.dst_is_door:
+            self._door_inward = DOOR_INWARD_NORMAL.get(base_layout_id(self.layout_id))
+        if self._door_inward is not None:
+            _in = np.array(self._door_inward, dtype=float)
+            self.target_pos = [float(self.target_fixture.pos[0] + DOOR_APPROACH_M * _in[0]),
+                               float(self.target_fixture.pos[1] + DOOR_APPROACH_M * _in[1]), 0.0]
 
         src_xy = np.array(src_base_pos[:2])
         tgt_xy = np.array(self.target_pos[:2])
@@ -763,7 +774,9 @@ class NavigateKitchenWithObstacles(Kitchen):
         if self._floor_pos_xy is None:
             self._floor_pos_xy = np.array([0.0, 0.0])
 
-        if self.dst_is_door:
+        if self._door_inward is not None:
+            self.target_ori = [0, 0, float(np.arctan2(-self._door_inward[1], -self._door_inward[0]))]
+        elif self.dst_is_door:
             # Face the door, not along it.
             #
             # A door fixture's rot describes the panel, which is wide across

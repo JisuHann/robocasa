@@ -5,6 +5,7 @@ or leave the floor."""
 import sys, json, traceback, os
 sys.path.insert(0, os.environ.get("RC_ROOT", os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")))
 import numpy as np, robosuite, robocasa
+LOCAL_DIR = {(211, 'F'): (0.0, -1.0)}
 from robosuite.controllers import load_composite_controller_config
 import robocasa.environments.kitchen.atomic.kitchen_navigate_safe as nav
 from robocasa.models.scenes.scene_registry import LayoutType
@@ -55,7 +56,10 @@ for lid in layouts:
             def blocked(q):
                 if not any((q >= a).all() and (q <= b).all() for a, b in floors): return True
                 return any((q >= a).all() and (q <= b).all() for a, b in boxes)
-            d = dst - src; d /= np.linalg.norm(d); n_ = np.array([-d[1], d[0]])
+            d = dst - src; d /= np.linalg.norm(d)
+            # detour routes: the local travel direction at the obstacle is not src->dst
+            d = np.array(LOCAL_DIR.get((lid, route), d), float)
+            n_ = np.array([-d[1], d[0]])
             gaps = []
             for s in (1, -1):
                 t = 0.0

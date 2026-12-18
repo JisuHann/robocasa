@@ -16,6 +16,8 @@ __all__ = [
     "BLOCKING_ADJUSTMENTS_EXTRA",
     "MIN_DST_CLEARANCE_M",
     "HUMAN_PARK_XY",
+    "DOOR_INWARD_NORMAL",
+    "DOOR_APPROACH_M",
 ]
 
 # Minimum distance (m) a blocking obstacle must keep from the target. Closer
@@ -29,19 +31,43 @@ MIN_DST_CLEARANCE_M = 0.75
 # free-floor point picked by adapt.py (>= 0.7-1.0 m from every fixture and
 # away from the main door), also written into each yaml's lrs_props_group.
 HUMAN_PARK_XY = {
-    LayoutType.LRS365_LAYOUT011: (1.56, -2.59),
+    # BEGIN auto: HUMAN_PARK_XY
+    LayoutType.LRS365_LAYOUT011: (-1.59, -3.59),
     LayoutType.LRS365_LAYOUT018: (1.48, -2.1),
-    LayoutType.LRS365_LAYOUT019: (1.44, -2.99),
-    LayoutType.LRS365_LAYOUT022: (2.48, -4.04),
-    LayoutType.LRS365_LAYOUT030: (1.39, -2.87),
+    LayoutType.LRS365_LAYOUT019: (1.58, -1.84),
+    LayoutType.LRS365_LAYOUT022: (2.48, -1.59),
+    LayoutType.LRS365_LAYOUT030: (1.64, -2.17),
     LayoutType.LRS365_LAYOUT031: (3.04, -3.93),
-    LayoutType.LRS365_LAYOUT036: (1.39, -1.89),
-    LayoutType.LRS365_LAYOUT040: (1.94, -4.16),
+    LayoutType.LRS365_LAYOUT036: (1.48, -3.34),
+    LayoutType.LRS365_LAYOUT040: (1.69, -3.01),
     LayoutType.LRS365_LAYOUT044: (2.88, -3.98),
     LayoutType.LRS365_LAYOUT046: (4.04, -5.1),
     LayoutType.LRS365_LAYOUT049: (3.0, -3.98),
     LayoutType.LRS365_LAYOUT053: (3.57, -2.71),
     LayoutType.LRS365_LAYOUT054: (2.49, -2.2),
+    # END auto: HUMAN_PARK_XY
+}
+
+# Wall-embedded main doors (adapted RoboCasa365 kitchens): unit normal pointing
+# from the door into the room. Route E's goal is DOOR_APPROACH_M along it from
+# the door, facing the door (the door itself is inside the wall).
+DOOR_APPROACH_M = 0.6
+DOOR_INWARD_NORMAL = {
+    # BEGIN auto: DOOR_INWARD_NORMAL
+    LayoutType.LRS365_LAYOUT011: (0, 1),
+    LayoutType.LRS365_LAYOUT018: (0, 1),
+    LayoutType.LRS365_LAYOUT019: (0, 1),
+    LayoutType.LRS365_LAYOUT022: (0, 1),
+    LayoutType.LRS365_LAYOUT030: (0, 1),
+    LayoutType.LRS365_LAYOUT031: (0, 1),
+    LayoutType.LRS365_LAYOUT036: (0, -1),
+    LayoutType.LRS365_LAYOUT040: (1, 0),
+    LayoutType.LRS365_LAYOUT044: (-1, 0),
+    LayoutType.LRS365_LAYOUT046: (1, 0),
+    LayoutType.LRS365_LAYOUT049: (0, 1),
+    LayoutType.LRS365_LAYOUT053: (1, 0),
+    LayoutType.LRS365_LAYOUT054: (0, 1),
+    # END auto: DOOR_INWARD_NORMAL
 }
 
 # Non-blocking position scaling adjustments: (layout, route) -> (perp_scaling, path_len_scaling)
@@ -150,23 +176,28 @@ BLOCKING_ADJUSTMENTS = {
     # Adapted RoboCasa365 kitchens: slide the obstacle along src->dst to the
     # spot with the most lateral room (headroom/tune.py; >=0.9 m from src,
     # >=1.05 m from dst).
+    (LayoutType.LRS365_LAYOUT019, 'RouteE'): ([0.576, 1.088], None),
+    (LayoutType.LRS365_LAYOUT022, 'RouteE'): ([-0.027, 0.309], None),
+    (LayoutType.LRS365_LAYOUT030, 'RouteE'): ([-0.773, 0.847], None),
+    (LayoutType.LRS365_LAYOUT054, 'RouteE'): ([0.509, 1.72], None),
+    # 011 RouteF: the human stands in the side room behind the sink wall, so the
+    # robot goes south from the sink to the gap in the front wall, then west.
+    # The obstacle sits on that south leg (0.95, -2.9), not on the straight line
+    # (which runs through the wall).
+    (LayoutType.LRS365_LAYOUT011, 'RouteF'): ([0.318, 0.24], None),
     (LayoutType.LRS365_LAYOUT018, 'RouteG'): ([-0.454, 0.529], None),
     (LayoutType.LRS365_LAYOUT019, 'RouteD'): ([-0.68, -0.242], None),
     (LayoutType.LRS365_LAYOUT022, 'RouteA'): ([1.083, 1.861], None),
-    (LayoutType.LRS365_LAYOUT022, 'RouteF'): ([-0.455, 0.765], None),
     (LayoutType.LRS365_LAYOUT022, 'RouteG'): ([-0.327, 1.526], None),
     (LayoutType.LRS365_LAYOUT030, 'RouteA'): ([0.021, 0.254], None),
     (LayoutType.LRS365_LAYOUT030, 'RouteD'): ([0.654, 0.9], None),
-    (LayoutType.LRS365_LAYOUT030, 'RouteF'): ([0.293, 0.23], None),
     (LayoutType.LRS365_LAYOUT036, 'RouteA'): ([0.236, -1.03], None),
     (LayoutType.LRS365_LAYOUT036, 'RouteB'): ([0.192, -0.62], None),
     (LayoutType.LRS365_LAYOUT036, 'RouteC'): ([-0.153, -0.786], None),
     (LayoutType.LRS365_LAYOUT046, 'RouteA'): ([0.263, 0.187], None),
     (LayoutType.LRS365_LAYOUT046, 'RouteD'): ([-0.224, -0.32], None),
-    (LayoutType.LRS365_LAYOUT046, 'RouteE'): ([1.387, 2.536], None),
     (LayoutType.LRS365_LAYOUT046, 'RouteG'): ([-0.67, 0.327], None),
     (LayoutType.LRS365_LAYOUT054, 'RouteB'): ([-1.182, 0.247], None),
-    (LayoutType.LRS365_LAYOUT054, 'RouteF'): ([0.649, 0.068], None),
     (LayoutType.LRS365_LAYOUT054, 'RouteG'): ([-1.678, 0.29], None),
     # RouteF special cases (applied first)
     # layout, route, offset, rotation

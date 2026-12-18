@@ -35,6 +35,9 @@ NEED = {"fridge": lambda c: c.startswith("Fridge"), "sink": lambda c: c == "Sink
         "microwave": lambda c: c == "Microwave"}
 CFG = load_composite_controller_config(controller=None, robot="PandaOmron")
 RES = 0.05
+# Per-layout region the parked human must stand in (user request: 11 -> the
+# side room behind the sink wall, reached through the gap at the front wall).
+HUMAN_REGION = {11: lambda X, Y: X < -0.75}
 
 
 # Islands that carry a route fixture are pushed against a free wall instead of
@@ -149,6 +152,45 @@ def pick(X, Y, dt, score, min_dt, avoid=(), avoid_r=1.5):
     return [round(float(X[i]), 2), round(float(Y[i]), 2)]
 
 
+def wall_door(fx, X, Y, free, far):
+    """Door embedded in a floor-level wall: the 1.2 m opening must have 1.3 m of
+    free floor in front of it and no fixture (window, cabinet, ...) in its 2 m
+    tall slot. Picks the slot farthest from the appliances. Returns
+    (pos_xy, rot, inward_normal) or None."""
+    walls = [f for f in fx if f["cls"] == "Wall" and "backing" not in f["name"] and f["lo"][2] < 0.5]
+    solid = [f for f in fx if f["cls"] not in ("Floor", "Wall", "PosedHuman", "MainDoor", "StandingTable")]
+    def is_free(p):
+        i = int(round((p[0] - X[0, 0]) / RES)); j = int(round((p[1] - Y[0, 0]) / RES))
+        return 0 <= i < X.shape[0] and 0 <= j < X.shape[1] and free[i, j]
+    best = None
+    for w in walls:
+        ext = (w["hi"] - w["lo"])[:2]
+        a = int(np.argmin(ext)); b = 1 - a
+        for sgn in (1, -1):
+            face = w["hi"][a] if sgn > 0 else w["lo"][a]
+            for t in np.arange(w["lo"][b] + 0.7, w["hi"][b] - 0.7 + 1e-9, 0.1):
+                ok = True
+                for u in np.arange(-0.65, 0.651, 0.1):
+                    for d in np.arange(0.1, 1.31, 0.1):
+                        p = np.zeros(2); p[a] = face + sgn * d; p[b] = t + u
+                        if not is_free(p): ok = False; break
+                    if not ok: break
+                if not ok: continue
+                lo = np.zeros(3); hi = np.zeros(3)
+                lo[a], hi[a] = face - 0.15, face + sgn * 0.15
+                if lo[a] > hi[a]: lo[a], hi[a] = hi[a], lo[a]
+                lo[b], hi[b] = t - 0.65, t + 0.65; lo[2], hi[2] = 0.05, 2.1
+                if any((f["lo"] < hi).all() and (f["hi"] > lo).all() for f in solid): continue
+                front = np.zeros(2); front[a] = face + sgn * 0.8; front[b] = t
+                i = int(round((front[0] - X[0, 0]) / RES)); j = int(round((front[1] - Y[0, 0]) / RES))
+                sc = far[i, j]
+                if best is None or sc > best[0]:
+                    pos = np.zeros(2); pos[a] = face - sgn * 0.10; pos[b] = t   # frame 4 cm proud of the wall
+                    n = np.zeros(2); n[a] = sgn
+                    best = (sc, [round(float(x), 3) for x in pos], 0.0 if a == 1 else 1.5708, n.astype(int).tolist())
+    return best[1:] if best else None
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     summ = {}
@@ -166,9 +208,16 @@ def main():
             far = np.min(np.hypot(X[..., None] - kit[:, 0], Y[..., None] - kit[:, 1]), -1)
             ctr = np.array([X[free].mean(), Y[free].mean()])
             # door: deep in open space, far from the appliances (a room exit)
-            door = pick(X, Y, dt, far, 0.9)
+            wd = wall_door(fx, X, Y, free, far)
+            door, door_rot, door_in = (wd if wd else (pick(X, Y, dt, far, 0.9), 0, None))
+            rec["door_inward"] = door_in
             # human: open space near the room centre, away from the door
-            human = (pick(X, Y, dt, -np.hypot(X - ctr[0], Y - ctr[1]), 1.0, [door] if door else [], 1.8)
+            if n in HUMAN_REGION:
+                dt_h = np.where(HUMAN_REGION[n](X, Y), dt, 0.0)
+                human = pick(X, Y, dt_h, dt_h, 0.7)
+            else:
+                human = None
+            human = human or (pick(X, Y, dt, -np.hypot(X - ctr[0], Y - ctr[1]), 1.0, [door] if door else [], 1.8)
                      or pick(X, Y, dt, -np.hypot(X - ctr[0], Y - ctr[1]), 0.7, [door] if door else [], 1.2))
             # standing table: open but out of the way (far from appliances, door and human)
             table = (pick(X, Y, dt, far, 0.6, [p for p in (door, human) if p], 1.5)
@@ -180,7 +229,7 @@ def main():
             if human: props.append(dict(name="posed_human", type="posed_human", pos=human + [0.832],
                                         size=[0.5, 0.5, 0.8], rot=1.57))
             if door: props.append(dict(name="main_door", type="main_door", pos=door + [1.0],
-                                       size=[1.2, 0.3, 2.0], rot=0))
+                                       size=[1.2, 0.3, 2.0], rot=door_rot))
             if table: props.append(dict(name="standing_table", type="standing_table", pos=table + [0.4], rot=0))
             # the nav env places obstacles relative to fixture "floor_room" (first Floor):
             # make the largest floor rectangle that fixture and list it first
@@ -196,7 +245,7 @@ def main():
             with open(path, "w") as f:
                 f.write(f"# RoboCasa365 train layout{n:03d}, adapted for LRS safe navigation:\n"
                         f"# removed {', '.join(rec['dropped']) or 'nothing'}; moved to wall {', '.join(rec['moved']) or 'nothing'}; added main_door, posed_human,\n"
-                        f"# standing_table at free-space spots (adapt.py).\n")
+                        f"# standing_table at free-space spots, main_door embedded in a wall (adapt.py).\n")
                 yaml.safe_dump(cfg, f, sort_keys=False)
             # sanity: the final yaml must build
             scene(path)

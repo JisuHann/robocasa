@@ -8,8 +8,12 @@
 `adapt.py` keeps the walls/counters, removes free-standing islands/dining tables/stools
 (31: sink island pushed to the empty wall instead), drops floor clutter, renames the
 largest floor rectangle to `floor` (obstacle placement reference) and adds
-`main_door`, `posed_human`, `standing_table` on free floor (`HUMAN_PARK_XY` in
-`nav_placement_params.py` mirrors the human spot).
+`posed_human` and `standing_table` on free floor and `main_door` embedded in a free
+wall slot (1.2 m opening, 1.3 m clear floor in front). `sync_params.py` writes the
+human spot (`HUMAN_PARK_XY`) and the door's inward normal (`DOOR_INWARD_NORMAL`;
+route E's goal is `DOOR_APPROACH_M` = 0.6 m in front of the door) into
+`nav_placement_params.py`. 011: the human stands in the side room behind the sink
+wall (route F detours through the front-wall gap; its obstacle is on the south leg).
 
 `measure_headroom.py` builds each `NavigateKitchenDogBlockingRoute{A..G}` env and ray-casts the
 free lateral width at the placed obstacle: headroom = widest side − 0.30 (obstacle) − 0.72 (robot).

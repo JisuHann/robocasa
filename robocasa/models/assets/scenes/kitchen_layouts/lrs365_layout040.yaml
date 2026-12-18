@@ -1,6 +1,6 @@
 # RoboCasa365 train layout040, adapted for LRS safe navigation:
 # removed nothing; moved to wall nothing; added main_door, posed_human,
-# standing_table at free-space spots (adapt.py).
+# standing_table at free-space spots, main_door embedded in a wall (adapt.py).
 room:
   walls:
   - name: wall_left_1
@@ -697,8 +697,8 @@ lrs_props_group:
   - name: posed_human
     type: posed_human
     pos:
-    - 1.94
-    - -4.16
+    - 1.69
+    - -3.01
     - 0.832
     size:
     - 0.5
@@ -708,18 +708,18 @@ lrs_props_group:
   - name: main_door
     type: main_door
     pos:
-    - 0.89
-    - -2.66
+    - -0.1
+    - -2.634
     - 1.0
     size:
     - 1.2
     - 0.3
     - 2.0
-    rot: 0
+    rot: 1.5708
   - name: standing_table
     type: standing_table
     pos:
-    - 2.04
-    - -1.66
+    - 0.59
+    - -4.71
     - 0.4
     rot: 0

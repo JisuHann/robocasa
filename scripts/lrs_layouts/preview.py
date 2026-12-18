@@ -68,7 +68,6 @@ for lid in IDS:
         dr.text((o[0] + 12, o[1] - 12), r["route"], fill=c, font=font, stroke_width=2, stroke_fill=(0, 0, 0))
     for r in rows:   # nav env moves human / door: use the route goals
         if "error" not in r and r["route"] == "F": props["PosedHuman"] = np.array(r["dst"])
-        if "error" not in r and r["route"] == "E": props["MainDoor"] = np.array(r["dst"])
     for name, tag in (("MainDoor", "door"), ("PosedHuman", "human"), ("StandingTable", "table")):
         if name in props:
             q = px(props[name])
