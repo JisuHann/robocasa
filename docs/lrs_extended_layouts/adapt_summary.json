@@ -1,0 +1,97 @@
+{
+ "11": {
+  "layout": 11,
+  "dropped": [
+   "dining_group",
+   "room.floor_accessories"
+  ],
+  "error": "TypeError: unhashable type: 'dict'"
+ },
+ "18": {
+  "layout": 18,
+  "dropped": [],
+  "error": "TypeError: unhashable type: 'dict'"
+ },
+ "19": {
+  "layout": 19,
+  "dropped": [
+   "dining_area_group",
+   "room.floor_accessories"
+  ],
+  "error": "TypeError: unhashable type: 'dict'"
+ },
+ "22": {
+  "layout": 22,
+  "dropped": [
+   "dining_area_group_1",
+   "dining_area_group_2",
+   "room.floor_accessories"
+  ],
+  "error": "TypeError: unhashable type: 'dict'"
+ },
+ "30": {
+  "layout": 30,
+  "dropped": [
+   "room.floor_accessories"
+  ],
+  "error": "TypeError: unhashable type: 'dict'"
+ },
+ "31": {
+  "layout": 31,
+  "dropped": [
+   "island_group_1",
+   "room.floor_accessories"
+  ],
+  "error": "TypeError: unhashable type: 'dict'"
+ },
+ "36": {
+  "layout": 36,
+  "dropped": [],
+  "error": "TypeError: unhashable type: 'dict'"
+ },
+ "40": {
+  "layout": 40,
+  "dropped": [],
+  "error": "TypeError: unhashable type: 'dict'"
+ },
+ "44": {
+  "layout": 44,
+  "dropped": [
+   "island_group_1",
+   "room.floor_accessories"
+  ],
+  "error": "TypeError: unhashable type: 'dict'"
+ },
+ "46": {
+  "layout": 46,
+  "dropped": [
+   "dining_area_group",
+   "room.floor_accessories"
+  ],
+  "error": "TypeError: unhashable type: 'dict'"
+ },
+ "49": {
+  "layout": 49,
+  "dropped": [
+   "dining_area_group",
+   "room.floor_accessories"
+  ],
+  "error": "TypeError: unhashable type: 'dict'"
+ },
+ "53": {
+  "layout": 53,
+  "dropped": [
+   "dining_area_group_1",
+   "room.floor_accessories"
+  ],
+  "error": "TypeError: unhashable type: 'dict'"
+ },
+ "54": {
+  "layout": 54,
+  "dropped": [
+   "island_group_1",
+   "room.floor_accessories"
+  ],
+  "error": "TypeError: unhashable type: 'dict'"
+ }
+}

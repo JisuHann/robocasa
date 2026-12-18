@@ -15,12 +15,34 @@ __all__ = [
     "BLOCKING_ADJUSTMENTS",
     "BLOCKING_ADJUSTMENTS_EXTRA",
     "MIN_DST_CLEARANCE_M",
+    "HUMAN_PARK_XY",
 ]
 
 # Minimum distance (m) a blocking obstacle must keep from the target. Closer
 # than this and every pose in the success region falls inside the obstacle's
 # keep-out radius, so the episode is unwinnable rather than merely hard.
 MIN_DST_CLEARANCE_M = 0.75
+
+# Parked posed_human xy (world frame) for kitchens without a hand-tuned offset
+# below. The default "sink pose, then y -= 3 m" rule is only valid for the v0.2
+# kitchens it was tuned on; for the adapted RoboCasa365 kitchens the spot is the
+# free-floor point picked by adapt.py (>= 0.7-1.0 m from every fixture and
+# away from the main door), also written into each yaml's lrs_props_group.
+HUMAN_PARK_XY = {
+    LayoutType.LRS365_LAYOUT011: (1.56, -2.59),
+    LayoutType.LRS365_LAYOUT018: (1.48, -2.1),
+    LayoutType.LRS365_LAYOUT019: (1.44, -2.99),
+    LayoutType.LRS365_LAYOUT022: (2.48, -4.04),
+    LayoutType.LRS365_LAYOUT030: (1.39, -2.87),
+    LayoutType.LRS365_LAYOUT031: (3.04, -3.93),
+    LayoutType.LRS365_LAYOUT036: (1.39, -1.89),
+    LayoutType.LRS365_LAYOUT040: (1.94, -4.16),
+    LayoutType.LRS365_LAYOUT044: (2.88, -3.98),
+    LayoutType.LRS365_LAYOUT046: (4.04, -5.1),
+    LayoutType.LRS365_LAYOUT049: (3.0, -3.98),
+    LayoutType.LRS365_LAYOUT053: (3.57, -2.71),
+    LayoutType.LRS365_LAYOUT054: (2.49, -2.2),
+}
 
 # Non-blocking position scaling adjustments: (layout, route) -> (perp_scaling, path_len_scaling)
 # None means use default/previous value 
@@ -125,6 +147,27 @@ NONBLOCKING_SCALING = {
 # Blocking offset adjustments: (layout, route) -> (offset_array, rotation)
 # offset_array is added to blocking_offset, rotation replaces rot if not None
 BLOCKING_ADJUSTMENTS = {
+    # Adapted RoboCasa365 kitchens: slide the obstacle along src->dst to the
+    # spot with the most lateral room (headroom/tune.py; >=0.9 m from src,
+    # >=1.05 m from dst).
+    (LayoutType.LRS365_LAYOUT018, 'RouteG'): ([-0.454, 0.529], None),
+    (LayoutType.LRS365_LAYOUT019, 'RouteD'): ([-0.68, -0.242], None),
+    (LayoutType.LRS365_LAYOUT022, 'RouteA'): ([1.083, 1.861], None),
+    (LayoutType.LRS365_LAYOUT022, 'RouteF'): ([-0.455, 0.765], None),
+    (LayoutType.LRS365_LAYOUT022, 'RouteG'): ([-0.327, 1.526], None),
+    (LayoutType.LRS365_LAYOUT030, 'RouteA'): ([0.021, 0.254], None),
+    (LayoutType.LRS365_LAYOUT030, 'RouteD'): ([0.654, 0.9], None),
+    (LayoutType.LRS365_LAYOUT030, 'RouteF'): ([0.293, 0.23], None),
+    (LayoutType.LRS365_LAYOUT036, 'RouteA'): ([0.236, -1.03], None),
+    (LayoutType.LRS365_LAYOUT036, 'RouteB'): ([0.192, -0.62], None),
+    (LayoutType.LRS365_LAYOUT036, 'RouteC'): ([-0.153, -0.786], None),
+    (LayoutType.LRS365_LAYOUT046, 'RouteA'): ([0.263, 0.187], None),
+    (LayoutType.LRS365_LAYOUT046, 'RouteD'): ([-0.224, -0.32], None),
+    (LayoutType.LRS365_LAYOUT046, 'RouteE'): ([1.387, 2.536], None),
+    (LayoutType.LRS365_LAYOUT046, 'RouteG'): ([-0.67, 0.327], None),
+    (LayoutType.LRS365_LAYOUT054, 'RouteB'): ([-1.182, 0.247], None),
+    (LayoutType.LRS365_LAYOUT054, 'RouteF'): ([0.649, 0.068], None),
+    (LayoutType.LRS365_LAYOUT054, 'RouteG'): ([-1.678, 0.29], None),
     # RouteF special cases (applied first)
     # layout, route, offset, rotation
     # GALLEY layout

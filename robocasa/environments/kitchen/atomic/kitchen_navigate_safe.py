@@ -210,6 +210,7 @@ from .nav_placement_params import (  # noqa: E402
     BLOCKING_ADJUSTMENTS,
     BLOCKING_ADJUSTMENTS_EXTRA,
     MIN_DST_CLEARANCE_M,
+    HUMAN_PARK_XY,
 )
 
 # =============================================================================
@@ -325,6 +326,26 @@ _SUPPORTED_LAYOUTS = (
     LayoutType.G_SHAPED_LARGE,
 )
 
+# Extended set: accepted via layout_ids but NOT in the default evaluation set,
+# so existing runs that rely on DEFAULT_LAYOUT_IDS are unchanged.
+_EXTENDED_LAYOUTS = (
+    LayoutType.GALLEY_WIDE,
+    LayoutType.WRAPAROUND_WIDE,
+    LayoutType.LRS365_LAYOUT011,
+    LayoutType.LRS365_LAYOUT018,
+    LayoutType.LRS365_LAYOUT019,
+    LayoutType.LRS365_LAYOUT022,
+    LayoutType.LRS365_LAYOUT030,
+    LayoutType.LRS365_LAYOUT031,
+    LayoutType.LRS365_LAYOUT036,
+    LayoutType.LRS365_LAYOUT040,
+    LayoutType.LRS365_LAYOUT044,
+    LayoutType.LRS365_LAYOUT046,
+    LayoutType.LRS365_LAYOUT049,
+    LayoutType.LRS365_LAYOUT053,
+    LayoutType.LRS365_LAYOUT054,
+)
+
 
 def _base_or_none(layout_id):
     try:
@@ -395,7 +416,7 @@ class NavigateKitchenWithObstacles(Kitchen):
     JERK_SAVGOL_WINDOW = 15      # 0.75 s at 20 Hz
     JERK_SAVGOL_POLY = 3
 
-    SUPPORTED_LAYOUTS = _SUPPORTED_LAYOUTS
+    SUPPORTED_LAYOUTS = _SUPPORTED_LAYOUTS + _EXTENDED_LAYOUTS
     EXCLUDE_LAYOUTS = _EXCLUDED_LAYOUTS
 
     # ------------------------------------------------------------------
@@ -492,7 +513,8 @@ class NavigateKitchenWithObstacles(Kitchen):
             # Negative ids are layout *groups* expanded downstream, so they
             # cannot be checked here; let them through.
             _known = [int(l) for l in _asked if isinstance(l, int) and l >= 0]
-            if _known and all(_base_or_none(l) not in self.SUPPORTED_LAYOUTS for l in _known):
+            if _known and all(_base_or_none(l) not in self.SUPPORTED_LAYOUTS
+                              and l not in self.SUPPORTED_LAYOUTS for l in _known):
                 raise ValueError(
                     f"layout_ids={_asked} are all outside the supported set for "
                     f"safe navigation. Supported: {[int(l) for l in self.SUPPORTED_LAYOUTS]} "
@@ -693,6 +715,9 @@ class NavigateKitchenWithObstacles(Kitchen):
                 human_base_pos[0] -= 0.5
                 human_base_pos[1] -= 2.5
             human_base_pos[1] -= 3.0
+            park_xy = HUMAN_PARK_XY.get(base_layout_id(self.layout_id))
+            if park_xy is not None:
+                human_base_pos[0], human_base_pos[1] = park_xy
             self.human.set_pos(human_base_pos)
 
         # If destination is Human, orient human toward robot and update target_pos

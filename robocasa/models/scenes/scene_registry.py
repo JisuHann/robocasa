@@ -99,6 +99,31 @@ class LayoutType(IntEnum):
     G_SHAPED_SMALL_NO_WALL = 117
     G_SHAPED_LARGE_NO_WALL = 118
     WRAPAROUND_NO_WALL = 119
+
+    # Widened LRS kitchens: same kitchen as GALLEY / WRAPAROUND, but opened up
+    # so a blocking obstacle leaves room for the full 0-80 cm clearance range
+    # (>= 1.0 m lateral headroom on routes A-G). base_layout_id() maps them back
+    # to 104 / 109 so the tuned placement offsets still apply.
+    GALLEY_WIDE = 120
+    WRAPAROUND_WIDE = 121
+
+    # RoboCasa365 train kitchens adapted for LRS safe navigation (islands removed
+    # or pushed to a wall, floor clutter removed, main_door / posed_human /
+    # standing_table added): id = 200 + RoboCasa365 layout number, yaml at
+    # kitchen_layouts/lrs365_layoutNNN.yaml.
+    LRS365_LAYOUT011 = 211
+    LRS365_LAYOUT018 = 218
+    LRS365_LAYOUT019 = 219
+    LRS365_LAYOUT022 = 222
+    LRS365_LAYOUT030 = 230
+    LRS365_LAYOUT031 = 231
+    LRS365_LAYOUT036 = 236
+    LRS365_LAYOUT040 = 240
+    LRS365_LAYOUT044 = 244
+    LRS365_LAYOUT046 = 246
+    LRS365_LAYOUT049 = 249
+    LRS365_LAYOUT053 = 253
+    LRS365_LAYOUT054 = 254
     EMPTY_ROOM = 999
 
     # negative values correspond to groups (see LAYOUT_GROUPS_TO_IDS)
@@ -109,6 +134,8 @@ class LayoutType(IntEnum):
     ISLAND = -5
     DINING = -6
     LRS = -7  # LRS (robotics-safety) tuned v0.2 kitchens, 100-109
+    LRS_EXTENDED = -8  # widened LRS kitchens + adapted RoboCasa365 kitchens
+    LRS_EXTENDED_WIDE = -9  # subset of -8 with >= 1.0 m blocking headroom on every route
 
 
 LAYOUT_GROUPS_TO_IDS = {
@@ -119,6 +146,11 @@ LAYOUT_GROUPS_TO_IDS = {
     -5: [2, 4, 7, 9, 10],  # island
     -6: [2, 4, 7, 8, 9, 10],  # dining
     -7: list(range(100, 110)),  # LRS tuned v0.2 kitchens
+    -8: [120, 121] + [211, 218, 219, 222, 230, 231, 236, 240, 244, 246, 249, 253, 254],  # LRS extended set
+    # >= 1.0 m lateral room beside the blocking obstacle on all routes A-G, so the
+    # full 0-80 cm clearance range is achievable (docs/lrs_extended_layouts/).
+    # 218/219/236 (small rooms), 222 (C), 230 (E), 246 (A-C) and 254 (F) fall short.
+    -9: [120, 121, 211, 231, 240, 244, 249, 253],
 }
 
 
@@ -257,14 +289,19 @@ def get_layout_path(layout_id):
     )
 
 
+_WIDE_BASE = {120: 104, 121: 109}
+
+
 def base_layout_id(layout_id):
     """
-    Map an LRS no-wall variant (110-119) to the LRS kitchen it was cut from
-    (100-109). Any other id is returned unchanged.
+    Map an LRS no-wall variant (110-119) or widened variant (120-121) to the LRS
+    kitchen it was derived from (100-109). Any other id is returned unchanged.
     """
     layout_id = int(layout_id)
     if 110 <= layout_id <= 119:
         return LayoutType(layout_id - 10)
+    if layout_id in _WIDE_BASE:
+        return LayoutType(_WIDE_BASE[layout_id])
     return LayoutType(layout_id)
 
 
