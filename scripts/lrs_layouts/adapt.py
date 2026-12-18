@@ -35,6 +35,8 @@ NEED = {"fridge": lambda c: c.startswith("Fridge"), "sink": lambda c: c == "Sink
         "microwave": lambda c: c == "Microwave"}
 CFG = load_composite_controller_config(controller=None, robot="PandaOmron")
 RES = 0.05
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from edits2 import CUSTOM  # noqa: E402
 # ---------------------------------------------------------------------------
 # Per-layout edits (user requests, 2026-12-18). Image directions in the top-down
 # previews: up = +x, down = -x, left = +y, right = -y.
@@ -58,11 +60,19 @@ STRETCH = {
     44: [(1, 1.0, -2.65)],                # sink wall pushed further left
 }
 # parked human: region mask and/or a target spot (closest free spot wins)
-HUMAN_REGION = {11: lambda X, Y: X < -0.75}
+HUMAN_REGION = {}
+# (x, y[, min clearance to fixtures/walls]); a small clearance puts the human against a wall
 HUMAN_TARGET = {54: (1.5, -2.2),          # a bit lower than before (2.49, -2.2)
-                22: (1.0, -1.2)}          # bottom-left free corner
+                11: (-2.3, -3.6, 0.4),    # side room, against its bottom wall
+                18: (3.2, -0.9, 0.4),     # top-left corner
+                22: (1.1, -0.4, 0.35),    # left, against the wall
+                31: (5.1, -0.45, 0.4),    # top-left corner
+                53: (6.6, -1.2, 0.45)}    # the top-left alcove
 # standing table: "up" = max x, or in front of a named window
 TABLE_UP = {46, 36}
+# keep the door / table where they were when a fixture move would shift them
+DOOR_NEAR = {54: (2.06, -5.89), 11: (2.93, -4.74)}
+TABLE_NEAR = {22: (2.08, -6.34), 19: (4.59, -3.89), 11: (4.31, -4.04), 54: (0.59, -5.2)}
 TABLE_WINDOW = {30: "window_group_3_room"}   # under the window on the left (y=0) wall
 
 
@@ -176,6 +186,8 @@ def apply_edits(cfg, n, rec):
         _coffee_to(cfg, COFFEE_TO[n])
     for axis, d, s in STRETCH.get(n, []):
         rec.setdefault("stretch", []).append(["xy"[axis], d, stretch(cfg, axis, d, s)])
+    if n in CUSTOM:        # fixture moves (edits2.py), on the stretched layout
+        CUSTOM[n](cfg); rec["custom"] = CUSTOM[n].__name__
 
 
 # Islands that carry a route fixture are pushed against a free wall instead of
@@ -444,7 +456,8 @@ def main():
             # clear floor in front of the door, relaxed for small rooms; last resort:
             # put the door where a window is and remove the window
             for depth, allow_window in ((1.3, False), (1.0, False), (0.8, False), (1.3, True), (1.0, True), (0.8, True)):
-                wd = wall_door(fx, X, Y, free, far, (), depth, allow_window)
+                sc = far if n not in DOOR_NEAR else -np.hypot(X - DOOR_NEAR[n][0], Y - DOOR_NEAR[n][1])
+                wd = wall_door(fx, X, Y, free, sc, (), depth, allow_window)
                 if wd: rec["door_depth"] = depth; break
             if wd:
                 *wd, wins = wd
@@ -461,8 +474,8 @@ def main():
             else:
                 human = None
             if human is None and n in HUMAN_TARGET:
-                hx, hy = HUMAN_TARGET[n]
-                human = pick(X, Y, dt, -np.hypot(X - hx, Y - hy), 0.7, [door] if door else [], 1.2)
+                hx, hy, *md = HUMAN_TARGET[n]
+                human = pick(X, Y, dt, -np.hypot(X - hx, Y - hy), md[0] if md else 0.7, [door] if door else [], 1.2)
             human = human or (pick(X, Y, dt, -np.hypot(X - ctr[0], Y - ctr[1]), 1.0, [door] if door else [], 1.8)
                      or pick(X, Y, dt, -np.hypot(X - ctr[0], Y - ctr[1]), 0.7, [door] if door else [], 1.2))
             # standing table: open but out of the way (far from appliances, door and human)
@@ -475,6 +488,9 @@ def main():
                 c = (w["lo"] + w["hi"]) / 2; a = int(np.argmin((w["hi"] - w["lo"])[:2]))
                 inward = np.sign(ctr[a] - c[a]); tgt = c[:2].copy(); tgt[a] += inward * 0.5
                 table = pick(X, Y, dt, -np.hypot(X - tgt[0], Y - tgt[1]), 0.35, avoid, 1.0)
+            if n in TABLE_NEAR:
+                tx, ty = TABLE_NEAR[n]
+                table = pick(X, Y, dt, -np.hypot(X - tx, Y - ty), 0.4, avoid, 1.0)
             table = table or (pick(X, Y, dt, far, 0.6, avoid, 1.5) or pick(X, Y, dt, far, 0.4, avoid, 1.0))
             rec.update(door=door, human=human, table=table,
                        free_area=round(float(free.sum() * RES * RES), 1),

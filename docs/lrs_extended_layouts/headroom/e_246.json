@@ -4,11 +4,11 @@
   "route": "A",
   "default": [
    2.851,
-   -3.707
+   -4.007
   ],
   "obs": [
    2.471,
-   -2.115
+   -2.415
   ],
   "src": [
    2.26,
@@ -16,46 +16,46 @@
   ],
   "dst": [
    3.25,
-   -5.35
+   -5.85
   ],
-  "gap_left": 4.0,
-  "gap_right": 2.56,
+  "gap_left": 3.98,
+  "gap_right": 2.54,
   "start_inside": false,
-  "cmax": 2.98
+  "cmax": 2.96
  },
  {
   "layout": 246,
   "route": "B",
   "default": [
-   3.541,
-   -2.103
+   3.843,
+   -2.403
   ],
   "obs": [
-   3.541,
-   -2.103
+   3.106,
+   -1.862
   ],
   "src": [
    2.26,
    -1.24
   ],
   "dst": [
-   4.4,
-   -2.68
+   4.9,
+   -3.18
   ],
-  "gap_left": 1.56,
-  "gap_right": 0.94,
+  "gap_left": 1.42,
+  "gap_right": 5.26,
   "start_inside": false,
-  "cmax": 0.54
+  "cmax": 4.24
  },
  {
   "layout": 246,
   "route": "C",
   "default": [
-   3.208,
+   3.698,
    -1.21
   ],
   "obs": [
-   3.208,
+   3.698,
    -1.21
   ],
   "src": [
@@ -63,108 +63,108 @@
    -1.24
   ],
   "dst": [
-   4.16,
+   4.66,
    -1.02
   ],
   "gap_left": 0.5,
-  "gap_right": 1.68,
+  "gap_right": 2.18,
   "start_inside": false,
-  "cmax": 0.66
+  "cmax": 1.16
  },
  {
   "layout": 246,
   "route": "D",
   "default": [
-   3.706,
-   -4.28
+   3.907,
+   -4.78
   ],
   "obs": [
-   3.706,
-   -4.28
+   3.907,
+   -4.78
   ],
   "src": [
-   4.4,
-   -2.68
+   4.9,
+   -3.18
   ],
   "dst": [
    3.25,
-   -5.35
+   -5.85
   ],
-  "gap_left": 4.62,
-  "gap_right": 0.4,
+  "gap_left": 4.98,
+  "gap_right": 0.3,
   "start_inside": false,
-  "cmax": 3.6
+  "cmax": 3.96
  },
  {
   "layout": 246,
   "route": "E",
   "default": [
-   6.123,
+   6.323,
    -4.744
   ],
   "obs": [
-   6.123,
+   6.323,
    -4.744
   ],
   "src": [
-   4.16,
+   4.66,
    -1.02
   ],
   "dst": [
    7.43,
    -7.22
   ],
-  "gap_left": 1.16,
-  "gap_right": 3.48,
+  "gap_left": 0.9,
+  "gap_right": 3.6,
   "start_inside": false,
-  "cmax": 2.46
+  "cmax": 2.58
  },
  {
   "layout": 246,
   "route": "F",
   "default": [
-   4.149,
-   -4.358
+   4.291,
+   -4.893
   ],
   "obs": [
-   4.149,
-   -4.358
+   4.291,
+   -4.893
   ],
   "src": [
-   4.4,
-   -2.68
+   4.9,
+   -3.18
   ],
   "dst": [
    4.04,
-   -5.1
+   -5.6
   ],
-  "gap_left": 3.02,
-  "gap_right": 1.12,
+  "gap_left": 3.88,
+  "gap_right": 0.8,
   "start_inside": false,
-  "cmax": 2.0
+  "cmax": 2.86
  },
  {
   "layout": 246,
   "route": "G",
   "default": [
-   3.203,
-   -2.095
+   3.505,
+   -2.395
   ],
   "obs": [
-   2.533,
-   -1.768
+   2.761,
+   -1.979
   ],
   "src": [
    1.41,
    -1.22
   ],
   "dst": [
-   4.4,
-   -2.68
+   4.9,
+   -3.18
   ],
-  "gap_left": 1.18,
-  "gap_right": 5.78,
+  "gap_left": 1.44,
+  "gap_right": 5.66,
   "start_inside": false,
-  "cmax": 4.76
+  "cmax": 4.64
  }
 ]

@@ -6,7 +6,10 @@ from where the env parks the human), cut the wall + backing around it, lay a
 floor strip behind it, move the door entry. The patched text must parse to
 exactly the config the same edits produce on the parsed yaml.
 
-Usage: base_doors.py ROOT OUT_JSON ID=FILE:HX,HY [...]
+Usage: base_doors.py ROOT OUT_JSON ID=FILE:HX,HY[:TX,TY] [...]
+  HX,HY  where the env parks the human (door slot stays >= 1.5 m away)
+  TX,TY  optional target: pick the slot nearest this point instead of the old door
+The standing table is avoided too (no slot whose approach is within 1.3 m of it).
 """
 import sys, os, copy, json, re
 import numpy as np, yaml
@@ -14,8 +17,8 @@ import numpy as np, yaml
 ROOT, OUTJ = sys.argv[1], sys.argv[2]
 JOBS = []
 for a in sys.argv[3:]:
-    lid, rest = a.split("=", 1); f, h = rest.split(":")
-    JOBS.append((int(lid), f, [float(x) for x in h.split(",")]))
+    lid, rest = a.split("=", 1); f, h, *t = rest.split(":")
+    JOBS.append((int(lid), f, [float(x) for x in h.split(",")], [float(x) for x in t[0].split(",")] if t else None))
 sys.argv = ["adapt.py", ROOT, os.path.join(os.path.dirname(os.path.abspath(__file__)), "dbgout")]
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "adapt.py")).read().split("def main():")[0])
 KL = os.path.join(ROOT, "robocasa/models/assets/scenes/kitchen_layouts")
@@ -78,7 +81,7 @@ def set_key(lines, i, j, key, value):
 
 
 res = {}
-for lid, fname, human in JOBS:
+for lid, fname, human, target in JOBS:
     path = os.path.join(KL, fname)
     text = open(path).read(); cfg = yaml.safe_load(text)
     fx = scene(path)
@@ -86,7 +89,11 @@ for lid, fname, human in JOBS:
     md = [f for f in fx if f["cls"] == "MainDoor"][0]
     old = ((md["lo"] + md["hi"]) / 2)[:2]
     X, Y, free, dt = grid(fx)
-    score = -np.hypot(X - old[0], Y - old[1]) - 100.0 * (np.hypot(X - human[0], Y - human[1]) < 1.5)
+    ref = np.array(target) if target else old
+    tb = [((f["lo"] + f["hi"]) / 2)[:2] for f in fx if f["cls"] == "StandingTable"]
+    score = -np.hypot(X - ref[0], Y - ref[1]) - 100.0 * (np.hypot(X - human[0], Y - human[1]) < 1.5)
+    for t in tb:
+        score = score - 100.0 * (np.hypot(X - t[0], Y - t[1]) < 1.3)
     wd = None
     for depth, allow_window in ((1.3, False), (1.0, False), (0.8, False), (1.3, True), (1.0, True), (0.8, True)):
         wd = wall_door(fx, X, Y, free, score, (), depth, allow_window)

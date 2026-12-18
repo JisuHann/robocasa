@@ -657,7 +657,7 @@ left_group:
   - name: counter_1
     type: counter
     interior_obj: sink
-    obj_x_percent: 0.52
+    obj_x_percent: 0.251
     obj_y_percent: 0.01
     size:
     - 2.388
@@ -696,15 +696,6 @@ left_group:
       panel_cabinet:
         solid_body: true
         panel_type: slab
-  - name: dishwasher
-    type: dishwasher
-    size:
-    - 0.6
-    - 0.6
-    - 0.89
-    align_to: panel_cab
-    side: right
-    alignment: top_back
   - name: stack_1
     type: stack
     levels:
@@ -718,12 +709,21 @@ left_group:
     - 0.6
     - 0.84
     open_top: true
-    align_to: dishwasher
+    align_to: panel_cab
     side: right
     alignment: top_back
     configs:
       hinge_cabinet:
         open_top: true
+  - name: dishwasher
+    type: dishwasher
+    size:
+    - 0.6
+    - 0.6
+    - 0.89
+    align_to: stack_1
+    side: right
+    alignment: top_back
   - name: stack_2
     type: stack
     size:
@@ -736,7 +736,7 @@ left_group:
     percentages:
     - 0.75
     - 0.25
-    align_to: stack_1
+    align_to: dishwasher
     side: right
     alignment: top_back
   - name: box
@@ -819,7 +819,7 @@ right_group:
   - 0
   group_pos:
   - 5.222
-  - 0.0
+  - -1.3
   group_z_rot: -1.5707962925663537
   bottom_row:
   - name: box
@@ -899,7 +899,7 @@ lrs_props_group:
   - name: posed_human
     type: posed_human
     pos:
-    - -1.59
+    - -2.24
     - -3.59
     - 0.832
     size:

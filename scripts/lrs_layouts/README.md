@@ -38,3 +38,19 @@ Group `-9` = layouts with headroom ≥ 1.0 m on all routes.
   these kitchens is retired (`pre-wall-door` comments in `nav_placement_params.py`).
 - Placement tables (`BLOCKING_ADJUSTMENTS`, `NONBLOCKING_SCALING`, `DOOR_INWARD_NORMAL`,
   `HUMAN_PARK_XY`): an entry for the exact layout id wins over the base kitchen's.
+
+## Fixture moves (2026-12-19)
+
+- `edits2.py` holds per-layout fixture moves (fridge / stove / sink / coffee
+  machine), applied by `adapt.py` after strip + stretch. `DOOR_NEAR` / `TABLE_NEAR`
+  in `adapt.py` keep the door and table where they were when a move would shift
+  them; `HUMAN_TARGET` takes an optional min clearance (human against a wall).
+- Coffee-machine placement `pos` x: +1 is the group-local +x end of the counter.
+- 108's door moved left along the same wall so it no longer faces the standing
+  table (`base_doors.py ... ID=FILE:HX,HY:TX,TY`, table avoided automatically).
+- 121: stove 0.6 m further along the wall (route C longer).
+- 222: the peninsula stovetop moved to the bottom-wall counter (route C was 1.4 m);
+  246: island + coffee peninsula 0.5 m further from the wall run (routes B, C).
+- After re-tuning, every route of all 20 layouts has >= 1.0 m lateral room at the
+  blocking obstacle (>= 0.8 m clearance is reachable); `preview_labeled.py`
+  overlays fixture class names on the top view.

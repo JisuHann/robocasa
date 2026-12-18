@@ -124,11 +124,11 @@ room:
     enclosing_wall: true
     wall_side: front
     size:
-    - 1.005
+    - 1.055
     - 1.5
     - 0.02
     pos:
-    - 1.005
+    - 1.055
     - -6.538
     - 1.5
   - name: wall_front_doorR
@@ -136,11 +136,11 @@ room:
     enclosing_wall: true
     wall_side: front
     size:
-    - 0.37
+    - 0.32
     - 1.5
     - 0.02
     pos:
-    - 3.68
+    - 3.73
     - -6.538
     - 1.5
   - name: wall_front_doorTop
@@ -152,7 +152,7 @@ room:
     - 0.475
     - 0.02
     pos:
-    - 2.66
+    - 2.76
     - -6.538
     - 2.525
   - name: wall_front_doorL_backing
@@ -164,11 +164,11 @@ room:
     - true
     - false
     size:
-    - 1.005
+    - 1.055
     - 1.5
     - 0.1
     pos:
-    - 1.005
+    - 1.055
     - -6.538
     - 1.5
   - name: wall_front_doorR_backing
@@ -180,11 +180,11 @@ room:
     - false
     - true
     size:
-    - 0.37
+    - 0.32
     - 1.5
     - 0.1
     pos:
-    - 3.68
+    - 3.73
     - -6.538
     - 1.5
   - name: wall_front_doorTop_backing
@@ -200,7 +200,7 @@ room:
     - 0.35
     - 0.1
     pos:
-    - 2.66
+    - 2.76
     - -6.538
     - 2.65
   floor:
@@ -232,7 +232,7 @@ room:
     - 0.5
     - 0.02
     pos:
-    - 2.66
+    - 2.76
     - -7.058
     - 0.0
   - name: floor_door_backing
@@ -243,7 +243,7 @@ room:
     - 0.5
     - 0.1
     pos:
-    - 2.66
+    - 2.76
     - -7.058
     - 0.0
   wall_accessories:
@@ -694,7 +694,7 @@ left_group:
     placement:
       fixture: counter_1_left_group
       sample_region_kwargs:
-        ref: stack_1
+        ref: stack_5
       size:
       - 1.0
       - 0.4
@@ -708,17 +708,17 @@ left_group:
     type: coffee_machine
     placement:
       fixture: counter_1_left_group
-      sample_region_kwargs:
-        ref: stack_5
       size:
       - 1.0
       - 0.52
       pos:
-      - null
+      - ref
       - 1.0
       rotation:
-      - 0
-      - 0
+      - 0.0
+      - 0.0
+      sample_region_kwargs:
+        ref: stack_1_left_group
   - name: electric_kettle
     type: electric_kettle
     enable: false
@@ -980,8 +980,8 @@ lrs_props_group:
   - name: posed_human
     type: posed_human
     pos:
-    - 1.89
-    - -3.4
+    - 3.08
+    - -0.95
     - 0.832
     size:
     - 0.5
@@ -991,7 +991,7 @@ lrs_props_group:
   - name: main_door
     type: main_door
     pos:
-    - 2.66
+    - 2.76
     - -6.638
     - 1.0
     size:

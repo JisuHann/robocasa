@@ -236,14 +236,15 @@ room:
     pos: [1.555, -6.04, 0.0]
 main_group:
   bottom_row:
+  # stove 0.6 m further along the wall (route C, fridge -> stove, is longer)
   - name: counter_main
     type: counter
     size:
-    - 3
+    - 3.6
     - 0.65
     - 0.92
     pos:
-    - 1.2
+    - 1.5
     - -0.325
     - 0.46
   - name: stove
@@ -258,7 +259,7 @@ main_group:
   - name: counter_1
     type: counter
     size:
-    - 2.4
+    - 1.8
     - 0.65
     - 0.92
     align_to: stove
@@ -304,6 +305,15 @@ main_group:
     - 0.92
     align_to: cab_main
     side: right
+  - name: cab_2
+    type: hinge_cabinet
+    default_config_name: cab_top
+    size:
+    - 0.6
+    - 0.4
+    - 0.92
+    align_to: cab_1
+    side: right
   - name: hood
     type: hood
     size:
@@ -320,11 +330,11 @@ main_group:
     type: open_cabinet
     default_config_name: shelves
     size:
-    - 1.65
+    - 1.05
     - 0.4
     - 0.92
     offset:
-    - 0.95
+    - 1.55
     - 0
     - 0.0
     align_to: cab_1
@@ -387,6 +397,24 @@ main_group:
     - 0.84
     align_to: stack_1
     side: left
+  - name: stack_2b
+    type: stack
+    levels:
+    - drawer
+    - drawer
+    - drawer
+    - drawer
+    percentages:
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    size:
+    - 0.6
+    - 0.6
+    - 0.84
+    align_to: stack_2
+    side: right
   - name: stack_3
     type: stack
     levels:

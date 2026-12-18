@@ -625,11 +625,11 @@ left_group_1:
   - name: counter_1
     type: counter
     pos:
-    - 0.6442
+    - -0.0375
     - -0.3249
     - 0.46
     size:
-    - 0.542002
+    - 1.905
     - 0.650008
     - 0.92
   - name: stove
@@ -692,6 +692,16 @@ left_group_1:
     orientation: left
     panel_config:
       handle_vpos: bottom
+  - name: hingecabinet_0
+    type: hinge_cabinet
+    size:
+    - 1.364
+    - 0.4
+    - 0.92
+    pos:
+    - -0.308
+    - -0.2
+    - 1.84
   - name: hingecabinet_1
     type: hinge_cabinet
     pos:
@@ -770,9 +780,45 @@ left_group_1:
     - 0.6
     - 0.89
     pos:
-    - 0.4232
+    - -0.94
     - -0.2999
     - 0.445
+  - name: stack_0a
+    type: stack
+    levels:
+    - hinge_cabinet
+    - drawer
+    percentages:
+    - 0.75
+    - 0.25
+    size:
+    - 0.6815
+    - 0.6
+    - 0.84
+    pos:
+    - -0.54925
+    - -0.3
+    - 0.47
+  - name: stack_0b
+    type: stack
+    levels:
+    - drawer
+    - drawer
+    - drawer
+    - drawer
+    percentages:
+    - 0.25
+    - 0.25
+    - 0.25
+    - 0.25
+    size:
+    - 0.6815
+    - 0.6
+    - 0.84
+    pos:
+    - 0.1322500000000001
+    - -0.3
+    - 0.47
   - name: cube_2
     type: box
     size:
@@ -789,14 +835,14 @@ left_group_1:
     placement:
       fixture: counter_1_left_group_1
       size:
-      - 1.0
+      - 0.25
       - 0.52
       pos:
-      - 1.0
+      - -1.0
       - 1.0
       rotation:
-      - 0
-      - 0
+      - 0.0
+      - 0.0
   - name: toaster_oven
     type: toaster_oven
     enable: false
@@ -823,8 +869,8 @@ lrs_props_group:
   - name: posed_human
     type: posed_human
     pos:
-    - 2.93
-    - -3.58
+    - 2.98
+    - -3.68
     - 0.832
     size:
     - 0.5

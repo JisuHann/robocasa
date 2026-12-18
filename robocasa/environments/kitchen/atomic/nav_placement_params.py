@@ -34,18 +34,18 @@ HUMAN_PARK_XY = {
     # GALLEY's sink-minus-3 m rule lands past the end of the widened floor
     LayoutType.GALLEY_WIDE: (0.77, -8.06),
     # BEGIN auto: HUMAN_PARK_XY
-    LayoutType.LRS365_LAYOUT011: (-1.59, -3.59),
-    LayoutType.LRS365_LAYOUT018: (1.89, -3.4),
-    LayoutType.LRS365_LAYOUT019: (2.13, -2.09),
-    LayoutType.LRS365_LAYOUT022: (1.28, -1.19),
+    LayoutType.LRS365_LAYOUT011: (-2.24, -3.59),
+    LayoutType.LRS365_LAYOUT018: (3.08, -0.95),
+    LayoutType.LRS365_LAYOUT019: (2.13, -2.14),
+    LayoutType.LRS365_LAYOUT022: (1.08, -0.39),
     LayoutType.LRS365_LAYOUT030: (2.19, -2.62),
-    LayoutType.LRS365_LAYOUT031: (3.04, -3.93),
+    LayoutType.LRS365_LAYOUT031: (5.09, -0.43),
     LayoutType.LRS365_LAYOUT036: (1.98, -2.49),
     LayoutType.LRS365_LAYOUT040: (1.69, -2.61),
-    LayoutType.LRS365_LAYOUT044: (2.93, -3.58),
-    LayoutType.LRS365_LAYOUT046: (4.04, -5.1),
+    LayoutType.LRS365_LAYOUT044: (2.98, -3.68),
+    LayoutType.LRS365_LAYOUT046: (4.04, -5.6),
     LayoutType.LRS365_LAYOUT049: (3.0, -3.98),
-    LayoutType.LRS365_LAYOUT053: (3.57, -2.71),
+    LayoutType.LRS365_LAYOUT053: (6.62, -1.21),
     LayoutType.LRS365_LAYOUT054: (1.49, -2.2),
     # END auto: HUMAN_PARK_XY
 }
@@ -192,22 +192,28 @@ BLOCKING_ADJUSTMENTS = {
     # Adapted RoboCasa365 kitchens: slide the obstacle along src->dst to the
     # spot with the most lateral room (headroom/tune.py; >=0.9 m from src,
     # >=1.05 m from dst).
-    (LayoutType.LRS365_LAYOUT019, 'RouteD'): ([-0.384, -0.1], None),
+    (LayoutType.LRS365_LAYOUT019, 'RouteD'): ([-0.525, -0.188], None),
     (LayoutType.LRS365_LAYOUT019, 'RouteE'): ([0.334, 1.603], None),
     (LayoutType.LRS365_LAYOUT022, 'RouteA'): ([1.083, 1.861], None),
-    (LayoutType.LRS365_LAYOUT022, 'RouteE'): ([-0.027, 0.309], None),
+    (LayoutType.LRS365_LAYOUT022, 'RouteE'): ([-0.507, 0.471], None),
     (LayoutType.LRS365_LAYOUT022, 'RouteG'): ([-0.327, 1.526], None),
     (LayoutType.LRS365_LAYOUT030, 'RouteG'): ([-0.206, -0.056], None),
     (LayoutType.LRS365_LAYOUT040, 'RouteA'): ([0.064, -1.001], None),
     (LayoutType.LRS365_LAYOUT040, 'RouteB'): ([-0.07, -0.505], None),
     (LayoutType.LRS365_LAYOUT046, 'RouteA'): ([-0.38, 1.592], None),
-    (LayoutType.LRS365_LAYOUT046, 'RouteG'): ([-0.67, 0.327], None),
+    (LayoutType.LRS365_LAYOUT046, 'RouteG'): ([-0.744, 0.416], None),
     (LayoutType.LRS365_LAYOUT053, 'RouteA'): ([1.058, -0.972], None),
     (LayoutType.LRS365_LAYOUT053, 'RouteD'): ([0.541, 0.261], None),
     (LayoutType.LRS365_LAYOUT053, 'RouteE'): ([-0.986, -0.28], None),
     (LayoutType.LRS365_LAYOUT054, 'RouteB'): ([-1.182, 0.247], None),
     (LayoutType.LRS365_LAYOUT054, 'RouteE'): ([0.509, 1.72], None),
     (LayoutType.LRS365_LAYOUT054, 'RouteG'): ([-1.579, 0.273], None),
+    (LayoutType.LRS365_LAYOUT018, 'RouteD'): ([0.861, 0.929], None),
+    (LayoutType.LRS365_LAYOUT022, 'RouteC'): ([0.721, 1.666], None),
+    (LayoutType.LRS365_LAYOUT031, 'RouteF'): ([-2.292, -1.622], None),
+    (LayoutType.LRS365_LAYOUT040, 'RouteC'): ([0.062, -1.001], None),
+    (LayoutType.LRS365_LAYOUT040, 'RouteE'): ([-0.332, -0.968], None),
+    (LayoutType.LRS365_LAYOUT046, 'RouteB'): ([-0.737, 0.541], None),
     # 011 RouteA/D: the coffee machine is in the side room, so both detour through
     # the front-wall gap; obstacles sit on the first leg (A: fridge -> gap at
     # (2.4, -2.4); D: south from the sink at (0.95, -3.5)).

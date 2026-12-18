@@ -34,41 +34,41 @@ room:
     - name: wall_right_doorL
       type: wall
       wall_side: right
-      size: [0.155, 1.5, 0.02]
-      pos: [6.08, -7.845, 1.5]
+      size: [0.705, 1.5, 0.02]
+      pos: [6.08, -7.295, 1.5]
 
     - name: wall_right_doorR
       type: wall
       wall_side: right
-      size: [3.195, 1.5, 0.02]
-      pos: [6.08, -3.195, 1.5]
+      size: [2.645, 1.5, 0.02]
+      pos: [6.08, -2.645, 1.5]
 
     - name: wall_right_doorTop
       type: wall
       wall_side: right
       size: [0.65, 0.475, 0.02]
-      pos: [6.08, -7.04, 2.525]
+      pos: [6.08, -5.94, 2.525]
 
     - name: wall_right_doorL_backing
       type: wall
       backing: true
       wall_side: right
-      size: [0.155, 1.5, 0.1]
-      pos: [6.08, -7.845, 1.5]
+      size: [0.705, 1.5, 0.1]
+      pos: [6.08, -7.295, 1.5]
 
     - name: wall_right_doorR_backing
       type: wall
       backing: true
       wall_side: right
-      size: [3.195, 1.5, 0.1]
-      pos: [6.08, -3.195, 1.5]
+      size: [2.645, 1.5, 0.1]
+      pos: [6.08, -2.645, 1.5]
 
     - name: wall_right_doorTop_backing
       type: wall
       backing: true
       wall_side: right
       size: [0.65, 0.35, 0.1]
-      pos: [6.08, -7.04, 2.65]
+      pos: [6.08, -5.94, 2.65]
   
   wall_accessories:
     - name: outlet
@@ -123,13 +123,13 @@ room:
     - name: floor_door
       type: floor
       size: [0.5, 0.8, 0.02]
-      pos: [6.6, -7.04, 0.0]
+      pos: [6.6, -5.94, 0.0]
 
     - name: floor_door_backing
       type: floor
       backing: true
       size: [0.5, 0.8, 0.1]
-      pos: [6.6, -7.04, 0.0]
+      pos: [6.6, -5.94, 0.0]
 
 # fixtures on the main wall
 main_group:
@@ -346,9 +346,9 @@ main_group:
 
     - name: main_door
       type: main_door
-      pos: [6.18, -7.04, 1.0]
+      pos: [6.18, -5.94, 1.0]
       size: [1.2, 0.3, 2.0]
-      rot: 1.5708  # embedded in wall_right (base_doors.py)
+      rot: 1.5708  # embedded in wall_right (base_doors.py; group-local)
     - name: standing_table
       type: standing_table
       pos: [5.5, -7.5, 0.4]

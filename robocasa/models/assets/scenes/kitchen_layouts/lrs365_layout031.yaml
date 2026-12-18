@@ -987,8 +987,8 @@ lrs_props_group:
   - name: posed_human
     type: posed_human
     pos:
-    - 3.04
-    - -3.93
+    - 5.09
+    - -0.43
     - 0.832
     size:
     - 0.5

@@ -668,6 +668,7 @@ right_group_1:
       rotation:
       - 0
       - 0
+    enable: false
   - name: toaster
     type: toaster
     placement:
@@ -701,7 +702,7 @@ right_group_1:
     type: toaster_oven
     enable: true
     placement:
-      fixture: counter_1_right_group_1
+      fixture: counter_2_right_group_1
       size:
       - 1.0
       - 0.45
@@ -733,7 +734,7 @@ left_group_1:
     - 0.65
     - 0.92
     interior_obj: sink
-    obj_x_percent: 0.4
+    obj_x_percent: 0.57
     obj_y_percent: 0.01
   top_row:
   - name: hingecabinet_1
@@ -777,7 +778,7 @@ left_group_1:
   - name: stack_2
     type: stack
     pos:
-    - -1.7543
+    - -1.1543
     - -0.3
     - 0.47
     size:
@@ -821,7 +822,7 @@ left_group_1:
     - 0.6
     - 0.89
     alignment: top_back
-    align_to: stack_2
+    align_to: stack_3
     side: right
     offset:
     - 0.0
@@ -848,18 +849,16 @@ left_group_1:
   - name: coffee_machine
     type: coffee_machine
     placement:
-      fixture: counter_1_left_group_1
-      sample_region_kwargs:
-        ref: hingecabinet_1
+      fixture: counter_1_right_group_1
       size:
-      - 1.0
+      - 0.4
       - 0.52
       pos:
-      - 1.0
+      - -1.0
       - 1.0
       rotation:
-      - 0
-      - 0
+      - 0.0
+      - 0.0
   - name: stand_mixer
     type: stand_mixer
     enable: false

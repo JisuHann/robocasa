@@ -352,11 +352,11 @@ main_group_1:
   - name: hingecabinet_1
     type: hinge_cabinet
     pos:
-    - -1.4847
+    - -1.184
     - -0.2
     - 1.867007
     size:
-    - 1.040834
+    - 0.44
     - 0.4
     - 0.92
     panel_config:
@@ -364,11 +364,11 @@ main_group_1:
   - name: hingecabinet_3
     type: hinge_cabinet
     pos:
-    - -3.2763
+    - -2.976
     - -0.2
     - 1.84
     size:
-    - 1.022327
+    - 1.62
     - 0.4
     - 0.92
     panel_config:
@@ -401,21 +401,21 @@ main_group_1:
   - name: counter_1
     type: counter
     pos:
-    - -1.3276
+    - -1.026
     - -0.325
     - 0.46
     size:
-    - 1.3555
+    - 0.76
     - 0.65
     - 0.92
   - name: counter_2
     type: counter
     pos:
-    - -3.2763
+    - -2.976
     - -0.325
     - 0.46
     size:
-    - 1.022279
+    - 1.62
     - 0.65
     - 0.92
   - name: counter_corner_1
@@ -460,11 +460,11 @@ main_group_1:
   - name: stack_03
     type: stack
     pos:
-    - -3.2763
+    - -2.976
     - -0.3
     - 0.47
     size:
-    - 1.022296
+    - 1.62
     - 0.6
     - 0.84
     levels:
@@ -476,34 +476,14 @@ main_group_1:
     - 0.35
     - 0.35
     configs: none
-  - name: stack_02
-    type: stack
-    pos:
-    - -1.5998
-    - -0.3
-    - 0.47
-    size:
-    - 0.81049
-    - 0.6
-    - 0.84
-    levels:
-    - hinge_cabinet
-    - drawer
-    percentages:
-    - 0.7
-    - 0.3
-    configs:
-      hinge_cabinet:
-        panel_config:
-          handle_vpos: top
   - name: stack_01
     type: stack
     pos:
-    - -0.9223
+    - -1.026
     - -0.3
     - 0.47
     size:
-    - 0.544662
+    - 0.76
     - 0.6
     - 0.84
     levels:
@@ -532,16 +512,16 @@ main_group_1:
   - name: coffee_machine
     type: coffee_machine
     placement:
-      fixture: counter_1_main_group_1
+      fixture: island_island_group_1
       size:
-      - 1.0
-      - 0.52
+      - 0.25
+      - 0.45
       pos:
       - 1.0
-      - 1.0
+      - -1.0
       rotation:
-      - 0
-      - 0
+      - 0.0
+      - 0.0
   - name: toaster_oven
     type: toaster_oven
     enable: true

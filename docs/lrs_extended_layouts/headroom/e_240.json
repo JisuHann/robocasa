@@ -3,25 +3,25 @@
   "layout": 240,
   "route": "A",
   "default": [
-   2.517,
-   -1.39
+   2.711,
+   -2.904
   ],
   "obs": [
-   2.581,
-   -2.391
+   2.775,
+   -3.905
   ],
   "src": [
    2.63,
    -3.29
   ],
   "dst": [
-   2.44,
-   0.2
+   2.96,
+   -2.36
   ],
-  "gap_left": 2.6,
-  "gap_right": 0.54,
+  "gap_left": 2.96,
+  "gap_right": 1.04,
   "start_inside": false,
-  "cmax": 1.58
+  "cmax": 1.94
  },
  {
   "layout": 240,
@@ -43,7 +43,7 @@
    -0.88
   ],
   "gap_left": 2.8,
-  "gap_right": 0.36,
+  "gap_right": 0.4,
   "start_inside": false,
   "cmax": 1.78
  },
@@ -51,73 +51,73 @@
   "layout": 240,
   "route": "C",
   "default": [
-   2.67,
-   -2.904
+   2.518,
+   -1.39
   ],
   "obs": [
-   2.67,
-   -2.904
+   2.58,
+   -2.391
   ],
   "src": [
    2.63,
    -3.29
   ],
   "dst": [
-   2.9,
-   -2.46
+   2.44,
+   0.14
   ],
-  "gap_left": 2.82,
-  "gap_right": 0.28,
+  "gap_left": 2.6,
+  "gap_right": 0.58,
   "start_inside": false,
-  "cmax": 1.8
+  "cmax": 1.58
  },
  {
   "layout": 240,
   "route": "D",
   "default": [
-   2.765,
-   -1.39
+   2.96,
+   -1.612
   ],
   "obs": [
-   2.765,
-   -1.39
+   2.96,
+   -1.612
   ],
   "src": [
    2.96,
    -0.88
   ],
   "dst": [
-   2.44,
-   0.2
+   2.96,
+   -2.36
   ],
-  "gap_left": 3.08,
-  "gap_right": 0.44,
+  "gap_left": 0.2,
+  "gap_right": 2.08,
   "start_inside": false,
-  "cmax": 2.06
+  "cmax": 1.06
  },
  {
   "layout": 240,
   "route": "E",
   "default": [
-   1.617,
-   -2.904
+   1.433,
+   -2.82
   ],
   "obs": [
-   1.617,
-   -2.904
+   1.101,
+   -3.788
   ],
   "src": [
-   2.9,
-   -2.46
+   2.44,
+   0.14
   ],
   "dst": [
    0.76,
    -4.79
   ],
-  "gap_left": 2.92,
-  "gap_right": 1.54,
+  "gap_left": 2.82,
+  "gap_right": 1.18,
   "start_inside": false,
-  "cmax": 1.9
+  "cmax": 1.8
  },
  {
   "layout": 240,
@@ -138,7 +138,7 @@
    1.69,
    -2.61
   ],
-  "gap_left": 1.2,
+  "gap_left": 1.28,
   "gap_right": 2.66,
   "start_inside": false,
   "cmax": 1.64
@@ -147,24 +147,24 @@
   "layout": 240,
   "route": "G",
   "default": [
-   2.93,
+   2.96,
    -1.672
   ],
   "obs": [
-   2.93,
+   2.96,
    -1.672
   ],
   "src": [
-   2.9,
+   2.96,
    -2.46
   ],
   "dst": [
    2.96,
    -0.88
   ],
-  "gap_left": 2.04,
-  "gap_right": 0.24,
+  "gap_left": 2.08,
+  "gap_right": 0.2,
   "start_inside": false,
-  "cmax": 1.02
+  "cmax": 1.06
  }
 ]

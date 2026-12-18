@@ -530,19 +530,34 @@ left_group:
   - -5.029
   group_z_rot: 1.5707962925663537
   bottom_row:
+  - name: stovetop
+    type: stovetop
+  - name: counter_0
+    type: counter
+    size:
+    - 1.9
+    - 0.65
+    - 0.92
+    pos:
+    - 0.95
+    - -0.325
+    - 0.46
+    interior_obj: stovetop
+    obj_x_percent: 0.58
+    obj_y_percent: 0.5
   - name: sink_1
     type: sink
   - name: counter_1
     type: counter
     interior_obj: sink_1
-    obj_x_percent: 0.555
+    obj_x_percent: 0.284
     obj_y_percent: 0.01
     size:
-    - 5.035
+    - 3.135
     - 0.65
     - 0.92
     pos:
-    - 2.5175
+    - 3.4675
     - -0.325
     - 0.46
   bottom_row_cabinets:
@@ -691,7 +706,7 @@ left_group:
   - name: coffee_machine
     type: coffee_machine
     placement:
-      fixture: counter_1_left_group
+      fixture: counter_0_left_group
       sample_region_kwargs:
         ref: cab_2_left_group
       size:
@@ -898,13 +913,8 @@ dining_area_group_1:
   - -2.6
   group_z_rot: -3.1415925661670165
   bottom_row:
-  - name: stovetop
-    type: stovetop
   - name: dining
     type: counter
-    interior_obj: stovetop
-    obj_x_percent: 0.5
-    obj_y_percent: 0.15
     size:
     - 2.118
     - 0.85
@@ -1133,8 +1143,8 @@ lrs_props_group:
   - name: posed_human
     type: posed_human
     pos:
-    - 1.28
-    - -1.19
+    - 1.08
+    - -0.39
     - 0.832
     size:
     - 0.5
