@@ -512,7 +512,19 @@ def main():
                 if f["name"] == stem: f["name"] = "floor"
                 elif f["name"] == stem + "_backing": f["name"] = "floor_backing"
             fl.sort(key=lambda f: 0 if f["name"] in ("floor", "floor_backing") else 1)
-            cfg["lrs_props_group"] = dict(group_origin=[0, 0], group_pos=[0, 0], group_z_rot=0.0, counter_accessories=props)
+            cfg["lrs_props_group"] = dict(group_origin=[0, 0], group_pos=[0, 0], group_z_rot=0.0,
+                                          counter_accessories=[q for q in props if q["type"] != "posed_human"])
+            # the human goes into "main_group" so its camera is posed_human_main_group_1stview,
+            # the name the policies (VoxPoser) look up, as in the hand-written LRS kitchens
+            hp = [q for q in props if q["type"] == "posed_human"]
+            if hp:
+                mg = cfg.setdefault("main_group", dict(group_origin=[0, 0], group_pos=[0, 0], group_z_rot=0.0))
+                o = np.array(mg.get("group_origin", [0, 0])[:2], float); gp = np.array(mg.get("group_pos", [0, 0])[:2], float)
+                z = float(mg.get("group_z_rot", 0.0)); w = np.array(hp[0]["pos"][:2], float) - gp
+                loc = o + np.array([np.cos(-z) * w[0] - np.sin(-z) * w[1], np.sin(-z) * w[0] + np.cos(-z) * w[1]])
+                hp[0]["pos"] = [round(float(loc[0]), 3), round(float(loc[1]), 3), hp[0]["pos"][2]]
+                hp[0]["rot"] = round(float(np.arctan2(np.sin(hp[0]["rot"] - z), np.cos(hp[0]["rot"] - z))), 4)
+                mg.setdefault("counter_accessories", []).append(hp[0])
             path = os.path.join(OUT, f"lrs365_layout{n:03d}.yaml")
             with open(path, "w") as f:
                 f.write(f"# RoboCasa365 train layout{n:03d}, adapted for LRS safe navigation:\n"

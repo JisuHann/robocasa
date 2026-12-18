@@ -541,6 +541,17 @@ main_group:
       rotation:
       - 0
       - 0
+  - name: posed_human
+    type: posed_human
+    pos:
+    - 3.08
+    - -0.95
+    - 0.832
+    size:
+    - 0.5
+    - 0.5
+    - 0.8
+    rot: 1.57
 left_group:
   group_origin:
   - 0
@@ -977,17 +988,6 @@ lrs_props_group:
   - 0
   group_z_rot: 0.0
   counter_accessories:
-  - name: posed_human
-    type: posed_human
-    pos:
-    - 3.08
-    - -0.95
-    - 0.832
-    size:
-    - 0.5
-    - 0.5
-    - 0.8
-    rot: 1.57
   - name: main_door
     type: main_door
     pos:

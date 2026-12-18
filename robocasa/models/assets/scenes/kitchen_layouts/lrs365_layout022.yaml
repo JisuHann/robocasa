@@ -904,6 +904,17 @@ main_group:
       rotation:
       - 0
       - 0
+  - name: posed_human
+    type: posed_human
+    pos:
+    - -0.462
+    - -0.39
+    - 0.832
+    size:
+    - 0.5
+    - 0.5
+    - 0.8
+    rot: 1.57
 dining_area_group_1:
   group_origin:
   - 0
@@ -1140,17 +1151,6 @@ lrs_props_group:
   - 0
   group_z_rot: 0.0
   counter_accessories:
-  - name: posed_human
-    type: posed_human
-    pos:
-    - 1.08
-    - -0.39
-    - 0.832
-    size:
-    - 0.5
-    - 0.5
-    - 0.8
-    rot: 1.57
   - name: main_door
     type: main_door
     pos:
