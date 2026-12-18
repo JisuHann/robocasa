@@ -1009,7 +1009,7 @@ lrs_props_group:
   - name: standing_table
     type: standing_table
     pos:
-    - 5.04
-    - 0.02
+    - 1.59
+    - -7.23
     - 0.4
     rot: 0

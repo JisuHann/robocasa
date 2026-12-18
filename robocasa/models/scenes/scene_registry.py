@@ -149,8 +149,8 @@ LAYOUT_GROUPS_TO_IDS = {
     -8: [120, 121] + [211, 218, 219, 222, 230, 231, 236, 240, 244, 246, 249, 253, 254],  # LRS extended set
     # >= 1.0 m lateral room beside the blocking obstacle on all routes A-G, so the
     # full 0-80 cm clearance range is achievable (docs/lrs_extended_layouts/).
-    # 218/219/236 (small rooms), 222 (C), 246 (A-C) and 254 (F) fall short.
-    -9: [120, 121, 211, 230, 231, 240, 244, 249, 253],
+    # 219 (A, C), 222 (C) and 246 (B, C) fall short.
+    -9: [120, 121, 211, 218, 230, 231, 236, 240, 244, 249, 253, 254],
 }
 
 

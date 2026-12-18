@@ -11,7 +11,7 @@ room:
     - 0.02
     pos:
     - 3.45485
-    - 0
+    - 1.0
     - 1.5
   - name: wall_main_1_backing
     type: wall
@@ -25,7 +25,7 @@ room:
     - 0.1
     pos:
     - 3.45485
-    - 0
+    - 1.0
     - 1.5
   - name: wall_right_1
     type: wall
@@ -35,7 +35,7 @@ room:
     - 0.02
     pos:
     - 5.172716
-    - -0.485296
+    - 0.514704
     - 1.5
     wall_side: right
   - name: wall_right_1_backing
@@ -50,18 +50,18 @@ room:
     - 0.1
     pos:
     - 5.172716
-    - -0.485296
+    - 0.514704
     - 1.5
     wall_side: right
   - name: wall_left_1
     type: wall
     size:
-    - 1.446245
+    - 1.946245
     - 1.5
     - 0.02
     pos:
     - 1.736986
-    - -1.446223
+    - -0.946223
     - 1.5
     wall_side: left
   - name: wall_left_1_backing
@@ -71,12 +71,12 @@ room:
     - false
     - false
     size:
-    - 1.45
+    - 1.95
     - 1.5
     - 0.1
     pos:
     - 1.736986
-    - -1.446223
+    - -0.946223
     - 1.5
     wall_side: left
   - name: wall_main_2
@@ -111,7 +111,7 @@ room:
     - 0.02
     pos:
     - 5.173
-    - -1.62
+    - -0.6200000000000001
     - 2.753
     wall_side: right
   - name: wall_right_2_backing
@@ -126,18 +126,18 @@ room:
     - 0.1
     pos:
     - 5.173
-    - -1.62
+    - -0.6200000000000001
     - 2.873
     wall_side: right
   - name: wall_right_3
     type: wall
     size:
-    - 2.172081
+    - 2.672081
     - 1.5
     - 0.02
     pos:
     - 5.172716
-    - -4.442504
+    - -3.9425039999999996
     - 1.5
     wall_side: right
   - name: wall_right_3_backing
@@ -147,12 +147,12 @@ room:
     - false
     - false
     size:
-    - 2.172081
+    - 2.672081
     - 1.5
     - 0.1
     pos:
     - 5.172716
-    - -4.442504
+    - -3.9425039999999996
     - 1.5
     wall_side: right
   - name: wall_front_doorL
@@ -272,22 +272,22 @@ room:
     type: floor
     size:
     - 1.717866
-    - 3.307292
+    - 3.807292
     - 0.02
     pos:
     - 3.454851
-    - -3.307292
+    - -2.807292
     - 0
   - name: floor_backing
     type: floor
     backing: true
     size:
     - 1.717866
-    - 3.307292
+    - 3.807292
     - 0.1
     pos:
     - 3.454851
-    - -3.307292
+    - -2.807292
     - 0
   - name: floor_2
     type: floor
@@ -337,14 +337,14 @@ room:
     attach_to: wall_left_1
     pos:
     - null
-    - -1.013
+    - -0.0129999999999999
     - 1.107
   - name: wallaccessory.005
     type: wall_accessory
     attach_to: wall_left_1
     pos:
     - null
-    - -2.349
+    - -1.3490000000000002
     - 1.107
   - name: wallaccessory
     type: wall_accessory
@@ -402,7 +402,7 @@ main_group_1:
   - 0
   group_pos:
   - 1.736985
-  - 0
+  - 1.0
   group_z_rot: 0.0
   bottom_row:
   - name: counter_corner_1
@@ -619,7 +619,7 @@ left_group_1:
   - 0
   group_pos:
   - 1.736983
-  - -2.932468
+  - -1.932468
   group_z_rot: 1.570494329848906
   bottom_row:
   - name: counter_1
@@ -823,8 +823,8 @@ lrs_props_group:
   - name: posed_human
     type: posed_human
     pos:
-    - 2.88
-    - -3.98
+    - 2.93
+    - -3.58
     - 0.832
     size:
     - 0.5

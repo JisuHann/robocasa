@@ -124,11 +124,11 @@ room:
     enclosing_wall: true
     wall_side: back
     size:
-    - 2.555
+    - 2.455
     - 1.5
     - 0.02
     pos:
-    - -0.072
+    - -0.172
     - -4.678
     - 1.5
   - name: wall_front_doorR
@@ -136,11 +136,11 @@ room:
     enclosing_wall: true
     wall_side: back
     size:
-    - 0.7195
+    - 0.8195
     - 1.5
     - 0.02
     pos:
-    - 4.5025
+    - 4.4025
     - -4.678
     - 1.5
   - name: wall_front_doorTop
@@ -152,7 +152,7 @@ room:
     - 0.475
     - 0.02
     pos:
-    - 3.133
+    - 2.933
     - -4.678
     - 2.525
   - name: wall_front_doorL_backing
@@ -164,11 +164,11 @@ room:
     - false
     - false
     size:
-    - 2.555
+    - 2.455
     - 1.5
     - 0.1
     pos:
-    - -0.072
+    - -0.172
     - -4.678
     - 1.5
   - name: wall_front_doorR_backing
@@ -180,11 +180,11 @@ room:
     - false
     - true
     size:
-    - 0.7195
+    - 0.8195
     - 1.5
     - 0.1
     pos:
-    - 4.5025
+    - 4.4025
     - -4.678
     - 1.5
   - name: wall_front_doorTop_backing
@@ -200,7 +200,7 @@ room:
     - 0.35
     - 0.1
     pos:
-    - 3.133
+    - 2.933
     - -4.678
     - 2.65
   - name: wall_left_outer
@@ -306,7 +306,7 @@ room:
     - 0.5
     - 0.02
     pos:
-    - 3.133
+    - 2.933
     - -5.198
     - 0.0
   - name: floor_door_backing
@@ -317,7 +317,7 @@ room:
     - 0.5
     - 0.1
     pos:
-    - 3.133
+    - 2.933
     - -5.198
     - 0.0
   wall_accessories:
@@ -789,19 +789,16 @@ left_group:
   - name: coffee_machine
     type: coffee_machine
     placement:
-      fixture: counter_1_left_group
-      sample_region_kwargs:
-        ref: sink
-        loc: left
+      fixture: dining_dining_group
       size:
       - 1.0
       - 0.52
       pos:
+      - 0.0
       - -1.0
-      - 1.0
       rotation:
-      - 0
-      - 0
+      - 3.141592653589793
+      - 3.141592653589793
       margin: 0.0
   - name: paper_towel
     type: paper_towel
@@ -913,7 +910,7 @@ lrs_props_group:
   - name: main_door
     type: main_door
     pos:
-    - 3.133
+    - 2.933
     - -4.738
     - 1.0
     size:
@@ -924,7 +921,7 @@ lrs_props_group:
   - name: standing_table
     type: standing_table
     pos:
-    - 4.51
+    - 4.31
     - -4.04
     - 0.4
     rot: 0

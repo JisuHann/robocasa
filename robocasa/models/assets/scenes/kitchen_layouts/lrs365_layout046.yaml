@@ -157,77 +157,105 @@ room:
     - 3.884485
     - -7.885374
     - 1.5
-  - name: wall_left_doorL
+  - name: wall_left
     type: wall
     wall_side: left
     enclosing_wall: true
     size:
-    - 0.0549
+    - 3.869891
     - 1.5
     - 0.02
     pos:
     - 0.0
-    - -7.8319
+    - -4.01687
     - 1.5
-  - name: wall_left_doorR
+  - name: wall_left_backing
     type: wall
     wall_side: left
     enclosing_wall: true
+    backing: true
+    backing_extended:
+    - true
+    - true
     size:
-    - 3.165
+    - 3.88
+    - 1.5
+    - 0.1
+    pos:
+    - 0.0
+    - -4.0
+    - 1.5
+  - name: wall_right_4_doorL
+    type: wall
+    wall_side: right
+    enclosing_wall: true
+    size:
+    - 0.0052
     - 1.5
     - 0.02
     pos:
-    - 0.0
-    - -3.312
+    - 7.933331
+    - -7.8802
     - 1.5
-  - name: wall_left_doorTop
+  - name: wall_right_4_doorR
     type: wall
-    wall_side: left
+    wall_side: right
+    enclosing_wall: true
+    size:
+    - 1.3491
+    - 1.5
+    - 0.02
+    pos:
+    - 7.933331
+    - -5.2259
+    - 1.5
+  - name: wall_right_4_doorTop
+    type: wall
+    wall_side: right
     enclosing_wall: true
     size:
     - 0.65
     - 0.475
     - 0.02
     pos:
-    - 0.0
-    - -7.127
+    - 7.933331
+    - -7.225
     - 2.525
-  - name: wall_left_doorL_backing
+  - name: wall_right_4_doorL_backing
     type: wall
-    wall_side: left
+    wall_side: right
     enclosing_wall: true
     backing: true
     backing_extended:
     - false
     - true
     size:
-    - 0.0515
+    - 0.0052
     - 1.5
     - 0.1
     pos:
-    - 0.0
-    - -7.8285
+    - 7.933331
+    - -7.8802
     - 1.5
-  - name: wall_left_doorR_backing
+  - name: wall_right_4_doorR_backing
     type: wall
-    wall_side: left
+    wall_side: right
     enclosing_wall: true
     backing: true
     backing_extended:
     - true
     - false
     size:
-    - 3.1785
+    - 1.3491
     - 1.5
     - 0.1
     pos:
-    - 0.0
-    - -3.2985
+    - 7.933331
+    - -5.2259
     - 1.5
-  - name: wall_left_doorTop_backing
+  - name: wall_right_4_doorTop_backing
     type: wall
-    wall_side: left
+    wall_side: right
     enclosing_wall: true
     backing: true
     backing_extended:
@@ -238,37 +266,9 @@ room:
     - 0.35
     - 0.1
     pos:
-    - 0.0
-    - -7.127
+    - 7.933331
+    - -7.225
     - 2.65
-  - name: wall_right_4
-    type: wall
-    wall_side: right
-    enclosing_wall: true
-    size:
-    - 2.004329
-    - 1.5
-    - 0.02
-    pos:
-    - 7.933331
-    - -5.881044
-    - 1.5
-  - name: wall_right_4_backing
-    type: wall
-    wall_side: right
-    enclosing_wall: true
-    backing: true
-    backing_extended:
-    - true
-    - true
-    size:
-    - 2.004329
-    - 1.5
-    - 0.1
-    pos:
-    - 7.933331
-    - -5.881044
-    - 1.5
   floor:
   - name: floor
     type: floor
@@ -319,8 +319,8 @@ room:
     - 0.8
     - 0.02
     pos:
-    - -0.52
-    - -7.127
+    - 8.4533
+    - -7.225
     - 0.0
   - name: floor_door_backing
     type: floor
@@ -330,8 +330,8 @@ room:
     - 0.8
     - 0.1
     pos:
-    - -0.52
-    - -7.127
+    - 8.4533
+    - -7.225
     - 0.0
   wall_accessories:
   - name: wallaccessory_06
@@ -649,16 +649,17 @@ main_group_1:
   - name: coffee_machine
     type: coffee_machine
     placement:
-      fixture: counter_2_main_group_1
+      fixture: dining_dining_area_group
       size:
       - 1.0
       - 0.52
       pos:
-      - 1.0
+      - 0.0
       - 1.0
       rotation:
-      - 0
-      - 0
+      - 0.0
+      - 0.0
+      margin: 0.0
   - name: toaster
     type: toaster
     placement:
@@ -1052,8 +1053,8 @@ lrs_props_group:
   - name: main_door
     type: main_door
     pos:
-    - -0.1
-    - -7.127
+    - 8.033
+    - -7.225
     - 1.0
     size:
     - 1.2
@@ -1063,7 +1064,7 @@ lrs_props_group:
   - name: standing_table
     type: standing_table
     pos:
-    - 1.44
-    - -7.3
+    - 7.44
+    - -4.5
     - 0.4
     rot: 0

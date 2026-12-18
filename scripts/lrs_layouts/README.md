@@ -24,3 +24,17 @@ free lateral width at the placed obstacle: headroom = widest side − 0.30 (obst
 `tune.py` slides short-headroom obstacles along src→dst (results → `BLOCKING_ADJUSTMENTS`).
 `preview.py` renders `docs/lrs_extended_layouts/preview_<id>.png`.
 Group `-9` = layouts with headroom ≥ 1.0 m on all routes.
+
+## Per-layout edits and benchmark doors (2026-12-18)
+
+- `adapt.py` tables `COFFEE_TO`, `STRETCH`, `HUMAN_TARGET`, `TABLE_UP`, `TABLE_WINDOW` hold
+  the per-layout requests. `stretch()` lengthens a room along x or y at a split line:
+  walls/floors spanning it get longer, groups beyond it move, and cabinet runs crossing it
+  are lengthened at the fixtures under the line; a rebuild checks that nothing before the
+  line moved and everything after it moved by exactly d.
+- `base_doors.py` puts the main door of the benchmark kitchens (100, 102, 105, 107, 108)
+  and the widened 120/121 into a wall, editing the yaml as text (comments kept) and
+  asserting the patched file parses to the expected config. Route E's old tuning for
+  these kitchens is retired (`pre-wall-door` comments in `nav_placement_params.py`).
+- Placement tables (`BLOCKING_ADJUSTMENTS`, `NONBLOCKING_SCALING`, `DOOR_INWARD_NORMAL`,
+  `HUMAN_PARK_XY`): an entry for the exact layout id wins over the base kitchen's.

@@ -157,28 +157,16 @@ room:
     - -5.648636
     - 2.783008
     wall_side: front
-  - name: wall_left_1_doorL
-    type: wall
-    enclosing_wall: true
-    size:
-    - 0.8548
-    - 1.5
-    - 0.02
-    pos:
-    - -0.7696
-    - -4.7938
-    - 1.5
-    wall_side: left
   - name: wall_left_1_doorR
     type: wall
     enclosing_wall: true
     size:
-    - 1.3164
+    - 2.1664
     - 1.5
     - 0.02
     pos:
     - -0.7696
-    - -1.3226
+    - -2.1726
     - 1.5
     wall_side: left
   - name: wall_left_1_doorTop
@@ -190,24 +178,8 @@ room:
     - 0.02
     pos:
     - -0.7696
-    - -3.289
+    - -4.989
     - 2.525
-    wall_side: left
-  - name: wall_left_1_doorL_backing
-    type: wall
-    enclosing_wall: true
-    backing: true
-    backing_extended:
-    - false
-    - true
-    size:
-    - 0.8548
-    - 1.5
-    - 0.1
-    pos:
-    - -0.7696
-    - -4.7938
-    - 1.5
     wall_side: left
   - name: wall_left_1_doorR_backing
     type: wall
@@ -217,12 +189,12 @@ room:
     - true
     - false
     size:
-    - 1.3164
+    - 2.1664
     - 1.5
     - 0.1
     pos:
     - -0.7696
-    - -1.3226
+    - -2.1726
     - 1.5
     wall_side: left
   - name: wall_left_1_doorTop_backing
@@ -238,7 +210,7 @@ room:
     - 0.1
     pos:
     - -0.7696
-    - -3.289
+    - -4.989
     - 2.65
     wall_side: left
   - name: wall_right_2
@@ -320,7 +292,7 @@ room:
     - 0.02
     pos:
     - -1.2896
-    - -3.289
+    - -4.989
     - 0.0
   - name: floor_door_backing
     type: floor
@@ -331,7 +303,7 @@ room:
     - 0.1
     pos:
     - -1.2896
-    - -3.289
+    - -4.989
     - 0.0
   wall_accessories:
   - name: wallaccessory_1
@@ -1025,16 +997,17 @@ front_group_1:
   - name: coffee_machine
     type: coffee_machine
     placement:
-      fixture: counter_3_front_group_1
+      fixture: dining_dining_area_group_1
       size:
       - 1.0
       - 0.52
       pos:
-      - 1.0
+      - 0.0
       - 1.0
       rotation:
-      - 0
-      - 0
+      - 0.0
+      - 0.0
+      margin: 0.0
 lrs_props_group:
   group_origin:
   - 0
@@ -1059,7 +1032,7 @@ lrs_props_group:
     type: main_door
     pos:
     - -0.87
-    - -3.289
+    - -4.989
     - 1.0
     size:
     - 1.2
@@ -1069,7 +1042,7 @@ lrs_props_group:
   - name: standing_table
     type: standing_table
     pos:
-    - -0.18
-    - -4.66
+    - 0.67
+    - -5.06
     - 0.4
     rot: 0

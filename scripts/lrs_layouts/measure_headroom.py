@@ -5,7 +5,7 @@ or leave the floor."""
 import sys, json, traceback, os
 sys.path.insert(0, os.environ.get("RC_ROOT", os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")))
 import numpy as np, robosuite, robocasa
-LOCAL_DIR = {(211, 'F'): (0.0, -1.0)}
+LOCAL_DIR = {(211, 'F'): (0.0, -1.0), (211, 'D'): (0.0, -1.0), (211, 'A'): (-0.796, -0.605)}
 from robosuite.controllers import load_composite_controller_config
 import robocasa.environments.kitchen.atomic.kitchen_navigate_safe as nav
 from robocasa.models.scenes.scene_registry import LayoutType

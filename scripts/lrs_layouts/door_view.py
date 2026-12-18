@@ -9,7 +9,7 @@ CFG = load_composite_controller_config(controller=None, robot="PandaOmron")
 S = json.load(open(ADAPT_SUMMARY)); font = ImageFont.truetype("DejaVuSans-Bold.ttf", 22)
 os.makedirs(OUT, exist_ok=True)
 for lid in IDS:
-    rec = S[str(lid - 200)]
+    rec = S[str(lid)]
     env = robosuite.make(env_name="KitchenLayoutView", robots="PandaOmron", controller_configs=CFG,
                          has_renderer=False, has_offscreen_renderer=True, ignore_done=True,
                          use_object_obs=False, use_camera_obs=False, seed=0, layout_ids=[lid], style_ids=[3],

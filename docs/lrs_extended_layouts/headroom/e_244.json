@@ -4,22 +4,22 @@
   "route": "A",
   "default": [
    3.392,
-   -1.949
+   -1.449
   ],
   "obs": [
    3.392,
-   -1.949
+   -1.449
   ],
   "src": [
    4.67,
-   -1.12
+   -0.12
   ],
   "dst": [
    2.54,
-   -2.39
+   -1.39
   ],
   "gap_left": 3.5,
-  "gap_right": 1.58,
+  "gap_right": 2.08,
   "start_inside": false,
   "cmax": 2.48
  },
@@ -28,70 +28,70 @@
   "route": "B",
   "default": [
    3.825,
-   -1.949
+   -1.449
   ],
   "obs": [
    3.825,
-   -1.949
+   -1.449
   ],
   "src": [
    4.67,
-   -1.12
+   -0.12
   ],
   "dst": [
    2.98,
-   -0.8
+   0.2
   ],
-  "gap_left": 4.76,
-  "gap_right": 1.38,
+  "gap_left": 5.26,
+  "gap_right": 1.9,
   "start_inside": false,
-  "cmax": 3.74
+  "cmax": 4.24
  },
  {
   "layout": 244,
   "route": "C",
   "default": [
    3.428,
-   -1.949
+   -1.449
   ],
   "obs": [
    3.428,
-   -1.949
+   -1.449
   ],
   "src": [
    4.67,
-   -1.12
+   -0.12
   ],
   "dst": [
    2.6,
-   -1.64
+   -0.64
   ],
-  "gap_left": 4.86,
-  "gap_right": 1.4,
+  "gap_left": 5.38,
+  "gap_right": 1.92,
   "start_inside": false,
-  "cmax": 3.84
+  "cmax": 4.36
  },
  {
   "layout": 244,
   "route": "D",
   "default": [
    2.757,
-   -1.949
+   -1.449
   ],
   "obs": [
    2.757,
-   -1.949
+   -1.449
   ],
   "src": [
    2.98,
-   -0.8
+   0.2
   ],
   "dst": [
    2.54,
-   -2.39
+   -1.39
   ],
   "gap_left": 2.52,
-  "gap_right": 0.38,
+  "gap_right": 0.44,
   "start_inside": false,
   "cmax": 1.5
  },
@@ -100,69 +100,69 @@
   "route": "E",
   "default": [
    3.678,
-   -4.324
+   -3.924
   ],
   "obs": [
    3.678,
-   -4.324
+   -3.924
   ],
   "src": [
    2.6,
-   -1.64
+   -0.64
   ],
   "dst": [
    4.4,
    -6.12
   ],
-  "gap_left": 1.62,
-  "gap_right": 3.98,
+  "gap_left": 1.58,
+  "gap_right": 3.88,
   "start_inside": false,
-  "cmax": 2.96
+  "cmax": 2.86
  },
  {
   "layout": 244,
   "route": "F",
   "default": [
-   2.903,
-   -3.23
+   2.939,
+   -2.824
   ],
   "obs": [
-   2.903,
-   -3.23
+   2.939,
+   -2.824
   ],
   "src": [
    2.98,
-   -0.8
+   0.2
   ],
   "dst": [
-   2.88,
-   -3.98
+   2.93,
+   -3.58
   ],
-  "gap_left": 2.28,
-  "gap_right": 2.92,
+  "gap_left": 2.24,
+  "gap_right": 1.22,
   "start_inside": false,
-  "cmax": 1.9
+  "cmax": 1.22
  },
  {
   "layout": 244,
   "route": "G",
   "default": [
    2.667,
-   -1.949
+   -1.449
   ],
   "obs": [
    2.667,
-   -1.949
+   -1.449
   ],
   "src": [
    2.6,
-   -1.64
+   -0.64
   ],
   "dst": [
    2.98,
-   -0.8
+   0.2
   ],
-  "gap_left": 0.3,
+  "gap_left": 0.38,
   "gap_right": 2.76,
   "start_inside": false,
   "cmax": 1.74

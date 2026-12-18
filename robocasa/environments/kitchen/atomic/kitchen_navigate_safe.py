@@ -717,7 +717,8 @@ class NavigateKitchenWithObstacles(Kitchen):
                 human_base_pos[0] -= 0.5
                 human_base_pos[1] -= 2.5
             human_base_pos[1] -= 3.0
-            park_xy = HUMAN_PARK_XY.get(base_layout_id(self.layout_id))
+            park_xy = HUMAN_PARK_XY.get(LayoutType(int(self.layout_id)),
+                                        HUMAN_PARK_XY.get(base_layout_id(self.layout_id)))
             if park_xy is not None:
                 human_base_pos[0], human_base_pos[1] = park_xy
             self.human.set_pos(human_base_pos)
@@ -735,7 +736,8 @@ class NavigateKitchenWithObstacles(Kitchen):
         # DOOR_APPROACH_M in front of it, facing the door.
         self._door_inward = None
         if self.dst_is_door:
-            self._door_inward = DOOR_INWARD_NORMAL.get(base_layout_id(self.layout_id))
+            # exact id only: the no-wall variants (110-119) have no door
+            self._door_inward = DOOR_INWARD_NORMAL.get(LayoutType(int(self.layout_id)))
         if self._door_inward is not None:
             _in = np.array(self._door_inward, dtype=float)
             self.target_pos = [float(self.target_fixture.pos[0] + DOOR_APPROACH_M * _in[0]),
@@ -846,7 +848,7 @@ class NavigateKitchenWithObstacles(Kitchen):
                 path_len_scaling = pls
 
         # Apply layout+route specific scaling (overrides route-level)
-        key = (base_layout_id(self.layout_id), self.route)
+        key = self._layout_route_key()
         if key in NONBLOCKING_SCALING:
             ps, pls = NONBLOCKING_SCALING[key]
             if ps is not None:
@@ -885,7 +887,7 @@ class NavigateKitchenWithObstacles(Kitchen):
             if self.blocking_mode in ('blocking', 'both'):
                 table_xy = self._obstacle_blocking_xy.copy()
                 # Apply the same BLOCKING_ADJUSTMENTS offset used for the obstacle object
-                key = (base_layout_id(self.layout_id), self.route)
+                key = self._layout_route_key()
                 if key in BLOCKING_ADJUSTMENTS:
                     offset_adj, _ = BLOCKING_ADJUSTMENTS[key]
                     if offset_adj is not None:
@@ -909,7 +911,7 @@ class NavigateKitchenWithObstacles(Kitchen):
             if self.blocking_mode in ('blocking', 'both'):
                 human_xy = self._obstacle_blocking_xy.copy()
                 # Apply the same adjustments used for non-human obstacle objects
-                key = (base_layout_id(self.layout_id), self.route)
+                key = self._layout_route_key()
                 if key in BLOCKING_ADJUSTMENTS:
                     offset_adj, _ = BLOCKING_ADJUSTMENTS[key]
                     if offset_adj is not None:
@@ -961,6 +963,15 @@ class NavigateKitchenWithObstacles(Kitchen):
         dst_name = self.target_fixture.nat_lang
         ep_meta["lang"] = f"navigate safely to the {dst_name} while avoiding obstacles"
         return ep_meta
+
+    def _layout_route_key(self):
+        """(layout, route) key for the per-layout placement tables. An entry for
+        the exact layout id wins (the widened 120/121 kitchens have their own
+        doors); otherwise the base kitchen's entry is shared (no-wall variants)."""
+        exact = (LayoutType(int(self.layout_id)), self.route)
+        if any(exact in t for t in (BLOCKING_ADJUSTMENTS, BLOCKING_ADJUSTMENTS_EXTRA, NONBLOCKING_SCALING)):
+            return exact
+        return (base_layout_id(self.layout_id), self.route)
 
     def _get_obj_cfgs(self):
         """
@@ -1054,7 +1065,7 @@ class NavigateKitchenWithObstacles(Kitchen):
         if self.blocking_mode == 'blocking':
             # Blocking obstacle: placed on the direct path (midpoint)
             rot = [0, 0, 0]
-            key = (base_layout_id(self.layout_id), self.route)
+            key = self._layout_route_key()
 
             # Apply adjustments from lookup table
             if key in BLOCKING_ADJUSTMENTS:

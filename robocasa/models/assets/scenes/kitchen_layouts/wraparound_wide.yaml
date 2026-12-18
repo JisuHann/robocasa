@@ -75,29 +75,43 @@ room:
     - -0.3
     - -1.7
     - 1.5
-  - name: wall_left_2
+  - name: wall_left_2_doorL
     type: wall
     wall_side: left
-    size:
-    - 2.025
-    - 1.5
-    - 0.02
-    pos:
-    - 2.075
-    - -5.475
-    - 1.5
-  - name: wall_2_left_backing
+    size: [0.405, 1.5, 0.02]
+    pos: [2.075, -7.095, 1.5]
+
+  - name: wall_left_2_doorR
+    type: wall
+    wall_side: left
+    size: [0.97, 1.5, 0.02]
+    pos: [2.075, -4.42, 1.5]
+
+  - name: wall_left_2_doorTop
+    type: wall
+    wall_side: left
+    size: [0.65, 0.475, 0.02]
+    pos: [2.075, -6.04, 2.525]
+  - name: wall_left_2_doorL_backing
     type: wall
     backing: true
     wall_side: left
-    size:
-    - 2.025
-    - 1.5
-    - 0.1
-    pos:
-    - 2.075
-    - -5.475
-    - 1.5
+    size: [0.405, 1.5, 0.1]
+    pos: [2.075, -7.095, 1.5]
+
+  - name: wall_left_2_doorR_backing
+    type: wall
+    backing: true
+    wall_side: left
+    size: [0.97, 1.5, 0.1]
+    pos: [2.075, -4.42, 1.5]
+
+  - name: wall_left_2_doorTop_backing
+    type: wall
+    backing: true
+    wall_side: left
+    size: [0.65, 0.35, 0.1]
+    pos: [2.075, -6.04, 2.65]
   - name: wall_right
     type: wall
     wall_side: right
@@ -153,7 +167,7 @@ room:
   - name: light_switch
     type: wall_accessory
     config_name: light_switch
-    attach_to: wall_left_2
+    attach_to: wall_left_2_doorR
     pos:
     - null
     - -3.8
@@ -161,7 +175,7 @@ room:
   - name: light_switch_2
     type: wall_accessory
     config_name: light_switch
-    attach_to: wall_left_2
+    attach_to: wall_left_2_doorR
     pos:
     - null
     - -3.7
@@ -209,6 +223,17 @@ room:
     - 4.2875
     - -3.7125
     - 0
+
+  - name: floor_door
+    type: floor
+    size: [0.5, 0.8, 0.02]
+    pos: [1.555, -6.04, 0.0]
+
+  - name: floor_door_backing
+    type: floor
+    backing: true
+    size: [0.5, 0.8, 0.1]
+    pos: [1.555, -6.04, 0.0]
 main_group:
   bottom_row:
   - name: counter_main
@@ -461,15 +486,12 @@ main_group:
     rot: -1.57
   - name: main_door
     type: main_door
-    pos:
-    - 3.3
-    - -6.0
-    - 1.0
+    pos: [1.975, -6.04, 1.0]
     size:
     - 1.2
     - 0.3
     - 2.0
-    rot: 0
+    rot: 1.5708  # embedded in wall_left_2 (base_doors.py)
   - name: standing_table
     type: standing_table
     pos:

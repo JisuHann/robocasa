@@ -12,7 +12,7 @@
    1
   ],
   "door": [
-   3.133,
+   2.933,
    -4.738
   ],
   "human": [
@@ -20,7 +20,7 @@
    -3.59
   ],
   "table": [
-   4.51,
+   4.31,
    -4.04
   ],
   "free_area": 30.3,
@@ -32,6 +32,13 @@
   "layout": 18,
   "dropped": [],
   "moved": [],
+  "stretch": [
+   [
+    "x",
+    1.0,
+    2.1
+   ]
+  ],
   "missing": [],
   "door_depth": 1.3,
   "door_inward": [
@@ -39,19 +46,19 @@
    1
   ],
   "door": [
-   1.76,
+   2.66,
    -6.638
   ],
   "human": [
-   1.48,
-   -2.1
+   1.89,
+   -3.4
   ],
   "table": [
-   1.89,
-   -5.1
+   2.44,
+   -5.15
   ],
-  "free_area": 13.0,
-  "max_dt": 1.05,
+  "free_area": 19.0,
+  "max_dt": 1.45,
   "door_wall": "wall_front",
   "ok": true
  },
@@ -61,6 +68,18 @@
    "room.floor_accessories"
   ],
   "moved": [],
+  "stretch": [
+   [
+    "x",
+    1.0,
+    1.25
+   ],
+   [
+    "y",
+    1.0,
+    -4.2
+   ]
+  ],
   "missing": [],
   "door_depth": 1.3,
   "door_inward": [
@@ -68,19 +87,19 @@
    1
   ],
   "door": [
-   1.46,
+   3.26,
    -4.6
   ],
   "human": [
-   1.58,
-   -1.84
+   2.13,
+   -2.09
   ],
   "table": [
-   2.79,
-   -4.14
+   4.59,
+   -3.89
   ],
-  "free_area": 13.2,
-  "max_dt": 1.03,
+  "free_area": 23.1,
+  "max_dt": 1.44,
   "door_wall": "wall_front",
   "ok": true
  },
@@ -101,8 +120,8 @@
    -7.025
   ],
   "human": [
-   2.48,
-   -1.59
+   1.28,
+   -1.19
   ],
   "table": [
    2.08,
@@ -119,6 +138,13 @@
    "room.floor_accessories"
   ],
   "moved": [],
+  "stretch": [
+   [
+    "x",
+    1.0,
+    1.45
+   ]
+  ],
   "missing": [],
   "door_depth": 1.3,
   "door_inward": [
@@ -126,19 +152,19 @@
    1
   ],
   "door": [
-   3.16,
+   3.56,
    -5.55
   ],
   "human": [
-   1.64,
-   -2.17
+   2.19,
+   -2.62
   ],
   "table": [
-   2.04,
-   -4.52
+   2.79,
+   -0.52
   ],
-  "free_area": 14.2,
-  "max_dt": 1.27,
+  "free_area": 19.7,
+  "max_dt": 1.61,
   "door_wall": "wall_front",
   "ok": true
  },
@@ -165,8 +191,8 @@
    -3.93
   ],
   "table": [
-   5.04,
-   0.02
+   1.59,
+   -7.23
   ],
   "free_area": 34.5,
   "max_dt": 1.9,
@@ -177,57 +203,68 @@
   "layout": 36,
   "dropped": [],
   "moved": [],
+  "stretch": [
+   [
+    "x",
+    1.0,
+    2.15
+   ]
+  ],
   "missing": [],
   "door_depth": 1.3,
-  "window_replaced": [
-   "window_group"
-  ],
   "door_inward": [
    0,
-   -1
+   1
   ],
   "door": [
-   1.56,
-   0.1
+   3.301,
+   -4.628
   ],
   "human": [
-   1.48,
-   -3.34
+   1.98,
+   -2.49
   ],
   "table": [
-   -0.02,
-   -3.69
+   3.54,
+   -3.34
   ],
-  "free_area": 10.1,
-  "max_dt": 1.05,
-  "door_wall": "wall_main_1",
+  "free_area": 14.6,
+  "max_dt": 1.41,
+  "door_wall": "wall_front_2",
   "ok": true
  },
  "40": {
   "layout": 40,
   "dropped": [],
   "moved": [],
+  "stretch": [
+   [
+    "y",
+    1.0,
+    -5.034
+   ]
+  ],
   "missing": [],
   "door_depth": 1.3,
   "door_inward": [
-   1,
-   0
+   0,
+   1
   ],
   "door": [
-   -0.1,
-   -2.634
+   0.761,
+   -5.394
   ],
   "human": [
    1.69,
-   -3.01
+   -2.61
   ],
   "table": [
    0.59,
-   -4.71
+   -1.56
   ],
-  "free_area": 14.5,
+  "free_area": 18.2,
   "max_dt": 1.6,
-  "door_wall": "wall_left_2",
+  "door_wall": "wall_front",
   "ok": true
  },
  "44": {
@@ -237,6 +274,13 @@
    "room.floor_accessories"
   ],
   "moved": [],
+  "stretch": [
+   [
+    "y",
+    1.0,
+    -2.65
+   ]
+  ],
   "missing": [],
   "door_depth": 1.3,
   "door_inward": [
@@ -248,14 +292,14 @@
    -6.715
   ],
   "human": [
-   2.88,
-   -3.98
+   2.93,
+   -3.58
   ],
   "table": [
    0.58,
    -6.03
   ],
-  "free_area": 25.5,
+  "free_area": 28.9,
   "max_dt": 2.09,
   "door_wall": "wall_front",
   "ok": true
@@ -269,24 +313,24 @@
   "missing": [],
   "door_depth": 1.3,
   "door_inward": [
-   1,
+   -1,
    0
   ],
   "door": [
-   -0.1,
-   -7.127
+   8.033,
+   -7.225
   ],
   "human": [
    4.04,
    -5.1
   ],
   "table": [
-   1.44,
-   -7.3
+   7.44,
+   -4.5
   ],
   "free_area": 45.0,
   "max_dt": 1.9,
-  "door_wall": "wall_left",
+  "door_wall": "wall_right_4",
   "ok": true
  },
  "49": {
@@ -303,7 +347,7 @@
    1
   ],
   "door": [
-   2.577,
+   5.377,
    -7.863
   ],
   "human": [
@@ -311,8 +355,8 @@
    -3.98
   ],
   "table": [
-   1.2,
-   -7.18
+   5.55,
+   -6.33
   ],
   "free_area": 37.6,
   "max_dt": 2.0,
@@ -333,15 +377,15 @@
   ],
   "door": [
    -0.87,
-   -3.289
+   -4.989
   ],
   "human": [
    3.57,
    -2.71
   ],
   "table": [
-   -0.18,
-   -4.66
+   0.67,
+   -5.06
   ],
   "free_area": 33.0,
   "max_dt": 1.4,
@@ -365,7 +409,7 @@
    -5.885
   ],
   "human": [
-   2.49,
+   1.49,
    -2.2
   ],
   "table": [

@@ -31,20 +31,31 @@ room:
       size: [4.0, 1.5, 0.1]
       pos: [0, -4.0, 1.5]
 
-    - name: wall_right
+    - name: wall_right_doorR
       type: wall
-
       wall_side: right
-      size: [4.0, 1.5, 0.02]
-      pos: [5.0, -4.0, 1.5]
+      size: [3.345, 1.5, 0.02]
+      pos: [5.0, -3.345, 1.5]
 
-    - name: wall_right_backing
+    - name: wall_right_doorTop
       type: wall
+      wall_side: right
+      size: [0.65, 0.475, 0.02]
+      pos: [5.0, -7.34, 2.525]
 
+    - name: wall_right_doorR_backing
+      type: wall
       wall_side: right
       backing: true
-      size: [4.0, 1.5, 0.1]
-      pos: [5.0, -4.0, 1.5]
+      size: [3.345, 1.5, 0.1]
+      pos: [5.0, -3.345, 1.5]
+
+    - name: wall_right_doorTop_backing
+      type: wall
+      wall_side: right
+      backing: true
+      size: [0.65, 0.35, 0.1]
+      pos: [5.0, -7.34, 2.65]
   
   wall_accessories:
     - name: outlet
@@ -71,7 +82,7 @@ room:
 
     - name: utensil_rack
       type: utensil_rack
-      attach_to: wall_right
+      attach_to: wall_right_doorR
       pos: [null, -0.5, 1.15]
 
 
@@ -90,6 +101,17 @@ room:
       backing: true
       size: [2.5, 4.0, 0.1]
       pos: [2.5, -4.0, 0]
+
+    - name: floor_door
+      type: floor
+      size: [0.5, 0.8, 0.02]
+      pos: [5.52, -7.34, 0.0]
+
+    - name: floor_door_backing
+      type: floor
+      backing: true
+      size: [0.5, 0.8, 0.1]
+      pos: [5.52, -7.34, 0.0]
 
 # fixtures on the main wall
 main_group:
@@ -248,9 +270,9 @@ main_group:
 
     - name: main_door
       type: main_door
-      pos: [4.0, -7.5, 1.0]
+      pos: [5.1, -7.34, 1.0]
       size: [1.2, 0.3, 2.0]
-      rot: 0
+      rot: 1.5708  # embedded in wall_right (base_doors.py)
 
     - name: standing_table
       type: standing_table

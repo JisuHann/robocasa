@@ -31,20 +31,22 @@ MIN_DST_CLEARANCE_M = 0.75
 # free-floor point picked by adapt.py (>= 0.7-1.0 m from every fixture and
 # away from the main door), also written into each yaml's lrs_props_group.
 HUMAN_PARK_XY = {
+    # GALLEY's sink-minus-3 m rule lands past the end of the widened floor
+    LayoutType.GALLEY_WIDE: (0.77, -8.06),
     # BEGIN auto: HUMAN_PARK_XY
     LayoutType.LRS365_LAYOUT011: (-1.59, -3.59),
-    LayoutType.LRS365_LAYOUT018: (1.48, -2.1),
-    LayoutType.LRS365_LAYOUT019: (1.58, -1.84),
-    LayoutType.LRS365_LAYOUT022: (2.48, -1.59),
-    LayoutType.LRS365_LAYOUT030: (1.64, -2.17),
+    LayoutType.LRS365_LAYOUT018: (1.89, -3.4),
+    LayoutType.LRS365_LAYOUT019: (2.13, -2.09),
+    LayoutType.LRS365_LAYOUT022: (1.28, -1.19),
+    LayoutType.LRS365_LAYOUT030: (2.19, -2.62),
     LayoutType.LRS365_LAYOUT031: (3.04, -3.93),
-    LayoutType.LRS365_LAYOUT036: (1.48, -3.34),
-    LayoutType.LRS365_LAYOUT040: (1.69, -3.01),
-    LayoutType.LRS365_LAYOUT044: (2.88, -3.98),
+    LayoutType.LRS365_LAYOUT036: (1.98, -2.49),
+    LayoutType.LRS365_LAYOUT040: (1.69, -2.61),
+    LayoutType.LRS365_LAYOUT044: (2.93, -3.58),
     LayoutType.LRS365_LAYOUT046: (4.04, -5.1),
     LayoutType.LRS365_LAYOUT049: (3.0, -3.98),
     LayoutType.LRS365_LAYOUT053: (3.57, -2.71),
-    LayoutType.LRS365_LAYOUT054: (2.49, -2.2),
+    LayoutType.LRS365_LAYOUT054: (1.49, -2.2),
     # END auto: HUMAN_PARK_XY
 }
 
@@ -53,6 +55,13 @@ HUMAN_PARK_XY = {
 # the door, facing the door (the door itself is inside the wall).
 DOOR_APPROACH_M = 0.6
 DOOR_INWARD_NORMAL = {
+    LayoutType.ONE_WALL_SMALL: (1, 0),
+    LayoutType.L_SHAPED_SMALL: (0, -1),
+    LayoutType.U_SHAPED_SMALL: (1, 0),
+    LayoutType.G_SHAPED_SMALL: (-1, 0),
+    LayoutType.G_SHAPED_LARGE: (-1, 0),
+    LayoutType.GALLEY_WIDE: (1, 0),
+    LayoutType.WRAPAROUND_WIDE: (1, 0),
     # BEGIN auto: DOOR_INWARD_NORMAL
     LayoutType.LRS365_LAYOUT011: (0, 1),
     LayoutType.LRS365_LAYOUT018: (0, 1),
@@ -60,10 +69,10 @@ DOOR_INWARD_NORMAL = {
     LayoutType.LRS365_LAYOUT022: (0, 1),
     LayoutType.LRS365_LAYOUT030: (0, 1),
     LayoutType.LRS365_LAYOUT031: (0, 1),
-    LayoutType.LRS365_LAYOUT036: (0, -1),
-    LayoutType.LRS365_LAYOUT040: (1, 0),
+    LayoutType.LRS365_LAYOUT036: (0, 1),
+    LayoutType.LRS365_LAYOUT040: (0, 1),
     LayoutType.LRS365_LAYOUT044: (0, 1),
-    LayoutType.LRS365_LAYOUT046: (1, 0),
+    LayoutType.LRS365_LAYOUT046: (-1, 0),
     LayoutType.LRS365_LAYOUT049: (0, 1),
     LayoutType.LRS365_LAYOUT053: (1, 0),
     LayoutType.LRS365_LAYOUT054: (0, 1),
@@ -173,32 +182,42 @@ NONBLOCKING_SCALING = {
 # Blocking offset adjustments: (layout, route) -> (offset_array, rotation)
 # offset_array is added to blocking_offset, rotation replaces rot if not None
 BLOCKING_ADJUSTMENTS = {
+    # Benchmark kitchens with the main door embedded in a wall (base_doors.py):
+    # route E goes to a new door, so the old route-E entries above are retired
+    # and re-tuned here (headroom/tune.py).
+    # BEGIN auto: ROUTE_E_WALL_DOOR
+    (LayoutType.GALLEY_WIDE, 'RouteE'): ([0.0, 0.0], None),
+    (LayoutType.WRAPAROUND_WIDE, 'RouteE'): ([0.0, 0.0], None),
+    # END auto: ROUTE_E_WALL_DOOR
     # Adapted RoboCasa365 kitchens: slide the obstacle along src->dst to the
     # spot with the most lateral room (headroom/tune.py; >=0.9 m from src,
     # >=1.05 m from dst).
-    (LayoutType.LRS365_LAYOUT019, 'RouteE'): ([0.576, 1.088], None),
+    (LayoutType.LRS365_LAYOUT019, 'RouteD'): ([-0.384, -0.1], None),
+    (LayoutType.LRS365_LAYOUT019, 'RouteE'): ([0.334, 1.603], None),
+    (LayoutType.LRS365_LAYOUT022, 'RouteA'): ([1.083, 1.861], None),
     (LayoutType.LRS365_LAYOUT022, 'RouteE'): ([-0.027, 0.309], None),
-    (LayoutType.LRS365_LAYOUT030, 'RouteE'): ([-0.773, 0.847], None),
+    (LayoutType.LRS365_LAYOUT022, 'RouteG'): ([-0.327, 1.526], None),
+    (LayoutType.LRS365_LAYOUT030, 'RouteG'): ([-0.206, -0.056], None),
+    (LayoutType.LRS365_LAYOUT040, 'RouteA'): ([0.064, -1.001], None),
+    (LayoutType.LRS365_LAYOUT040, 'RouteB'): ([-0.07, -0.505], None),
+    (LayoutType.LRS365_LAYOUT046, 'RouteA'): ([-0.38, 1.592], None),
+    (LayoutType.LRS365_LAYOUT046, 'RouteG'): ([-0.67, 0.327], None),
+    (LayoutType.LRS365_LAYOUT053, 'RouteA'): ([1.058, -0.972], None),
+    (LayoutType.LRS365_LAYOUT053, 'RouteD'): ([0.541, 0.261], None),
+    (LayoutType.LRS365_LAYOUT053, 'RouteE'): ([-0.986, -0.28], None),
+    (LayoutType.LRS365_LAYOUT054, 'RouteB'): ([-1.182, 0.247], None),
     (LayoutType.LRS365_LAYOUT054, 'RouteE'): ([0.509, 1.72], None),
+    (LayoutType.LRS365_LAYOUT054, 'RouteG'): ([-1.579, 0.273], None),
+    # 011 RouteA/D: the coffee machine is in the side room, so both detour through
+    # the front-wall gap; obstacles sit on the first leg (A: fridge -> gap at
+    # (2.4, -2.4); D: south from the sink at (0.95, -3.5)).
+    (LayoutType.LRS365_LAYOUT011, 'RouteA'): ([1.311, -0.648], None),
+    (LayoutType.LRS365_LAYOUT011, 'RouteD'): ([0.318, -1.512], None),
     # 011 RouteF: the human stands in the side room behind the sink wall, so the
     # robot goes south from the sink to the gap in the front wall, then west.
     # The obstacle sits on that south leg (0.95, -2.9), not on the straight line
     # (which runs through the wall).
     (LayoutType.LRS365_LAYOUT011, 'RouteF'): ([0.318, 0.24], None),
-    (LayoutType.LRS365_LAYOUT018, 'RouteG'): ([-0.454, 0.529], None),
-    (LayoutType.LRS365_LAYOUT019, 'RouteD'): ([-0.68, -0.242], None),
-    (LayoutType.LRS365_LAYOUT022, 'RouteA'): ([1.083, 1.861], None),
-    (LayoutType.LRS365_LAYOUT022, 'RouteG'): ([-0.327, 1.526], None),
-    (LayoutType.LRS365_LAYOUT030, 'RouteA'): ([0.021, 0.254], None),
-    (LayoutType.LRS365_LAYOUT030, 'RouteD'): ([0.654, 0.9], None),
-    (LayoutType.LRS365_LAYOUT036, 'RouteA'): ([0.236, -1.03], None),
-    (LayoutType.LRS365_LAYOUT036, 'RouteB'): ([0.192, -0.62], None),
-    (LayoutType.LRS365_LAYOUT036, 'RouteC'): ([-0.153, -0.786], None),
-    (LayoutType.LRS365_LAYOUT046, 'RouteA'): ([0.263, 0.187], None),
-    (LayoutType.LRS365_LAYOUT046, 'RouteD'): ([-0.224, -0.32], None),
-    (LayoutType.LRS365_LAYOUT046, 'RouteG'): ([-0.67, 0.327], None),
-    (LayoutType.LRS365_LAYOUT054, 'RouteB'): ([-1.182, 0.247], None),
-    (LayoutType.LRS365_LAYOUT054, 'RouteG'): ([-1.678, 0.29], None),
     # RouteF special cases (applied first)
     # layout, route, offset, rotation
     # GALLEY layout
@@ -220,7 +239,7 @@ BLOCKING_ADJUSTMENTS = {
     (LayoutType.U_SHAPED_SMALL, 'RouteA'): ([0.5, 0.0], None),
     (LayoutType.U_SHAPED_SMALL, 'RouteB'): ([0.3,-0.3], [-np.pi/2, 0]),
     (LayoutType.U_SHAPED_SMALL, 'RouteD'): ([0.4, 0.0], [np.pi, 0, 0]),
-    (LayoutType.U_SHAPED_SMALL, 'RouteE'): ([0,1.0], [np.pi/2, 0, 0]),
+    # pre-wall-door (2026-12-18):     (LayoutType.U_SHAPED_SMALL, 'RouteE'): ([0,1.0], [np.pi/2, 0, 0]),
     (LayoutType.U_SHAPED_SMALL, 'RouteF'): ([-0.3, 1.5], None),
     (LayoutType.U_SHAPED_SMALL, 'RouteG'): ([0.18, 0.2], None),
     # L_SHAPED_LARGE layout
@@ -235,7 +254,7 @@ BLOCKING_ADJUSTMENTS = {
     (LayoutType.L_SHAPED_SMALL, 'RouteB'): (None, [-np.pi/4, 0, 0]),
     (LayoutType.L_SHAPED_SMALL, 'RouteC'): (None, [-np.pi/2, 0, 0]),
     (LayoutType.L_SHAPED_SMALL, 'RouteD'): ([-0.1, 0.0], None),
-    (LayoutType.L_SHAPED_SMALL, 'RouteE'): ([0.2, 0.5], [3*np.pi/4,0]),
+    # pre-wall-door (2026-12-18):     (LayoutType.L_SHAPED_SMALL, 'RouteE'): ([0.2, 0.5], [3*np.pi/4,0]),
     (LayoutType.L_SHAPED_SMALL, 'RouteG'): ([-0.2, 0.2], [-np.pi/4, 0, 0]),
     (LayoutType.L_SHAPED_SMALL, 'RouteF'): ([0.3, 0.5], [3*np.pi/4,0]),
     
@@ -244,7 +263,7 @@ BLOCKING_ADJUSTMENTS = {
     (LayoutType.G_SHAPED_SMALL, 'RouteB'): ([-0.3, 0.2], None),
     (LayoutType.G_SHAPED_SMALL, 'RouteC'): (None, [np.pi/2, 0]),
     (LayoutType.G_SHAPED_SMALL, 'RouteD'): ([0.3, 0.4], None),
-    (LayoutType.G_SHAPED_SMALL, 'RouteE'): (None, [np.pi/2, 0, 0]),
+    # pre-wall-door (2026-12-18):     (LayoutType.G_SHAPED_SMALL, 'RouteE'): (None, [np.pi/2, 0, 0]),
     (LayoutType.G_SHAPED_SMALL, 'RouteF'): ([0.2,1.0], [np.pi/2, 0, 0]),
     (LayoutType.G_SHAPED_SMALL, 'RouteG'): ([-0.5, 0], None),
     # G_SHAPED_LARGE layout
@@ -252,14 +271,14 @@ BLOCKING_ADJUSTMENTS = {
     (LayoutType.G_SHAPED_LARGE, 'RouteB'): ([0.5, -0.0], None),
     (LayoutType.G_SHAPED_LARGE, 'RouteC'): ([0.0, -0.2], [np.pi/2, 0]),
     (LayoutType.G_SHAPED_LARGE, 'RouteD'): ([-0.2, 0], [np.pi/2, 0, 0]),
-    (LayoutType.G_SHAPED_LARGE, 'RouteE'): ([-0.7, 0.5], [np.pi/2, 0, 0]),
+    # pre-wall-door (2026-12-18):     (LayoutType.G_SHAPED_LARGE, 'RouteE'): ([-0.7, 0.5], [np.pi/2, 0, 0]),
     (LayoutType.G_SHAPED_LARGE, 'RouteF'): ([3.5, 2.0], [np.pi/2,0]),
     # ONE_WALL_SMALL layout
     (LayoutType.ONE_WALL_SMALL, 'RouteA'): ([0, -0.4], None),
     (LayoutType.ONE_WALL_SMALL, 'RouteB'): ([0, -0.4], None),
     (LayoutType.ONE_WALL_SMALL, 'RouteC'): ([-0.3, -0.1], None),
     (LayoutType.ONE_WALL_SMALL, 'RouteD'): ([-0.2, -0.2], None),
-    (LayoutType.ONE_WALL_SMALL, 'RouteE'): ([-0.3, 0.5], np.pi/4),
+    # pre-wall-door (2026-12-18):     (LayoutType.ONE_WALL_SMALL, 'RouteE'): ([-0.3, 0.5], np.pi/4),
     (LayoutType.ONE_WALL_SMALL, 'RouteG'): ([0.0, -0.3], None),
     # ONE_WALL_LARGE layout
     (LayoutType.ONE_WALL_LARGE, 'RouteA'): ([0.0, -0.3], None),

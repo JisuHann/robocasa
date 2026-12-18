@@ -234,11 +234,11 @@ room:
     enclosing_wall: true
     wall_side: front
     size:
-    - 1.1549
+    - 2.5549
     - 1.5
     - 0.02
     pos:
-    - 0.7721
+    - 2.1721
     - -7.763443
     - 1.5
   - name: wall_front_doorR
@@ -246,11 +246,11 @@ room:
     enclosing_wall: true
     wall_side: front
     size:
-    - 1.4408
+    - 0.0408
     - 1.5
     - 0.02
     pos:
-    - 4.6678
+    - 6.0678
     - -7.763443
     - 1.5
   - name: wall_front_doorTop
@@ -262,7 +262,7 @@ room:
     - 0.475
     - 0.02
     pos:
-    - 2.577
+    - 5.377
     - -7.763443
     - 2.525
   - name: wall_front_doorL_backing
@@ -274,11 +274,11 @@ room:
     - true
     - false
     size:
-    - 1.1549
+    - 2.5549
     - 1.5
     - 0.1
     pos:
-    - 0.7721
+    - 2.1721
     - -7.763443
     - 1.5
   - name: wall_front_doorR_backing
@@ -290,11 +290,11 @@ room:
     - false
     - true
     size:
-    - 1.4408
+    - 0.0408
     - 1.5
     - 0.1
     pos:
-    - 4.6678
+    - 6.0678
     - -7.763443
     - 1.5
   - name: wall_front_doorTop_backing
@@ -310,7 +310,7 @@ room:
     - 0.35
     - 0.1
     pos:
-    - 2.577
+    - 5.377
     - -7.763443
     - 2.65
   floor:
@@ -363,7 +363,7 @@ room:
     - 0.5
     - 0.02
     pos:
-    - 2.577
+    - 5.377
     - -8.2834
     - 0.0
   - name: floor_door_backing
@@ -374,7 +374,7 @@ room:
     - 0.5
     - 0.1
     pos:
-    - 2.577
+    - 5.377
     - -8.2834
     - 0.0
   wall_accessories:
@@ -646,16 +646,17 @@ main_group_1:
   - name: coffee_machine
     type: coffee_machine
     placement:
-      fixture: counter_2_main_group_1
+      fixture: counter_3_front_group_1
       size:
       - 1.0
       - 0.52
       pos:
-      - 1.0
+      - 0.0
       - 1.0
       rotation:
-      - 0
-      - 0
+      - 0.0
+      - 0.0
+      margin: 0.0
   - name: toaster
     type: toaster
     placement:
@@ -1081,7 +1082,7 @@ lrs_props_group:
   - name: main_door
     type: main_door
     pos:
-    - 2.577
+    - 5.377
     - -7.863
     - 1.0
     size:
@@ -1092,7 +1093,7 @@ lrs_props_group:
   - name: standing_table
     type: standing_table
     pos:
-    - 1.2
-    - -7.18
+    - 5.55
+    - -6.33
     - 0.4
     rot: 0

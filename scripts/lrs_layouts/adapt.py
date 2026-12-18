@@ -35,9 +35,147 @@ NEED = {"fridge": lambda c: c.startswith("Fridge"), "sink": lambda c: c == "Sink
         "microwave": lambda c: c == "Microwave"}
 CFG = load_composite_controller_config(controller=None, robot="PandaOmron")
 RES = 0.05
-# Per-layout region the parked human must stand in (user request: 11 -> the
-# side room behind the sink wall, reached through the gap at the front wall).
+# ---------------------------------------------------------------------------
+# Per-layout edits (user requests, 2026-12-18). Image directions in the top-down
+# previews: up = +x, down = -x, left = +y, right = -y.
+# ---------------------------------------------------------------------------
+# coffee machine -> counter (fixture name), centred on its back edge
+COFFEE_TO = {
+    # side-room counter; its front faces the wall, so the machine sits on the far
+    # edge turned around to face the side room (routes A, D detour through the gap)
+    11: ("dining_dining_group", [0.0, -1.0], [np.pi, np.pi]),
+    46: "dining_dining_area_group",       # bottom bar of the L-shaped counter
+    49: "counter_3_front_group_1",        # centre island
+    53: "dining_dining_area_group_1",     # centre peninsula
+}
+# room stretches: (axis, d, split); everything beyond the split moves +d
+STRETCH = {
+    18: [(0, 1.0, 2.1)],                  # wider galley (lengthens the back-wall run)
+    19: [(0, 1.0, 1.25), (1, 1.0, -4.2)], # bigger overall
+    30: [(0, 1.0, 1.45)],                 # taller (up-down)
+    36: [(0, 1.0, 2.15)],                 # taller (up-down)
+    40: [(1, 1.0, None)],                 # wider (left-right)
+    44: [(1, 1.0, -2.65)],                # sink wall pushed further left
+}
+# parked human: region mask and/or a target spot (closest free spot wins)
 HUMAN_REGION = {11: lambda X, Y: X < -0.75}
+HUMAN_TARGET = {54: (1.5, -2.2),          # a bit lower than before (2.49, -2.2)
+                22: (1.0, -1.2)}          # bottom-left free corner
+# standing table: "up" = max x, or in front of a named window
+TABLE_UP = {46, 36}
+TABLE_WINDOW = {30: "window_group_3_room"}   # under the window on the left (y=0) wall
+
+
+def _coffee_to(cfg, spec):
+    fixture, pos, rotation = (spec, [0.0, 1.0], [0, 0]) if isinstance(spec, str) else spec
+    for g in cfg.values():
+        if not isinstance(g, dict): continue
+        for key, rows in g.items():
+            if "accessor" not in key or not isinstance(rows, list): continue
+            for acc in rows:
+                if isinstance(acc, dict) and acc.get("type") == "coffee_machine":
+                    acc["placement"] = dict(fixture=fixture, size=[1.0, 0.52], pos=list(pos),
+                                            rotation=[float(r) for r in rotation], margin=0.0)
+                    return
+    raise KeyError("coffee_machine")
+
+
+def _owner_map(cfg):
+    import re
+    keys = sorted([k for k in cfg if k != "room"], key=len, reverse=True)
+    def owner(name):
+        for k in keys:
+            if re.search(rf"_{re.escape(k)}(_\d+)*$", name):
+                return k
+        return None
+    return owner
+
+
+def stretch(cfg, axis, d, s=None):
+    """Stretch the room by d along `axis` at the line coordinate s: walls,
+    floors, wall accessories and groups beyond s move +d; walls/floors that
+    span s get longer; cabinet runs that cross s get longer by widening the
+    fixtures they have at s. Verified by rebuilding. Returns s."""
+    fx = scene(copy.deepcopy(cfg)); owner = _owner_map(cfg)
+    floors = [f for f in fx if f["cls"] == "Floor" and "backing" not in f["name"]]
+    flo = min(f["lo"][axis] for f in floors); fhi = max(f["hi"][axis] for f in floors)
+    iv = {}
+    for f in fx:
+        g = owner(f["name"])
+        if g is None or f["cls"] in ("Floor", "Wall"): continue
+        a = iv.setdefault(g, [np.inf, -np.inf]); a[0] = min(a[0], f["lo"][axis]); a[1] = max(a[1], f["hi"][axis])
+    if s is None:   # middle of the widest strip no group crosses
+        cov = sorted(iv.values()); gaps = []; cur = flo
+        for a, b in cov:
+            if a > cur: gaps.append((cur, a))
+            cur = max(cur, b)
+        if fhi > cur: gaps.append((cur, fhi))
+        a, b = max(gaps, key=lambda g: g[1] - g[0]); s = round((a + b) / 2, 3)
+    room = cfg["room"]
+    for w in room["walls"]:
+        along = 1 if w.get("wall_side") in ("left", "right") else 0
+        if along == axis:
+            lo, hi = w["pos"][axis] - w["size"][0], w["pos"][axis] + w["size"][0]
+            if lo > s: w["pos"][axis] += d
+            elif hi > s: w["size"][0] += d / 2; w["pos"][axis] += d / 2
+        elif w["pos"][axis] > s:
+            w["pos"][axis] += d
+    for f in room["floor"]:
+        lo, hi = f["pos"][axis] - f["size"][axis], f["pos"][axis] + f["size"][axis]
+        if lo > s: f["pos"][axis] += d
+        elif hi > s: f["size"][axis] += d / 2; f["pos"][axis] += d / 2
+    for a in room.get("wall_accessories", []) or []:
+        if a["pos"][axis] is not None and a["pos"][axis] > s:
+            a["pos"][axis] += d
+    straddle = []
+    for g, (lo, hi) in iv.items():
+        if lo > s:
+            cfg[g]["group_pos"][axis] += d
+        elif hi > s:
+            straddle.append(g)
+            z = float(cfg[g].get("group_z_rot", 0.0)); run_axis = 0 if abs(np.sin(z)) < 0.5 else 1
+            assert run_axis == axis, f"{g} crosses the split but runs along the other axis"
+            for key, rows in cfg[g].items():
+                if not (isinstance(rows, list) and rows and isinstance(rows[0], dict)) or "accessor" in key: continue
+                for e in rows:
+                    if "name" not in e: continue
+                    built = [f for f in fx if f["name"].startswith(f"{e['name']}_{g}") and owner(f["name"]) == g]
+                    if not built: continue
+                    blo = min(f["lo"][axis] for f in built); bhi = max(f["hi"][axis] for f in built)
+                    if blo < s < bhi:
+                        sz = e.get("size")
+                        assert sz and isinstance(sz[0], (int, float)), f"{g}.{e['name']} at the split is not stretchable"
+                        e["size"][0] = round(sz[0] + d, 4)
+    # accessories are re-sampled on every build: leave them out of the check
+    acc = {e["name"] for g in cfg.values() if isinstance(g, dict) for k, v in g.items()
+           if "accessor" in k and isinstance(v, list) for e in v if isinstance(e, dict) and "name" in e}
+    is_acc = lambda name: any(name.startswith(a + "_") for a in acc)
+    # verify on the rebuilt scene; re-anchor straddling groups if their low side moved
+    for it in range(2):
+        fx2 = {f["name"]: f for f in scene(copy.deepcopy(cfg))}
+        bad, fix = [], {}
+        for f in fx:
+            if f["cls"] in ("Floor", "Wall") or f["name"] not in fx2 or is_acc(f["name"]): continue
+            mv = fx2[f["name"]]["lo"][axis] - f["lo"][axis]
+            if f["hi"][axis] < s - 1e-3 and abs(mv) > 0.01:
+                bad.append((f["name"], round(mv, 3)))
+                g = owner(f["name"])
+                if g in straddle: fix[g] = mv
+            elif f["lo"][axis] > s + 1e-3 and abs(mv - d) > 0.01:
+                bad.append((f["name"], round(mv, 3)))
+        if not bad: return s
+        if it == 0 and fix:
+            for g, mv in fix.items(): cfg[g]["group_pos"][axis] -= mv
+            continue
+        raise AssertionError(f"stretch at {s} moved the wrong fixtures: {bad[:6]}")
+    return s
+
+
+def apply_edits(cfg, n, rec):
+    if n in COFFEE_TO:
+        _coffee_to(cfg, COFFEE_TO[n])
+    for axis, d, s in STRETCH.get(n, []):
+        rec.setdefault("stretch", []).append(["xy"[axis], d, stretch(cfg, axis, d, s)])
 
 
 # Islands that carry a route fixture are pushed against a free wall instead of
@@ -137,7 +275,8 @@ def grid(fx):
         if blk:
             free &= ~((X >= f["lo"][0]) & (X <= f["hi"][0]) & (Y >= f["lo"][1]) & (Y <= f["hi"][1]))
     from scipy.ndimage import distance_transform_edt
-    dt = distance_transform_edt(free) * RES
+    # pad with a blocked border: cells past the array edge are not floor
+    dt = distance_transform_edt(np.pad(free, 1))[1:-1, 1:-1] * RES
     return X, Y, free, dt
 
 
@@ -230,9 +369,17 @@ def cut_door(cfg, door, rot, inward):
            and w["pos"][2] - w["size"][1] < 0.1]
     assert len(hit) == 1, f"door wall not unique: {[w['name'] for w in hit]}"
     base = hit[0]["name"]
+    # its backing: same plane, covers the door (names are not consistent, e.g. wall_2_left_backing)
+    back = [w["name"] for w in walls if w.get("backing")
+            and (w.get("wall_side") in ("left", "right")) == (along == 1)
+            and abs(w["pos"][across] - hit[0]["pos"][across]) < 0.05
+            and abs(w["pos"][along] - door[along]) < w["size"][0] - DOOR_HALF_W + 1e-6
+            and w["pos"][2] - w["size"][1] < 0.1]
+    assert len(back) <= 1, back
+    targets = {base} | set(back)
     out = []
     for w in walls:
-        if w["name"] not in (base, base + "_backing"):
+        if w["name"] not in targets:
             out.append(w); continue
         c, h = w["pos"][along], w["size"][0]
         lo, hi = c - h, c + h
@@ -283,6 +430,7 @@ def main():
         try:
             cfg = yaml.safe_load(open(os.path.join(SRC, f"layout{n:03d}.yaml")))
             rec["dropped"], rec["moved"] = strip(cfg, n)
+            apply_edits(cfg, n, rec)
             fx = scene(copy.deepcopy(cfg))
             classes = [f["cls"] for f in fx]
             rec["missing"] = [k for k, t in NEED.items() if not any(t(c) for c in classes)]
@@ -312,11 +460,22 @@ def main():
                 human = pick(X, Y, dt_h, dt_h, 0.7)
             else:
                 human = None
+            if human is None and n in HUMAN_TARGET:
+                hx, hy = HUMAN_TARGET[n]
+                human = pick(X, Y, dt, -np.hypot(X - hx, Y - hy), 0.7, [door] if door else [], 1.2)
             human = human or (pick(X, Y, dt, -np.hypot(X - ctr[0], Y - ctr[1]), 1.0, [door] if door else [], 1.8)
                      or pick(X, Y, dt, -np.hypot(X - ctr[0], Y - ctr[1]), 0.7, [door] if door else [], 1.2))
             # standing table: open but out of the way (far from appliances, door and human)
-            table = (pick(X, Y, dt, far, 0.6, [p for p in (door, human) if p], 1.5)
-                     or pick(X, Y, dt, far, 0.4, [p for p in (door, human) if p], 1.0))
+            avoid = [p for p in (door, human) if p]
+            table = None
+            if n in TABLE_UP:      # "up" in the preview = largest x
+                table = pick(X, Y, dt, X - 0.3 * np.abs(Y - ctr[1]) / 10, 0.5, avoid, 1.2)
+            if n in TABLE_WINDOW:  # in front of a named window
+                w = [f for f in fx if f["name"] == TABLE_WINDOW[n]][0]
+                c = (w["lo"] + w["hi"]) / 2; a = int(np.argmin((w["hi"] - w["lo"])[:2]))
+                inward = np.sign(ctr[a] - c[a]); tgt = c[:2].copy(); tgt[a] += inward * 0.5
+                table = pick(X, Y, dt, -np.hypot(X - tgt[0], Y - tgt[1]), 0.35, avoid, 1.0)
+            table = table or (pick(X, Y, dt, far, 0.6, avoid, 1.5) or pick(X, Y, dt, far, 0.4, avoid, 1.0))
             rec.update(door=door, human=human, table=table,
                        free_area=round(float(free.sum() * RES * RES), 1),
                        max_dt=round(float(dt.max()), 2))

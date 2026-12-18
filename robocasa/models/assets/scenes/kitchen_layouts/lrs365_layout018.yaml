@@ -6,11 +6,11 @@ room:
   - name: wall_main
     type: wall
     size:
-    - 1.525
+    - 2.025
     - 1.5
     - 0.02
     pos:
-    - 1.525
+    - 2.025
     - -0.0
     - 1.5
   - name: wall_main_backing
@@ -20,11 +20,11 @@ room:
     - true
     - true
     size:
-    - 1.525
+    - 2.025
     - 1.5
     - 0.1
     pos:
-    - 1.525
+    - 2.025
     - -0.0
     - 1.5
   - name: wall_right_1
@@ -34,7 +34,7 @@ room:
     - 1.5
     - 0.02
     pos:
-    - 3.05
+    - 4.05
     - -3.269
     - 1.5
     wall_side: right
@@ -46,7 +46,7 @@ room:
     - 1.5
     - 0.1
     pos:
-    - 3.05
+    - 4.05
     - -3.269
     - 1.5
     wall_side: right
@@ -124,11 +124,11 @@ room:
     enclosing_wall: true
     wall_side: front
     size:
-    - 0.555
+    - 1.005
     - 1.5
     - 0.02
     pos:
-    - 0.555
+    - 1.005
     - -6.538
     - 1.5
   - name: wall_front_doorR
@@ -136,11 +136,11 @@ room:
     enclosing_wall: true
     wall_side: front
     size:
-    - 0.32
+    - 0.37
     - 1.5
     - 0.02
     pos:
-    - 2.73
+    - 3.68
     - -6.538
     - 1.5
   - name: wall_front_doorTop
@@ -152,7 +152,7 @@ room:
     - 0.475
     - 0.02
     pos:
-    - 1.76
+    - 2.66
     - -6.538
     - 2.525
   - name: wall_front_doorL_backing
@@ -164,11 +164,11 @@ room:
     - true
     - false
     size:
-    - 0.555
+    - 1.005
     - 1.5
     - 0.1
     pos:
-    - 0.555
+    - 1.005
     - -6.538
     - 1.5
   - name: wall_front_doorR_backing
@@ -180,11 +180,11 @@ room:
     - false
     - true
     size:
-    - 0.32
+    - 0.37
     - 1.5
     - 0.1
     pos:
-    - 2.73
+    - 3.68
     - -6.538
     - 1.5
   - name: wall_front_doorTop_backing
@@ -200,29 +200,29 @@ room:
     - 0.35
     - 0.1
     pos:
-    - 1.76
+    - 2.66
     - -6.538
     - 2.65
   floor:
   - name: floor
     type: floor
     size:
-    - 1.525
+    - 2.025
     - 3.263
     - 0.02
     pos:
-    - 1.525
+    - 2.025
     - -3.275
     - 0.0
   - name: floor_backing
     type: floor
     backing: true
     size:
-    - 1.525
+    - 2.025
     - 3.263
     - 0.1
     pos:
-    - 1.525
+    - 2.025
     - -3.275
     - 0.0
   - name: floor_door
@@ -232,7 +232,7 @@ room:
     - 0.5
     - 0.02
     pos:
-    - 1.76
+    - 2.66
     - -7.058
     - 0.0
   - name: floor_door_backing
@@ -243,7 +243,7 @@ room:
     - 0.5
     - 0.1
     pos:
-    - 1.76
+    - 2.66
     - -7.058
     - 0.0
   wall_accessories:
@@ -283,7 +283,7 @@ room:
     type: wall_accessory
     attach_to: wall_main
     pos:
-    - 2.433
+    - 3.433
     - null
     - 1.107
   - name: light_switch_5
@@ -446,7 +446,7 @@ main_group:
   - name: counter_1
     type: counter
     size:
-    - 0.71
+    - 1.71
     - 0.65
     - 0.92
     align_to: fridge_housing
@@ -468,7 +468,7 @@ main_group:
   - name: stack_1
     type: stack
     size:
-    - 0.61
+    - 1.61
     - 0.6
     - 0.84
     levels:
@@ -507,7 +507,7 @@ main_group:
   - name: cab_2
     type: hinge_cabinet
     size:
-    - 0.6
+    - 1.6
     - 0.4
     - 0.92
     align_to: cab_1
@@ -738,7 +738,7 @@ right_group:
   - 0
   - 0
   group_pos:
-  - 3.046
+  - 4.045999999999999
   - -0.0
   group_z_rot: -1.5707962925663537
   bottom_row:
@@ -980,8 +980,8 @@ lrs_props_group:
   - name: posed_human
     type: posed_human
     pos:
-    - 1.48
-    - -2.1
+    - 1.89
+    - -3.4
     - 0.832
     size:
     - 0.5
@@ -991,7 +991,7 @@ lrs_props_group:
   - name: main_door
     type: main_door
     pos:
-    - 1.76
+    - 2.66
     - -6.638
     - 1.0
     size:
@@ -1002,7 +1002,7 @@ lrs_props_group:
   - name: standing_table
     type: standing_table
     pos:
-    - 1.89
-    - -5.1
+    - 2.44
+    - -5.15
     - 0.4
     rot: 0

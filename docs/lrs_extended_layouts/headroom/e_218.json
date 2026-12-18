@@ -18,20 +18,20 @@
    0.8,
    -3.6
   ],
-  "gap_left": 1.5,
+  "gap_left": 2.52,
   "gap_right": 0.4,
   "start_inside": false,
-  "cmax": 0.48
+  "cmax": 1.5
  },
  {
   "layout": 218,
   "route": "B",
   "default": [
-   1.846,
+   2.446,
    -2.402
   ],
   "obs": [
-   1.846,
+   2.446,
    -2.402
   ],
   "src": [
@@ -39,13 +39,13 @@
    -1.14
   ],
   "dst": [
-   2.25,
+   3.25,
    -3.24
   ],
-  "gap_left": 0.68,
-  "gap_right": 1.38,
+  "gap_left": 1.4,
+  "gap_right": 2.56,
   "start_inside": false,
-  "cmax": 0.36
+  "cmax": 1.54
  },
  {
   "layout": 218,
@@ -66,105 +66,105 @@
    0.77,
    -4.32
   ],
-  "gap_left": 1.52,
+  "gap_left": 2.52,
   "gap_right": 0.38,
   "start_inside": false,
-  "cmax": 0.5
+  "cmax": 1.5
  },
  {
   "layout": 218,
   "route": "D",
   "default": [
-   1.528,
-   -3.42
+   1.778,
+   -3.457
   ],
   "obs": [
-   1.528,
-   -3.42
+   1.778,
+   -3.457
   ],
   "src": [
-   2.25,
+   3.25,
    -3.24
   ],
   "dst": [
    0.8,
    -3.6
   ],
-  "gap_left": 1.42,
+  "gap_left": 3.16,
   "gap_right": 2.66,
   "start_inside": false,
-  "cmax": 1.64
+  "cmax": 2.14
  },
  {
   "layout": 218,
   "route": "E",
   "default": [
-   1.265,
-   -4.44
+   1.904,
+   -4.94
   ],
   "obs": [
-   1.265,
-   -4.44
+   1.904,
+   -4.94
   ],
   "src": [
    0.77,
    -4.32
   ],
   "dst": [
-   1.76,
+   2.66,
    -6.04
   ],
-  "gap_left": 1.38,
-  "gap_right": 0.78,
+  "gap_left": 2.3,
+  "gap_right": 2.18,
   "start_inside": false,
-  "cmax": 0.36
+  "cmax": 1.28
  },
  {
   "layout": 218,
   "route": "F",
   "default": [
-   1.897,
-   -2.723
+   2.635,
+   -3.314
   ],
   "obs": [
-   1.897,
-   -2.723
+   2.635,
+   -3.314
   ],
   "src": [
-   2.25,
+   3.25,
    -3.24
   ],
   "dst": [
-   1.48,
-   -2.1
+   1.89,
+   -3.4
   ],
-  "gap_left": 1.58,
-  "gap_right": 0.68,
+  "gap_left": 3.3,
+  "gap_right": 2.74,
   "start_inside": false,
-  "cmax": 0.56
+  "cmax": 2.28
  },
  {
   "layout": 218,
   "route": "G",
   "default": [
-   1.508,
+   2.108,
    -2.386
   ],
   "obs": [
-   1.054,
-   -1.857
+   2.108,
+   -2.386
   ],
   "src": [
    0.4,
    -1.1
   ],
   "dst": [
-   2.25,
+   3.25,
    -3.24
   ],
-  "gap_left": 1.84,
-  "gap_right": 1.02,
+  "gap_left": 2.24,
+  "gap_right": 2.52,
   "start_inside": false,
-  "cmax": 0.82
+  "cmax": 1.5
  }
 ]

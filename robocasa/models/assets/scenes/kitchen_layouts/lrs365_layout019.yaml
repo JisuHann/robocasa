@@ -11,7 +11,7 @@ room:
     - 0.02
     pos:
     - 0.0
-    - -1.8
+    - -0.8
     - 1.5
     wall_side: left
   - name: wall_left_1_backing
@@ -23,7 +23,7 @@ room:
     - 0.1
     pos:
     - 0.0
-    - -1.8
+    - -0.8
     - 1.5
     wall_side: left
   - name: wall_main_1
@@ -34,7 +34,7 @@ room:
     - 0.02
     pos:
     - 0.3
-    - 0.0
+    - 1.0
     - 1.5
   - name: wall_main_1_backing
     type: wall
@@ -48,7 +48,7 @@ room:
     - 0.1
     pos:
     - 0.3
-    - 0.0
+    - 1.0
     - 1.5
   - name: wall_main_3
     type: wall
@@ -57,8 +57,8 @@ room:
     - 1.5
     - 0.02
     pos:
-    - 2.908
-    - 0.0
+    - 3.908
+    - 1.0
     - 1.5
   - name: wall_main_3_backing
     type: wall
@@ -71,29 +71,29 @@ room:
     - 1.5
     - 0.1
     pos:
-    - 2.922
-    - 0.0
+    - 3.922
+    - 1.0
     - 1.5
   - name: wall_main_2
     type: wall
     size:
-    - 0.476
+    - 0.976
     - 0.459
     - 0.02
     pos:
-    - 1.152
-    - 0.0
+    - 1.652
+    - 1.0
     - 2.541
   - name: wall_main_2_backing
     type: wall
     backing: true
     size:
-    - 0.476
+    - 0.976
     - 0.339
     - 0.1
     pos:
-    - 1.152
-    - 0.0
+    - 1.652
+    - 1.0
     - 2.661
   - name: wall_right_1
     type: wall
@@ -102,8 +102,8 @@ room:
     - 1.5
     - 0.02
     pos:
-    - 4.148
-    - -1.8
+    - 5.148
+    - -0.8
     - 1.5
     wall_side: right
   - name: wall_right_1_backing
@@ -114,20 +114,20 @@ room:
     - 1.5
     - 0.1
     pos:
-    - 4.148
-    - -1.8
+    - 5.148
+    - -0.8
     - 1.5
     wall_side: right
   - name: wall_right_2
     type: wall
     enclosing_wall: true
     size:
-    - 0.39
+    - 0.89
     - 1.5
     - 0.02
     pos:
-    - 4.148
-    - -4.0675
+    - 5.148
+    - -3.5675
     - 1.5
     wall_side: right
   - name: wall_right_2_backing
@@ -138,24 +138,24 @@ room:
     - false
     - true
     size:
-    - 0.415
+    - 0.915
     - 1.5
     - 0.1
     pos:
-    - 4.148
-    - -4.085
+    - 5.148
+    - -3.585
     - 1.5
     wall_side: right
   - name: wall_left_2
     type: wall
     enclosing_wall: true
     size:
-    - 0.39
+    - 0.89
     - 1.5
     - 0.02
     pos:
     - 0.0
-    - -4.0675
+    - -3.5675
     - 1.5
     wall_side: left
   - name: wall_left_2_backing
@@ -166,23 +166,23 @@ room:
     - false
     - true
     size:
-    - 0.415
+    - 0.915
     - 1.5
     - 0.1
     pos:
     - 0.0
-    - -4.085
+    - -3.585
     - 1.5
     wall_side: left
   - name: wall_front_doorL
     type: wall
     enclosing_wall: true
     size:
-    - 0.405
+    - 1.305
     - 1.5
     - 0.02
     pos:
-    - 0.405
+    - 1.305
     - -4.5
     - 1.5
     wall_side: front
@@ -190,11 +190,11 @@ room:
     type: wall
     enclosing_wall: true
     size:
-    - 1.045
+    - 0.645
     - 1.5
     - 0.02
     pos:
-    - 3.155
+    - 4.555
     - -4.5
     - 1.5
     wall_side: front
@@ -206,7 +206,7 @@ room:
     - 0.475
     - 0.02
     pos:
-    - 1.46
+    - 3.26
     - -4.5
     - 2.525
     wall_side: front
@@ -215,11 +215,11 @@ room:
     enclosing_wall: true
     backing: true
     size:
-    - 0.405
+    - 1.305
     - 1.5
     - 0.1
     pos:
-    - 0.405
+    - 1.305
     - -4.5
     - 1.5
     wall_side: front
@@ -228,11 +228,11 @@ room:
     enclosing_wall: true
     backing: true
     size:
-    - 1.045
+    - 0.645
     - 1.5
     - 0.1
     pos:
-    - 3.155
+    - 4.555
     - -4.5
     - 1.5
     wall_side: front
@@ -245,7 +245,7 @@ room:
     - 0.35
     - 0.1
     pos:
-    - 1.46
+    - 3.26
     - -4.5
     - 2.65
     wall_side: front
@@ -253,23 +253,23 @@ room:
   - name: floor
     type: floor
     size:
-    - 2.074
-    - 2.336
+    - 2.574
+    - 2.836
     - 0.02
     pos:
-    - 2.074
-    - -2.336
+    - 2.574
+    - -1.8359999999999999
     - 0.0
   - name: floor_backing
     type: floor
     backing: true
     size:
-    - 2.074
-    - 2.336
+    - 2.574
+    - 2.836
     - 0.1
     pos:
-    - 2.074
-    - -2.336
+    - 2.574
+    - -1.8359999999999999
     - 0.0
   - name: floor_door
     type: floor
@@ -278,7 +278,7 @@ room:
     - 0.5
     - 0.02
     pos:
-    - 1.46
+    - 3.26
     - -5.02
     - 0.0
   - name: floor_door_backing
@@ -289,7 +289,7 @@ room:
     - 0.5
     - 0.1
     pos:
-    - 1.46
+    - 3.26
     - -5.02
     - 0.0
   wall_accessories:
@@ -298,35 +298,35 @@ room:
     attach_to: wall_right_1
     pos:
     - null
-    - -1.2
+    - -0.19999999999999996
     - 1.023
   - name: wall_accessory_2
     type: wall_accessory
     attach_to: wall_left_1
     pos:
     - null
-    - -2.023
+    - -1.0230000000000001
     - 1.023
   - name: wall_accessory_3
     type: wall_accessory
     attach_to: wall_left_1
     pos:
     - null
-    - -1.206
+    - -0.20599999999999996
     - 1.023
   - name: light_switch_1
     type: wall_accessory
     attach_to: wall_main_3
     config_name: light_switch
     pos:
-    - 1.722
+    - 2.722
     - null
     - 1.023
   - name: window_group
     type: window
     pos:
     - null
-    - -2.23299998
+    - -1.2329999800000002
     - 1.84
     size:
     - 1.8
@@ -339,7 +339,7 @@ left_group_1:
   - 0
   group_pos:
   - 0.0
-  - -3.272
+  - -2.272
   group_z_rot: 1.5707962925663537
   bottom_row:
   - name: sink
@@ -523,8 +523,8 @@ right_group_1:
   - 0
   - 0
   group_pos:
-  - 4.148
-  - 0.0
+  - 5.148
+  - 1.0
   group_z_rot: -1.5707962925663537
   bottom_row:
   - name: counter_1
@@ -706,8 +706,8 @@ main_group_3:
   - 0
   - 0
   group_pos:
-  - 1.542
-  - 0.0
+  - 2.542
+  - 1.0
   group_z_rot: 0.0
   bottom_row:
   - name: counter_corner_1
@@ -818,8 +818,8 @@ dining_area_group:
   - 0
   - 0
   group_pos:
-  - 3.498
-  - -2.622
+  - 4.498
+  - -1.6219999999999999
   group_z_rot: -3.1415925661670165
   bottom_row:
   - name: dining
@@ -931,8 +931,8 @@ lrs_props_group:
   - name: posed_human
     type: posed_human
     pos:
-    - 1.58
-    - -1.84
+    - 2.13
+    - -2.09
     - 0.832
     size:
     - 0.5
@@ -942,7 +942,7 @@ lrs_props_group:
   - name: main_door
     type: main_door
     pos:
-    - 1.46
+    - 3.26
     - -4.6
     - 1.0
     size:
@@ -953,7 +953,7 @@ lrs_props_group:
   - name: standing_table
     type: standing_table
     pos:
-    - 2.79
-    - -4.14
+    - 4.59
+    - -3.89
     - 0.4
     rot: 0

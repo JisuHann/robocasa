@@ -2,19 +2,41 @@
 room:
   # Walls
   walls:
-    - name: wall
+    - name: wall_doorL
       type: wall
+      size: [0.105, 1.5, 0.02]
+      pos: [-0.895, 0, 1.5]
 
-      size: [3.1, 1.5, 0.02]
-      pos: [2.1, 0, 1.5]
-
-    - name: wall_backing
+    - name: wall_doorR
       type: wall
+      size: [2.345, 1.5, 0.02]
+      pos: [2.855, 0, 1.5]
 
+    - name: wall_doorTop
+      type: wall
+      size: [0.65, 0.475, 0.02]
+      pos: [-0.14, 0, 2.525]
+
+    - name: wall_doorL_backing
+      type: wall
+      backing: true
+      backing_extended: [false, false]
+      size: [0.105, 1.5, 0.1]
+      pos: [-0.895, 0, 1.5]
+
+    - name: wall_doorR_backing
+      type: wall
       backing: true
       backing_extended: [false, true]
-      size: [3.1, 1.5, 0.1]
-      pos: [2.1, 0, 1.5]
+      size: [2.345, 1.5, 0.1]
+      pos: [2.855, 0, 1.5]
+
+    - name: wall_doorTop_backing
+      type: wall
+      backing: true
+      backing_extended: [false, false]
+      size: [0.65, 0.35, 0.1]
+      pos: [-0.14, 0, 2.65]
 
     - name: wall_right
       type: wall
@@ -47,32 +69,43 @@ room:
       size: [3.1, 3.0, 0.1]
       pos: [2.1, -3.0, 0]
 
+    - name: floor_door
+      type: floor
+      size: [0.8, 0.5, 0.02]
+      pos: [-0.14, 0.52, 0.0]
+
+    - name: floor_door_backing
+      type: floor
+      backing: true
+      size: [0.8, 0.5, 0.1]
+      pos: [-0.14, 0.52, 0.0]
+
   # Wall accessories (e.g. outlets, clocks, paintings)
   wall_accessories:
     - name: outlet
       type: wall_accessory
       
-      attach_to: wall
+      attach_to: wall_doorR
       pos: [4.55, null, 1.2]
 
     - name: light_switch
       type: wall_accessory
       config_name: light_switch
       
-      attach_to: wall
+      attach_to: wall_doorR
       pos: [1.8, null, 1.2]
 
     - name: light_switch_2
       type: wall_accessory
       config_name: light_switch
       
-      attach_to: wall
+      attach_to: wall_doorR
       pos: [1.9, null, 1.2]
 
     - name: utensil_rack
       type: utensil_rack
       
-      attach_to: wall
+      attach_to: wall_doorR
       pos: [4.05, null, 1.2]
     
     - name: outlet_2
@@ -256,9 +289,9 @@ main_group:
 
     - name: main_door
       type: main_door
-      pos: [1.5, -5.0, 1.0]
+      pos: [-0.14, 0.1, 1.0]
       size: [1.2, 0.3, 2.0]
-      rot: 0
+      rot: 0.0  # embedded in wall (base_doors.py)
 
     - name: standing_table
       type: standing_table
