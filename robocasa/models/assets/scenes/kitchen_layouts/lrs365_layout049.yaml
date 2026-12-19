@@ -889,25 +889,12 @@ front_group_1:
     type: counter
     pos:
     - 2.0044
-    - -0.8457
+    - -0.592
     - 0.460001
     size:
     - 4.008624
-    - 0.677222
+    - 1.184
     - 0.920009
-  - name: counter_5
-    type: counter
-    base_opening:
-    - false
-    - true
-    pos:
-    - 2.0043
-    - -0.2901
-    - 0.591655
-    size:
-    - 4.008618
-    - 0.580711
-    - 1.1833
   bottom_row_cabinets_3:
   - name: stack_12
     type: stack
@@ -1015,12 +1002,12 @@ front_group_1:
     type: box
     size:
     - 3.946055
-    - 0.214299
-    - 1.153304
+    - 0.5
+    - 0.89
     pos:
     - 2.0356
-    - -0.4
-    - 0.576655
+    - -0.25
+    - 0.445
   - name: cube_11
     type: box
     size:
@@ -1098,7 +1085,7 @@ main_group:
   - name: posed_human
     type: posed_human
     pos:
-    - 5.0
+    - 5.35
     - -3.98
     - 0.832
     size:

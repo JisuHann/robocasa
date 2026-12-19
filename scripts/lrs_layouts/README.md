@@ -76,3 +76,15 @@ Group `-9` = layouts with headroom ≥ 1.0 m on all routes.
 - New obstacle offsets: 222 D, 244 A, 244 D. Min headroom over all routes of all
   20 layouts is still >= 1.02 m. `print_groups.py` dumps a layout's group entries.
 - Top views with fixture labels for all 20 layouts: `docs/lrs_extended_layouts/labeled/`.
+
+## Round 3 (2026-12-19)
+
+- 219, 236 bigger: `STRETCH2` grows the room after the `edits2.py` moves (219: +0.8 m in x and
+  y at the widest fixture-free strips; 236: +0.8 m in y). 236's left run spans the whole room
+  in x, so its x growth went into the first stretch instead (1.0 -> 1.8 m at x = 2.15).
+  Pinned door / human / table points are mapped through `STRETCH2` (`pin_xy`).
+- 246: bottom bar of the L counter 0.7 m shorter at its right end (~1.2 m passage to the
+  door along the right wall); coffee machine pinned where it was.
+- 249: the two islands (counter + raised bar) merged into one 1.18 m deep counter; human
+  0.35 m higher (~0.75 m off the top wall).
+- 219 E obstacle offset re-tuned; min headroom over all routes of all 20 layouts >= 1.02 m.

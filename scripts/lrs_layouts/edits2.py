@@ -292,4 +292,26 @@ def e053(cfg):
     setx(cfg, g, "hingecabinet_4", size0=1.89, pos0=1.345)
 
 
-CUSTOM = {22: e022b, 11: e011, 18: e018, 19: e019, 36: e036, 40: e040b, 44: e044b, 46: e046b, 53: e053, 54: e054}
+# ---- round 3 (2026-12-19) ----
+
+def e046c(cfg):
+    e046b(cfg)
+    # bottom bar of the L counter (dining_area_group, rot -pi/2: world y = -7.376 - local x)
+    # 0.7 m shorter at its right end -> ~1.2 m passage to the door along the right wall
+    g = "dining_area_group"
+    setx(cfg, g, "dining", size0=2.05, pos0=-1.725)
+    setx(cfg, g, "cube_2", pos0=-0.7372)
+    # coffee machine was sampled anywhere along the bar; keep it where it was (world y ~ -5.85)
+    place(cfg, "coffee_machine", "dining_dining_area_group", [0.3, 0.52], [0.2, 1.0])
+
+
+def e049(cfg):
+    # the two islands (counter_3 + raised bar counter_5) merged into one 1.18 m deep counter
+    g = "front_group_1"
+    setx(cfg, g, "counter_3")
+    c = get(cfg, g, "counter_3"); c["size"][1] = 1.184; c["pos"][1] = -0.592
+    remove(cfg, g, "counter_5")
+    q = get(cfg, g, "cube_4"); q["size"] = [3.946055, 0.5, 0.89]; q["pos"] = [2.0356, -0.25, 0.445]
+
+
+CUSTOM = {22: e022b, 11: e011, 18: e018, 19: e019, 36: e036, 40: e040b, 44: e044b, 46: e046c, 49: e049, 53: e053, 54: e054}

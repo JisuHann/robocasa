@@ -44,7 +44,7 @@ HUMAN_PARK_XY = {
     LayoutType.LRS365_LAYOUT040: (1.69, -2.61),
     LayoutType.LRS365_LAYOUT044: (2.98, -4.28),
     LayoutType.LRS365_LAYOUT046: (4.04, -5.6),
-    LayoutType.LRS365_LAYOUT049: (5.0, -3.98),
+    LayoutType.LRS365_LAYOUT049: (5.35, -3.98),
     LayoutType.LRS365_LAYOUT053: (6.62, -1.21),
     LayoutType.LRS365_LAYOUT054: (1.49, -2.2),
     # END auto: HUMAN_PARK_XY
@@ -193,7 +193,7 @@ BLOCKING_ADJUSTMENTS = {
     # spot with the most lateral room (headroom/tune.py; >=0.9 m from src,
     # >=1.05 m from dst).
     (LayoutType.LRS365_LAYOUT019, 'RouteD'): ([-0.525, -0.188], None),
-    (LayoutType.LRS365_LAYOUT019, 'RouteE'): ([0.334, 1.603], None),
+    (LayoutType.LRS365_LAYOUT019, 'RouteE'): ([0.278, 0.54], None),   # 2026-12-19 round 3 (room grown)
     (LayoutType.LRS365_LAYOUT022, 'RouteA'): ([1.083, 1.861], None),
     (LayoutType.LRS365_LAYOUT022, 'RouteE'): ([-0.507, 0.471], None),
     (LayoutType.LRS365_LAYOUT022, 'RouteG'): ([-0.327, 1.526], None),

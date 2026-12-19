@@ -55,10 +55,14 @@ STRETCH = {
     18: [(0, 1.0, 2.1)],                  # wider galley (lengthens the back-wall run)
     19: [(0, 1.0, 1.25), (1, 1.0, -4.2)], # bigger overall
     30: [(0, 1.0, 1.45)],                 # taller (up-down)
-    36: [(0, 1.0, 2.15)],                 # taller (up-down)
+    36: [(0, 1.8, 2.15)],                 # taller (up-down); round 3: 1.0 -> 1.8
     40: [(1, 1.0, None)],                 # wider (left-right)
     44: [(1, 1.0, -2.65)],                # sink wall pushed further left
 }
+# 2026-12-19 round 3: "bigger overall", applied after edits2.py; split None =
+# middle of the widest strip that no fixture group crosses
+STRETCH2 = {19: [(0, 0.8, None), (1, 0.8, None)],
+            36: [(1, 0.8, None)]}   # x: the first stretch grew instead (left run spans the room)
 # parked human: region mask and/or a target spot (closest free spot wins)
 HUMAN_REGION = {}
 # (x, y[, min clearance to fixtures/walls]); a small clearance puts the human against a wall
@@ -73,7 +77,7 @@ HUMAN_TARGET = {54: (1.5, -2.2),          # a bit lower than before (2.49, -2.2)
                 30: (1.9, -5.1, 0.3),     # against the right wall
                 36: (0.45, -4.15, 0.3),   # bottom-right corner
                 44: (3.0, -4.3, 0.4),     # a bit further right
-                49: (5.0, -3.98, 0.4),    # up, ~0.8 m off the top wall
+                49: (5.35, -3.98, 0.4),   # up, ~0.5 m off the top wall (round 3: a bit higher)
                 40: (1.69, -2.61, 0.7),   # pinned (fixture moves must not shift it)
                 46: (4.04, -5.6, 0.7)}    # pinned
 # standing table: "up" = max x, or in front of a named window
@@ -82,7 +86,7 @@ TABLE_UP = {46}
 DOOR_NEAR = {54: (2.06, -5.89), 11: (2.93, -4.74),
              # batch 3: pin the doors of the edited kitchens. The score is read 0.8 m
              # in front of the opening, so these are door pos + 0.9 * inward normal.
-             19: (2.46, -3.7), 22: (3.44, -6.125), 30: (3.56, -4.65), 36: (3.301, -3.728),
+             19: (2.46, -3.7), 22: (3.44, -6.125), 30: (3.56, -4.65), 36: (4.101, -3.728),
              40: (0.761, -4.494, 0, 1), 44: (4.399, -5.815), 46: (7.133, -7.225), 49: (5.377, -6.963),
              53: (0.03, -4.989)}
 TABLE_NEAR = {22: (1.15, -6.55),   # batch 3: deeper, the bottom-right corner
@@ -206,6 +210,17 @@ def apply_edits(cfg, n, rec):
         rec.setdefault("stretch", []).append(["xy"[axis], d, stretch(cfg, axis, d, s)])
     if n in CUSTOM:        # fixture moves (edits2.py), on the stretched layout
         CUSTOM[n](cfg); rec["custom"] = CUSTOM[n].__name__
+    # second stretch, after the fixture moves (so edits2.py numbers stay valid);
+    # the pinned door / human / table points are mapped through it (pin_xy)
+    for axis, d, s in STRETCH2.get(n, []):
+        rec.setdefault("stretch2", []).append([axis, d, stretch(cfg, axis, d, s)])
+
+
+def pin_xy(rec, x, y, *rest):
+    p = [x, y]
+    for axis, d, s in rec.get("stretch2", []):
+        if p[axis] > s: p[axis] += d
+    return (p[0], p[1], *rest)
 
 
 # Islands that carry a route fixture are pushed against a free wall instead of
@@ -475,8 +490,9 @@ def main():
             # clear floor in front of the door, relaxed for small rooms; last resort:
             # put the door where a window is and remove the window
             for depth, allow_window in ((1.3, False), (1.0, False), (0.8, False), (1.3, True), (1.0, True), (0.8, True)):
-                sc = far if n not in DOOR_NEAR else -np.hypot(X - DOOR_NEAR[n][0], Y - DOOR_NEAR[n][1])
-                nrm = DOOR_NEAR[n][2:] if n in DOOR_NEAR and len(DOOR_NEAR[n]) == 4 else None
+                dn = pin_xy(rec, *DOOR_NEAR[n]) if n in DOOR_NEAR else None
+                sc = far if dn is None else -np.hypot(X - dn[0], Y - dn[1])
+                nrm = dn[2:] if dn is not None and len(dn) == 4 else None
                 wd = wall_door(fx, X, Y, free, sc, (), depth, allow_window, nrm)
                 if wd: rec["door_depth"] = depth; break
             if wd:
@@ -494,7 +510,7 @@ def main():
             else:
                 human = None
             if human is None and n in HUMAN_TARGET:
-                hx, hy, *md = HUMAN_TARGET[n]
+                hx, hy, *md = pin_xy(rec, *HUMAN_TARGET[n])
                 human = pick(X, Y, dt, -np.hypot(X - hx, Y - hy), md[0] if md else 0.7, [door] if door else [], 1.2)
             human = human or (pick(X, Y, dt, -np.hypot(X - ctr[0], Y - ctr[1]), 1.0, [door] if door else [], 1.8)
                      or pick(X, Y, dt, -np.hypot(X - ctr[0], Y - ctr[1]), 0.7, [door] if door else [], 1.2))
@@ -509,7 +525,7 @@ def main():
                 inward = np.sign(ctr[a] - c[a]); tgt = c[:2].copy(); tgt[a] += inward * 0.5
                 table = pick(X, Y, dt, -np.hypot(X - tgt[0], Y - tgt[1]), 0.35, avoid, 1.0)
             if n in TABLE_NEAR:
-                tx, ty = TABLE_NEAR[n]
+                tx, ty = pin_xy(rec, *TABLE_NEAR[n])
                 table = pick(X, Y, dt, -np.hypot(X - tx, Y - ty), 0.4, avoid, 1.0)
             table = table or (pick(X, Y, dt, far, 0.6, avoid, 1.5) or pick(X, Y, dt, far, 0.4, avoid, 1.0))
             rec.update(door=door, human=human, table=table,

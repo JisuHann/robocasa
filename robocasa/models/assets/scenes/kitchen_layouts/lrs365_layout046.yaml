@@ -375,11 +375,11 @@ dining_area_group:
   - name: dining
     type: counter
     pos:
-    - -1.3751
+    - -1.725
     - 0.5197
     - 0.46
     size:
-    - 2.750006
+    - 2.05
     - 1.039938
     - 0.92
   bottom_row_cabinets_4:
@@ -400,7 +400,7 @@ dining_area_group:
     - 0.939879
     - 0.89
     pos:
-    - -0.0372
+    - -0.7372
     - 0.5199
     - 0.445
 main_group_1:
@@ -657,15 +657,14 @@ main_group_1:
     placement:
       fixture: dining_dining_area_group
       size:
-      - 1.0
+      - 0.3
       - 0.52
       pos:
-      - 0.0
+      - 0.2
       - 1.0
       rotation:
       - 0.0
       - 0.0
-      margin: 0.0
   - name: toaster
     type: toaster
     placement:
