@@ -439,7 +439,7 @@ main_group_1:
     percentages:
     - 1
     pos:
-    - 1.4107
+    - 5.907
     - -0.3998
     - 0.2
     size:
@@ -504,16 +504,6 @@ main_group_1:
     - oven_cabinet
     - microwave_housing
   top_row_1:
-  - name: hingecabinet_01
-    type: hinge_cabinet
-    pos:
-    - 5.8837
-    - -0.1991
-    - 1.84
-    size:
-    - 0.847341
-    - 0.400006
-    - 0.92
   - name: singlecabinet_1
     type: single_cabinet
     pos:
@@ -540,15 +530,25 @@ main_group_1:
     orientation: right
     panel_config:
       handle_vpos: bottom
+  - name: hingecabinet_00
+    type: hinge_cabinet
+    size:
+    - 0.8
+    - 0.4
+    - 0.92
+    pos:
+    - 1.4107
+    - -0.1995
+    - 1.84
   bottom_row_1:
   - name: counter_2
     type: counter
     pos:
-    - 5.71
+    - 5.307
     - -0.3241
     - 0.46
     size:
-    - 1.2
+    - 0.4
     - 0.65
     - 0.92
   - name: counter_1
@@ -586,6 +586,16 @@ main_group_1:
     - 0
     - 0
     - 0.75
+  - name: counter_0
+    type: counter
+    size:
+    - 0.8
+    - 0.65
+    - 0.92
+    pos:
+    - 1.4107
+    - -0.3245
+    - 0.46
   bottom_row_cabinets_1:
   - name: stack_01
     type: stack
@@ -625,26 +635,22 @@ main_group_1:
     - 0.35
     - 0.35
     configs: none
-  - name: stack_03
+  - name: stack_00
     type: stack
-    pos:
-    - 5.9101
-    - -0.299
-    - 0.47
-    size:
-    - 0.794626
-    - 0.6
-    - 0.84
     levels:
     - hinge_cabinet
     - drawer
     percentages:
-    - 0.7
-    - 0.3
-    configs:
-      hinge_cabinet:
-        panel_config:
-          handle_vpos: top
+    - 0.75
+    - 0.25
+    size:
+    - 0.8
+    - 0.6
+    - 0.84
+    pos:
+    - 1.4107
+    - -0.2995
+    - 0.47
   counter_accessories:
   - name: coffee_machine
     type: coffee_machine
@@ -663,18 +669,16 @@ main_group_1:
   - name: toaster
     type: toaster
     placement:
-      fixture: counter_2_main_group_1
-      sample_region_kwargs:
-        ref: stack_03
+      fixture: counter_0_main_group_1
       size:
-      - 1.0
-      - 0.4
+      - 0.5
+      - 0.5
       pos:
-      - null
+      - 0.0
       - 1.0
       rotation:
-      - 0
-      - 0
+      - 0.0
+      - 0.0
   - name: toaster_oven
     type: toaster_oven
     enable: true
@@ -691,20 +695,17 @@ main_group_1:
       - 0
   - name: electric_kettle
     type: electric_kettle
-    enable: false
     placement:
-      fixture: counter_2_main_group_1
-      sample_region_kwargs:
-        ref: stack_1
+      fixture: counter_1_main_group_1
       size:
-      - 0.8
-      - 0.3
+      - 0.4
+      - 0.5
       pos:
-      - ref
-      - -0.75
+      - 1.0
+      - 1.0
       rotation:
-      - -1.0
-      - 0.1
+      - 0.0
+      - 0.0
 front_group_1:
   group_origin:
   - 0

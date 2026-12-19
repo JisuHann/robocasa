@@ -902,8 +902,8 @@ lrs_props_group:
   - name: standing_table
     type: standing_table
     pos:
-    - 3.54
-    - -3.34
+    - 0.98
+    - -0.39
     - 0.4
     rot: 0
 main_group:
@@ -918,8 +918,8 @@ main_group:
   - name: posed_human
     type: posed_human
     pos:
-    - 1.98
-    - -2.49
+    - 0.43
+    - -4.14
     - 0.832
     size:
     - 0.5

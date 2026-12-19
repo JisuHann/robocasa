@@ -94,8 +94,8 @@
    -4.6
   ],
   "human": [
-   2.13,
-   -2.14
+   0.43,
+   -4.24
   ],
   "table": [
    4.59,
@@ -112,7 +112,7 @@
    "room.floor_accessories"
   ],
   "moved": [],
-  "custom": "e022",
+  "custom": "e022b",
   "missing": [],
   "door_depth": 1.3,
   "door_inward": [
@@ -128,8 +128,8 @@
    -0.39
   ],
   "table": [
-   2.08,
-   -6.34
+   1.14,
+   -6.54
   ],
   "free_area": 21.4,
   "max_dt": 1.03,
@@ -160,8 +160,8 @@
    -5.55
   ],
   "human": [
-   2.19,
-   -2.62
+   1.89,
+   -5.12
   ],
   "table": [
    2.79,
@@ -226,12 +226,12 @@
    -4.628
   ],
   "human": [
-   1.98,
-   -2.49
+   0.43,
+   -4.14
   ],
   "table": [
-   3.54,
-   -3.34
+   0.98,
+   -0.39
   ],
   "free_area": 14.6,
   "max_dt": 1.41,
@@ -249,7 +249,7 @@
     -5.034
    ]
   ],
-  "custom": "e040",
+  "custom": "e040b",
   "missing": [],
   "door_depth": 1.3,
   "door_inward": [
@@ -268,7 +268,7 @@
    0.59,
    -1.56
   ],
-  "free_area": 18.2,
+  "free_area": 17.3,
   "max_dt": 1.6,
   "door_wall": "wall_front",
   "ok": true
@@ -287,7 +287,7 @@
     -2.65
    ]
   ],
-  "custom": "e044",
+  "custom": "e044b",
   "missing": [],
   "door_depth": 1.3,
   "door_inward": [
@@ -300,14 +300,14 @@
   ],
   "human": [
    2.98,
-   -3.68
+   -4.28
   ],
   "table": [
    0.58,
    -6.03
   ],
-  "free_area": 28.1,
-  "max_dt": 1.95,
+  "free_area": 26.7,
+  "max_dt": 1.7,
   "door_wall": "wall_front",
   "ok": true
  },
@@ -317,7 +317,7 @@
    "room.floor_accessories"
   ],
   "moved": [],
-  "custom": "e046",
+  "custom": "e046b",
   "missing": [],
   "door_depth": 1.3,
   "door_inward": [
@@ -359,7 +359,7 @@
    -7.863
   ],
   "human": [
-   3.0,
+   5.0,
    -3.98
   ],
   "table": [
@@ -377,6 +377,7 @@
    "room.floor_accessories"
   ],
   "moved": [],
+  "custom": "e053",
   "missing": [],
   "door_depth": 1.3,
   "door_inward": [
@@ -392,11 +393,11 @@
    -1.21
   ],
   "table": [
-   0.67,
-   -5.06
+   -0.28,
+   -0.46
   ],
-  "free_area": 33.0,
-  "max_dt": 1.4,
+  "free_area": 32.4,
+  "max_dt": 1.35,
   "door_wall": "wall_left_1",
   "ok": true
  },

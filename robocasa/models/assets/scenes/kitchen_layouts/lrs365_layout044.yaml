@@ -625,11 +625,11 @@ left_group_1:
   - name: counter_1
     type: counter
     pos:
-    - -0.0375
+    - -0.4375
     - -0.3249
     - 0.46
     size:
-    - 1.905
+    - 1.105
     - 0.650008
     - 0.92
   - name: stove
@@ -638,9 +638,10 @@ left_group_1:
     - 0.76
     - 0.66
     - 0.915
-    align_to: counter_1
-    side: right
-    alignment: top_back
+    pos:
+    - 0.495
+    - -0.33
+    - 0.4575
   - name: microwave
     type: microwave
     size:
@@ -671,22 +672,32 @@ left_group_1:
   - name: counter_2
     type: counter
     pos:
-    - 1.9789
+    - 1.579
     - -0.3246
     - 0.46
     size:
-    - 0.607445
+    - 1.408
     - 0.650008
     - 0.92
+  - name: counter_corner
+    type: counter
+    size:
+    - 0.702
+    - 0.65
+    - 0.92
+    pos:
+    - -1.339
+    - -0.325
+    - 0.46
   top_row:
   - name: singlecabinet_1
     type: single_cabinet
     pos:
-    - 0.6347
+    - 1.2795
     - -0.1998
     - 1.84
     size:
-    - 0.520836
+    - 0.789
     - 0.4
     - 0.92
     orientation: left
@@ -695,11 +706,11 @@ left_group_1:
   - name: hingecabinet_0
     type: hinge_cabinet
     size:
-    - 1.364
+    - 1.095
     - 0.4
     - 0.92
     pos:
-    - -0.308
+    - -0.4425
     - -0.2
     - 1.84
   - name: hingecabinet_1
@@ -721,7 +732,7 @@ left_group_1:
     - 0.4
     - 0.92
     pos:
-    - 0.9051
+    - 0.105
     - -0.1997
     - 1.84
   - name: cube_4
@@ -731,18 +742,18 @@ left_group_1:
     - 0.4
     - 0.92
     pos:
-    - 1.6839
+    - 0.88
     - -0.1995
     - 1.84
   bottom_row_cabinets:
   - name: stack_1
     type: stack
     pos:
-    - 0.6942
+    - 1.275
     - -0.2998
     - 0.47
     size:
-    - 0.442005
+    - 0.8
     - 0.6
     - 0.84
     levels:
@@ -812,11 +823,11 @@ left_group_1:
     - 0.25
     - 0.25
     size:
-    - 0.6815
+    - 0.323
     - 0.6
     - 0.84
     pos:
-    - 0.1322500000000001
+    - -0.0465
     - -0.3
     - 0.47
   - name: cube_2
@@ -829,13 +840,23 @@ left_group_1:
     - 2.2649
     - -0.2997
     - 0.445
+  - name: cube_c
+    type: box
+    size:
+    - 0.702
+    - 0.6
+    - 0.89
+    pos:
+    - -1.339
+    - -0.3
+    - 0.445
   counter_accessories:
   - name: coffee_machine
     type: coffee_machine
     placement:
-      fixture: counter_1_left_group_1
+      fixture: counter_n_notch_group
       size:
-      - 0.25
+      - 0.3
       - 0.52
       pos:
       - -1.0
@@ -857,6 +878,60 @@ left_group_1:
       rotation:
       - 0
       - 0
+notch_group:
+  group_origin:
+  - 0
+  - 0
+  group_pos:
+  - 0.0
+  - -2.972
+  group_z_rot: 0.0
+  bottom_row:
+  - name: counter_n
+    type: counter
+    size:
+    - 1.707
+    - 0.65
+    - 0.92
+    pos:
+    - 0.8835
+    - -0.325
+    - 0.46
+  bottom_row_cabinets:
+  - name: stack_n1
+    type: stack
+    levels:
+    - hinge_cabinet
+    - drawer
+    percentages:
+    - 0.75
+    - 0.25
+    size:
+    - 0.8535
+    - 0.6
+    - 0.84
+    pos:
+    - 0.4567
+    - -0.3
+    - 0.47
+  - name: stack_n2
+    type: stack
+    levels:
+    - drawer
+    - drawer
+    - drawer
+    percentages:
+    - 0.33
+    - 0.33
+    - 0.34
+    size:
+    - 0.8535
+    - 0.6
+    - 0.84
+    pos:
+    - 1.3103
+    - -0.3
+    - 0.47
 lrs_props_group:
   group_origin:
   - 0
@@ -897,7 +972,7 @@ main_group:
     type: posed_human
     pos:
     - 2.98
-    - -3.68
+    - -4.28
     - 0.832
     size:
     - 0.5

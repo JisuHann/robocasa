@@ -523,6 +523,15 @@ right_group_1:
     align_to: counter_1
     side: right
     alignment: top_back
+  - name: counter_t
+    type: counter
+    size:
+    - 1.655
+    - 0.65
+    - 0.92
+    align_to: counter_s
+    side: right
+    alignment: top_back
   - name: microwave
     type: microwave
     size:
@@ -574,6 +583,16 @@ right_group_1:
     panel_config:
       handle_hpos: right
       handle_vpos: bottom
+  - name: hingecabinet_t
+    type: hinge_cabinet
+    size:
+    - 1.655
+    - 0.4
+    - 0.92
+    pos:
+    - 4.6725
+    - -0.2
+    - 1.84
   bottom_row_cabinets:
   - name: box_1
     type: box
@@ -672,6 +691,38 @@ right_group_1:
     - 0.6
     - 0.84
     align_to: box_2
+    side: right
+    alignment: top_back
+  - name: stack_t1
+    type: stack
+    levels:
+    - hinge_cabinet
+    - drawer
+    percentages:
+    - 0.75
+    - 0.25
+    size:
+    - 0.8275
+    - 0.6
+    - 0.84
+    align_to: stack_s
+    side: right
+    alignment: top_back
+  - name: stack_t2
+    type: stack
+    levels:
+    - drawer
+    - drawer
+    - drawer
+    percentages:
+    - 0.33
+    - 0.33
+    - 0.34
+    size:
+    - 0.8275
+    - 0.6
+    - 0.84
+    align_to: stack_t1
     side: right
     alignment: top_back
   counter_accessories:
@@ -780,7 +831,7 @@ right_group_1:
     - - 0
       - 0.02
     pos:
-    - 4.2894
+    - 5.945
     - -0.3913
     - 0.9
   - name: hingecabinet_1

@@ -706,18 +706,16 @@ left_group:
   - name: coffee_machine
     type: coffee_machine
     placement:
-      fixture: counter_0_left_group
-      sample_region_kwargs:
-        ref: cab_2_left_group
+      fixture: dining_dining_area_group_2
       size:
-      - 1.0
-      - 0.52
+      - 0.4
+      - 0.45
       pos:
-      - -1.0
       - 0.0
+      - -1.0
       rotation:
-      - 0
-      - 0
+      - 0.0
+      - 0.0
   - name: paper_towel
     type: paper_towel
     placement:
@@ -1165,7 +1163,7 @@ lrs_props_group:
   - name: standing_table
     type: standing_table
     pos:
-    - 2.08
-    - -6.34
+    - 1.14
+    - -6.54
     - 0.4
     rot: 0

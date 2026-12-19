@@ -195,9 +195,6 @@ def e046(cfg):
         cfg[g]["group_pos"][1] -= 0.5
 
 
-def e053(cfg):
-    pass
-
 
 def e054(cfg):
     # stove 0.6 m up (+x); main_group_1 local x = world x - 5.726
@@ -213,4 +210,86 @@ def e054(cfg):
     place(cfg, "coffee_machine", "island_island_group_1", [0.25, 0.45], [1.0, -1.0])
 
 
-CUSTOM = {22: e022, 11: e011, 18: e018, 19: e019, 36: e036, 40: e040, 44: e044, 46: e046, 54: e054}
+# ---- batch 3 (2026-12-19, second round of requests) ----
+
+def e022b(cfg):
+    e022(cfg)
+    # coffee machine onto the right island (dining_area_group_2, rot pi: front = world +y)
+    place(cfg, "coffee_machine", "dining_dining_area_group_2", [0.4, 0.45], [0.0, -1.0])
+
+
+def e040b(cfg):
+    e040(cfg)
+    # fridge to the top-right corner (right_group_1: world y = 1.0 - local x),
+    # the counter run extended to meet it
+    g = "right_group_1"
+    cfg[g]["wall_stack"][1]["pos"][0] = 5.945          # housing: world y [-5.39, -4.50]
+    gap0, gap1 = 3.845, 5.945 - 0.445                  # end of counter_s .. housing edge
+    w = round(gap1 - gap0, 4)
+    insert_after(cfg, g, "counter_s", dict(name="counter_t", type="counter", size=[w, 0.65, 0.92],
+                                           align_to="counter_s", side="right", alignment="top_back"))
+    insert_after(cfg, g, "stack_s", stack("stack_t1", w / 2, align_to="stack_s", side="right", alignment="top_back"))
+    insert_after(cfg, g, "stack_t1", stack("stack_t2", w / 2, levels=("drawer",) * 3, pct=(0.33, 0.33, 0.34),
+                                            align_to="stack_t1", side="right", alignment="top_back"))
+    cfg[g]["top_row"].append(dict(name="hingecabinet_t", type="hinge_cabinet", size=[w, 0.4, 0.92],
+                                  pos=[round((gap0 + gap1) / 2, 4), -0.2, 1.84]))
+
+
+def e044b(cfg):
+    e044(cfg)
+    g = "left_group_1"           # world x = 1.737 - local y, world y = -1.932 + local x
+    # stove 0.8 m further right (-y = local -x): local [0.115, 0.875]
+    s0, s1 = 0.115, 0.875
+    setx(cfg, g, "counter_1", size0=s0 + 0.99, pos0=(s0 - 0.99) / 2)
+    get(cfg, g, "stove").pop("align_to"); get(cfg, g, "stove").pop("side"); get(cfg, g, "stove").pop("alignment")
+    get(cfg, g, "stove")["pos"] = [round((s0 + s1) / 2, 4), -0.33, 0.4575]
+    setx(cfg, g, "counter_2", size0=2.283 - s1, pos0=(2.283 + s1) / 2)
+    setx(cfg, g, "stack_0b", size0=s0 + 0.208, pos0=(s0 - 0.208) / 2)
+    setx(cfg, g, "stack_1", size0=1.675 - s1, pos0=(1.675 + s1) / 2)
+    setx(cfg, g, "hingecabinet_0", size0=s0 - 0.01 + 0.99, pos0=(s0 - 0.01 - 0.99) / 2)
+    setx(cfg, g, "singlecabinet_1", size0=1.674 - (s1 + 0.01), pos0=(1.674 + s1 + 0.01) / 2)
+    setx(cfg, g, "cube_3", pos0=s0 - 0.01)
+    setx(cfg, g, "cube_4", pos0=s1 + 0.005)
+    # corner piece past the bend, then a run along the bend wall (y = -2.972) down to
+    # the bottom wall (x = 0): an L-shaped counter; coffee machine at its far end
+    rows, _ = entry(cfg, g, "counter_1")
+    rows.append(dict(name="counter_corner", type="counter", size=[0.702, 0.65, 0.92], pos=[-1.339, -0.325, 0.46]))
+    cfg[g]["bottom_row_cabinets"].append(dict(name="cube_c", type="box", size=[0.702, 0.6, 0.89], pos=[-1.339, -0.3, 0.445]))
+    a, b = 0.03, 1.737
+    cfg["notch_group"] = dict(group_origin=[0, 0], group_pos=[0.0, -2.972], group_z_rot=0.0,
+        bottom_row=[dict(name="counter_n", type="counter", size=[round(b - a, 4), 0.65, 0.92],
+                         pos=[round((a + b) / 2, 4), -0.325, 0.46])],
+        bottom_row_cabinets=[stack("stack_n1", (b - a) / 2, pos=[round(a + (b - a) / 4, 4), -0.3, 0.47]),
+                             stack("stack_n2", (b - a) / 2, levels=("drawer",) * 3, pct=(0.33, 0.33, 0.34),
+                                   pos=[round(a + 3 * (b - a) / 4, 4), -0.3, 0.47])])
+    place(cfg, "coffee_machine", "counter_n_notch_group", [0.3, 0.52], [-1.0, 1.0])
+
+
+def e046b(cfg):
+    e046(cfg)
+    g = "main_group_1"           # world x ~ local x
+    # microwave/oven tall stack to the top-left corner (x [5.51, 6.31]) -> route G moves
+    get(cfg, g, "bottom")["pos"][0] = 5.907
+    remove(cfg, g, "stack_03"); remove(cfg, g, "hingecabinet_01")
+    setx(cfg, g, "counter_2", size0=0.4, pos0=5.307)
+    # its old slot (x [1.01, 1.81]) becomes a counter with a cabinet stack
+    cfg[g]["bottom_row_1"].append(dict(name="counter_0", type="counter", size=[0.8, 0.65, 0.92], pos=[1.4107, -0.3245, 0.46]))
+    cfg[g]["bottom_row_cabinets_1"].append(stack("stack_00", 0.8, pos=[1.4107, -0.2995, 0.47]))
+    cfg[g]["top_row_1"].append(dict(name="hingecabinet_00", type="hinge_cabinet", size=[0.8, 0.4, 0.92], pos=[1.4107, -0.1995, 1.84]))
+    # the toaster / kettle sat on counter_2 (now 0.4 m) referenced to the removed stack_03
+    place(cfg, "toaster", "counter_0_main_group_1", [0.5, 0.5], [0.0, 1.0])
+    place(cfg, "electric_kettle", "counter_1_main_group_1", [0.4, 0.5], [1.0, 1.0])
+
+
+def e053(cfg):
+    # fridge down the right wall to x [1.0, 1.89], below the wall opening (x 1.96..3.46);
+    # front_group_1 is rotated by pi: world x = 5.76 - local x
+    g = "front_group_1"
+    cfg[g]["wall_stack_3"][1]["pos"][0] = round(5.76 - 1.445, 4)
+    # the counter by the old fridge slot now runs down to the opening (world x [3.47, 5.11])
+    setx(cfg, g, "counter_3", size0=1.64, pos0=1.47)
+    setx(cfg, g, "stack_9", size0=1.64, pos0=1.47)
+    setx(cfg, g, "hingecabinet_4", size0=1.89, pos0=1.345)
+
+
+CUSTOM = {22: e022b, 11: e011, 18: e018, 19: e019, 36: e036, 40: e040b, 44: e044b, 46: e046b, 53: e053, 54: e054}

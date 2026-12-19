@@ -67,12 +67,30 @@ HUMAN_TARGET = {54: (1.5, -2.2),          # a bit lower than before (2.49, -2.2)
                 18: (3.2, -0.9, 0.4),     # top-left corner
                 22: (1.1, -0.4, 0.35),    # left, against the wall
                 31: (5.1, -0.45, 0.4),    # top-left corner
-                53: (6.6, -1.2, 0.45)}    # the top-left alcove
+                53: (6.6, -1.2, 0.45),    # the top-left alcove
+                # batch 3 (2026-12-19)
+                19: (0.45, -4.25, 0.3),   # bottom-right corner
+                30: (1.9, -5.1, 0.3),     # against the right wall
+                36: (0.45, -4.15, 0.3),   # bottom-right corner
+                44: (3.0, -4.3, 0.4),     # a bit further right
+                49: (5.0, -3.98, 0.4),    # up, ~0.8 m off the top wall
+                40: (1.69, -2.61, 0.7),   # pinned (fixture moves must not shift it)
+                46: (4.04, -5.6, 0.7)}    # pinned
 # standing table: "up" = max x, or in front of a named window
-TABLE_UP = {46, 36}
+TABLE_UP = {46}
 # keep the door / table where they were when a fixture move would shift them
-DOOR_NEAR = {54: (2.06, -5.89), 11: (2.93, -4.74)}
-TABLE_NEAR = {22: (2.08, -6.34), 19: (4.59, -3.89), 11: (4.31, -4.04), 54: (0.59, -5.2)}
+DOOR_NEAR = {54: (2.06, -5.89), 11: (2.93, -4.74),
+             # batch 3: pin the doors of the edited kitchens. The score is read 0.8 m
+             # in front of the opening, so these are door pos + 0.9 * inward normal.
+             19: (2.46, -3.7), 22: (3.44, -6.125), 30: (3.56, -4.65), 36: (3.301, -3.728),
+             40: (0.761, -4.494, 0, 1), 44: (4.399, -5.815), 46: (7.133, -7.225), 49: (5.377, -6.963),
+             53: (0.03, -4.989)}
+TABLE_NEAR = {22: (1.15, -6.55),   # batch 3: deeper, the bottom-right corner
+              19: (4.59, -3.89), 11: (4.31, -4.04), 54: (0.59, -5.2),
+              36: (1.0, 0.3),      # batch 3: bottom-left corner
+              30: (2.79, -0.52), 40: (0.59, -1.56), 44: (0.58, -6.03), 46: (7.44, -4.4),
+              49: (5.55, -6.33),
+              53: (-0.3, -0.45)}   # batch 3: off the moved fridge, bottom-left corner
 TABLE_WINDOW = {30: "window_group_3_room"}   # under the window on the left (y=0) wall
 
 
@@ -303,7 +321,7 @@ def pick(X, Y, dt, score, min_dt, avoid=(), avoid_r=1.5):
     return [round(float(X[i]), 2), round(float(Y[i]), 2)]
 
 
-def wall_door(fx, X, Y, free, far, acc_spans=(), depth=1.3, allow_window=False):
+def wall_door(fx, X, Y, free, far, acc_spans=(), depth=1.3, allow_window=False, normal=None):
     """Door embedded in a floor-level wall: the 1.2 m opening must have 1.3 m of
     free floor in front of it and no fixture (window, cabinet, ...) in its 2 m
     tall slot. Picks the slot farthest from the appliances. Returns
@@ -320,6 +338,7 @@ def wall_door(fx, X, Y, free, far, acc_spans=(), depth=1.3, allow_window=False):
         ext = (w["hi"] - w["lo"])[:2]
         a = int(np.argmin(ext)); b = 1 - a
         for sgn in (1, -1):
+            if normal is not None and (normal[a] != sgn or normal[b] != 0): continue
             face = w["hi"][a] if sgn > 0 else w["lo"][a]
             for t in np.arange(w["lo"][b] + 0.7, w["hi"][b] - 0.7 + 1e-9, 0.1):
                 ok = True
@@ -457,7 +476,8 @@ def main():
             # put the door where a window is and remove the window
             for depth, allow_window in ((1.3, False), (1.0, False), (0.8, False), (1.3, True), (1.0, True), (0.8, True)):
                 sc = far if n not in DOOR_NEAR else -np.hypot(X - DOOR_NEAR[n][0], Y - DOOR_NEAR[n][1])
-                wd = wall_door(fx, X, Y, free, sc, (), depth, allow_window)
+                nrm = DOOR_NEAR[n][2:] if n in DOOR_NEAR and len(DOOR_NEAR[n]) == 4 else None
+                wd = wall_door(fx, X, Y, free, sc, (), depth, allow_window, nrm)
                 if wd: rec["door_depth"] = depth; break
             if wd:
                 *wd, wins = wd

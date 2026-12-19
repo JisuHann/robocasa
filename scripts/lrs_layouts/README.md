@@ -54,3 +54,25 @@ Group `-9` = layouts with headroom ≥ 1.0 m on all routes.
 - After re-tuning, every route of all 20 layouts has >= 1.0 m lateral room at the
   blocking obstacle (>= 0.8 m clearance is reachable); `preview_labeled.py`
   overlays fixture class names on the top view.
+
+## Fixture moves, round 2 (2026-12-19)
+
+- Parked human: 219 / 236 bottom-right corner, 230 against the right wall,
+  244 0.6 m further right, 249 up (~0.8 m off the top wall).
+- 222: coffee machine on the right island; standing table to the bottom-right corner.
+- 236: standing table to the bottom-left corner.
+- 240: fridge to the top-right corner, the top-wall run extended to meet it.
+- 244: stove 0.8 m further right; the bottom counter continues past the bend as an
+  L (corner piece + `notch_group` run along the bend wall down to the bottom wall),
+  coffee machine at its far end.
+- 246: microwave/oven tall stack to the top-left corner (route G source moves);
+  its old slot is a counter + cabinet stack.
+- 253: fridge down the right wall below the wall opening; the counter by its old
+  slot runs down to the opening; standing table moved off the fridge front.
+- `DOOR_NEAR` entries are the point 0.9 m inside the door (the score is read in
+  front of the opening); an optional `(x, y, nx, ny)` form also fixes the wall
+  normal. Doors / tables / humans of the edited kitchens are pinned so that only
+  the requested items move.
+- New obstacle offsets: 222 D, 244 A, 244 D. Min headroom over all routes of all
+  20 layouts is still >= 1.02 m. `print_groups.py` dumps a layout's group entries.
+- Top views with fixture labels for all 20 layouts: `docs/lrs_extended_layouts/labeled/`.

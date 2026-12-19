@@ -123,25 +123,25 @@
   "layout": 249,
   "route": "F",
   "default": [
-   3.56,
-   -3.481
+   5.111,
+   -3.238
   ],
   "obs": [
-   3.56,
-   -3.481
+   5.111,
+   -3.238
   ],
   "src": [
    5.31,
    -1.92
   ],
   "dst": [
-   3.0,
+   5.0,
    -3.98
   ],
-  "gap_left": 3.42,
-  "gap_right": 3.24,
+  "gap_left": 1.02,
+  "gap_right": 5.56,
   "start_inside": false,
-  "cmax": 2.4
+  "cmax": 4.54
  },
  {
   "layout": 249,

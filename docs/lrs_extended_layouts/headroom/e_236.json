@@ -67,7 +67,7 @@
    -1.43
   ],
   "gap_left": 2.16,
-  "gap_right": 1.02,
+  "gap_right": 1.74,
   "start_inside": false,
   "cmax": 1.14
  },
@@ -91,9 +91,9 @@
    -0.15
   ],
   "gap_left": 0.72,
-  "gap_right": 2.66,
+  "gap_right": 4.24,
   "start_inside": false,
-  "cmax": 1.64
+  "cmax": 3.22
  },
  {
   "layout": 236,
@@ -123,25 +123,25 @@
   "layout": 236,
   "route": "F",
   "default": [
-   1.463,
-   -1.947
+   0.525,
+   -3.396
   ],
   "obs": [
-   1.463,
-   -1.947
+   0.525,
+   -3.396
   ],
   "src": [
    0.8,
    -1.25
   ],
   "dst": [
-   1.98,
-   -2.49
+   0.43,
+   -4.14
   ],
-  "gap_left": 2.64,
-  "gap_right": 1.2,
+  "gap_left": 3.52,
+  "gap_right": 0.58,
   "start_inside": false,
-  "cmax": 1.62
+  "cmax": 2.5
  },
  {
   "layout": 236,

@@ -906,11 +906,11 @@ front_group_1:
   - name: hingecabinet_4
     type: hinge_cabinet
     pos:
-    - 0.8251
+    - 1.345
     - -0.1999
     - 1.84
     size:
-    - 0.84995
+    - 1.89
     - 0.4
     - 0.92
     panel_config:
@@ -919,22 +919,22 @@ front_group_1:
   - name: counter_3
     type: counter
     pos:
-    - 0.9501
+    - 1.47
     - -0.325
     - 0.46
     size:
-    - 0.600007
+    - 1.64
     - 0.65
     - 0.92
   bottom_row_cabinets_3:
   - name: stack_9
     type: stack
     pos:
-    - 0.95
+    - 1.47
     - -0.3
     - 0.47
     size:
-    - 0.600007
+    - 1.64
     - 0.6
     - 0.84
     levels:
@@ -977,7 +977,7 @@ front_group_1:
     - - 0
       - 0.02
     pos:
-    - 1.6951
+    - 4.315
     - -0.3897
     - 0.9
   - name: hingecabinet_2
@@ -1031,8 +1031,8 @@ lrs_props_group:
   - name: standing_table
     type: standing_table
     pos:
-    - 0.67
-    - -5.06
+    - -0.28
+    - -0.46
     - 0.4
     rot: 0
 main_group:

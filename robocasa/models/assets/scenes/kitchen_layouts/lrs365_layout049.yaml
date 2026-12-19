@@ -1098,7 +1098,7 @@ main_group:
   - name: posed_human
     type: posed_human
     pos:
-    - 3.0
+    - 5.0
     - -3.98
     - 0.832
     size:
