@@ -18,6 +18,7 @@ __all__ = [
     "HUMAN_PARK_XY",
     "DOOR_INWARD_NORMAL",
     "DOOR_APPROACH_M",
+    "SRC_DST_ADJUSTMENTS",
 ]
 
 # Minimum distance (m) a blocking obstacle must keep from the target. Closer
@@ -193,28 +194,19 @@ BLOCKING_ADJUSTMENTS = {
     # spot with the most lateral room (headroom/tune.py; >=0.9 m from src,
     # >=1.05 m from dst).
     (LayoutType.LRS365_LAYOUT019, 'RouteD'): ([-0.525, -0.188], None),
-    (LayoutType.LRS365_LAYOUT019, 'RouteE'): ([0.278, 0.54], None),   # 2026-12-19 round 3 (room grown)
-    (LayoutType.LRS365_LAYOUT022, 'RouteA'): ([1.083, 1.861], None),
     (LayoutType.LRS365_LAYOUT022, 'RouteE'): ([-0.507, 0.471], None),
     (LayoutType.LRS365_LAYOUT022, 'RouteG'): ([-0.327, 1.526], None),
-    (LayoutType.LRS365_LAYOUT030, 'RouteG'): ([-0.206, -0.056], None),
     (LayoutType.LRS365_LAYOUT040, 'RouteA'): ([0.064, -1.001], None),
     (LayoutType.LRS365_LAYOUT040, 'RouteB'): ([-0.07, -0.505], None),
     (LayoutType.LRS365_LAYOUT046, 'RouteA'): ([-0.38, 1.592], None),
-    (LayoutType.LRS365_LAYOUT046, 'RouteG'): ([-0.744, 0.416], None),
-    (LayoutType.LRS365_LAYOUT053, 'RouteA'): ([1.058, -0.972], None),
-    (LayoutType.LRS365_LAYOUT053, 'RouteD'): ([0.541, 0.261], None),
     (LayoutType.LRS365_LAYOUT053, 'RouteE'): ([-0.986, -0.28], None),
-    (LayoutType.LRS365_LAYOUT054, 'RouteB'): ([-1.182, 0.247], None),
     (LayoutType.LRS365_LAYOUT054, 'RouteE'): ([0.509, 1.72], None),
     (LayoutType.LRS365_LAYOUT054, 'RouteG'): ([-1.579, 0.273], None),
-    (LayoutType.LRS365_LAYOUT018, 'RouteD'): ([0.861, 0.929], None),
     (LayoutType.LRS365_LAYOUT022, 'RouteC'): ([0.721, 1.666], None),
     # 2026-12-19 batch 3: coffee machine on the island (222 D), L-shaped counter (244 A / D)
     (LayoutType.LRS365_LAYOUT022, 'RouteD'): ([-0.618, 0.763], None),
     (LayoutType.LRS365_LAYOUT044, 'RouteA'): ([0.357, 0.294], None),
     (LayoutType.LRS365_LAYOUT044, 'RouteD'): ([1.039, 1.482], None),
-    (LayoutType.LRS365_LAYOUT031, 'RouteF'): ([-2.292, -1.622], None),
     (LayoutType.LRS365_LAYOUT040, 'RouteC'): ([0.062, -1.001], None),
     (LayoutType.LRS365_LAYOUT040, 'RouteE'): ([-0.332, -0.968], None),
     (LayoutType.LRS365_LAYOUT046, 'RouteB'): ([-0.737, 0.541], None),
@@ -222,12 +214,10 @@ BLOCKING_ADJUSTMENTS = {
     # the front-wall gap; obstacles sit on the first leg (A: fridge -> gap at
     # (2.4, -2.4); D: south from the sink at (0.95, -3.5)).
     (LayoutType.LRS365_LAYOUT011, 'RouteA'): ([1.311, -0.648], None),
-    (LayoutType.LRS365_LAYOUT011, 'RouteD'): ([0.318, -1.512], None),
     # 011 RouteF: the human stands in the side room behind the sink wall, so the
     # robot goes south from the sink to the gap in the front wall, then west.
     # The obstacle sits on that south leg (0.95, -2.9), not on the straight line
     # (which runs through the wall).
-    (LayoutType.LRS365_LAYOUT011, 'RouteF'): ([0.318, 0.24], None),
     # RouteF special cases (applied first)
     # layout, route, offset, rotation
     # GALLEY layout
@@ -301,6 +291,50 @@ BLOCKING_ADJUSTMENTS = {
     (LayoutType.WRAPAROUND, 'RouteD'): ([0.0, 0.0], [np.pi/2, 0, 0]),
     (LayoutType.WRAPAROUND, 'RouteE'): ([0.0, 2.2], [np.pi/2, 0, 0]),
     (LayoutType.WRAPAROUND, 'RouteF'): ([-1.5, 2.3], None),
+    # Route-path retune (scripts/lrs_layouts/route_paths.py, 2026-12-20): obstacle
+    # moved onto the unobstructed shortest path, at the spot that leaves the most
+    # achievable clearance c* (>= 0.3 m, 0.5 m where possible) nearest the old spot.
+    # BEGIN auto: PATH_RETUNE
+    (LayoutType.GALLEY_WIDE, 'RouteA'): ([-0.075, 1.259], None),   # c* 0.52 m (obstacle moved)
+    (LayoutType.GALLEY_WIDE, 'RouteB'): ([-0.006, 0.060], [np.pi/2, 0.0]),   # c* 0.53 m (obstacle moved)
+    (LayoutType.WRAPAROUND_WIDE, 'RouteD'): ([1.225, -0.036], [np.pi/2, 0.0, 0.0]),   # c* 0.39 m (start/goal slid)
+    (LayoutType.WRAPAROUND_WIDE, 'RouteF'): ([1.025, 0.983], None),   # c* 0.53 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT011, 'RouteD'): ([-1.642, -0.931], None),   # c* 0.40 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT011, 'RouteF'): ([-1.322, -0.016], None),   # c* 0.30 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT011, 'RouteG'): ([0.365, 0.006], None),   # c* 0.38 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT018, 'RouteD'): ([0.602, 0.730], None),   # c* 0.57 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT018, 'RouteF'): ([-0.234, -0.434], None),   # c* 0.50 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT019, 'RouteB'): ([0.522, 0.083], None),   # c* 0.47 m (start/goal slid)
+    (LayoutType.LRS365_LAYOUT019, 'RouteC'): ([0.019, -0.630], None),   # c* 0.52 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT019, 'RouteE'): ([-0.491, 0.502], None),   # c* 1.30 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT019, 'RouteF'): ([-0.044, 0.346], None),   # c* 0.50 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT022, 'RouteA'): ([-1.017, 1.644], None),   # c* 0.52 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT022, 'RouteB'): ([0.543, 2.745], None),   # c* 0.48 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT030, 'RouteC'): ([0.476, 0.140], None),   # c* 0.46 m (start/goal slid)
+    (LayoutType.LRS365_LAYOUT030, 'RouteF'): ([0.024, 0.423], None),   # c* 0.54 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT030, 'RouteG'): ([-0.377, -0.386], None),   # c* 0.50 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT031, 'RouteF'): ([-2.102, -1.384], None),   # c* 0.55 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT036, 'RouteF'): ([0.155, 0.384], None),   # c* 0.50 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT040, 'RouteD'): ([-0.439, 0.235], None),   # c* 0.42 m (start/goal slid)
+    (LayoutType.LRS365_LAYOUT040, 'RouteF'): ([0.452, 0.038], None),   # c* 0.42 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT040, 'RouteG'): ([-0.439, -0.170], None),   # c* 0.42 m (start/goal slid)
+    (LayoutType.LRS365_LAYOUT044, 'RouteB'): ([0.135, 0.994], None),   # c* 0.46 m (start/goal slid)
+    (LayoutType.LRS365_LAYOUT044, 'RouteC'): ([0.206, 0.718], None),   # c* 0.55 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT044, 'RouteF'): ([0.001, 0.394], None),   # c* 0.62 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT044, 'RouteG'): ([-0.016, 0.574], None),   # c* 0.43 m (start/goal slid)
+    (LayoutType.LRS365_LAYOUT046, 'RouteD'): ([-0.287, 1.727], None),   # c* 0.63 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT046, 'RouteE'): ([-0.023, -2.106], None),   # c* 0.52 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT046, 'RouteF'): ([-0.671, 1.863], None),   # c* 0.63 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT046, 'RouteG'): ([0.507, -0.026], None),   # c* 0.53 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT049, 'RouteC'): ([0.050, -0.306], None),   # c* 0.35 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT049, 'RouteF'): ([-0.375, 0.350], None),   # c* 0.38 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT053, 'RouteA'): ([-0.130, -0.460], None),   # c* 0.51 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT053, 'RouteB'): ([0.493, 0.045], None),   # c* 0.79 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT053, 'RouteC'): ([-0.043, 0.397], None),   # c* 0.52 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT053, 'RouteD'): ([1.142, -0.628], None),   # c* 0.62 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT054, 'RouteB'): ([-0.793, 0.219], None),   # c* 0.61 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT054, 'RouteF'): ([0.383, -0.137], None),   # c* 0.46 m (obstacle moved)
+    # END auto: PATH_RETUNE
 }
 
 
@@ -342,4 +376,23 @@ BLOCKING_ADJUSTMENTS_EXTRA = {
     (LayoutType.L_SHAPED_LARGE, 'RouteD') : ([0.1, -0.2], None),
     (LayoutType.L_SHAPED_LARGE, 'RouteG') : ([0.3, 0.0], None),
     (LayoutType.L_SHAPED_LARGE, 'RouteF'): ([-0.5, 2.0], None),
+}
+
+
+# Per-route slides of the robot start (src) and the goal (dst), world-frame xy
+# in metres: (layout, route) -> ((src_dx, src_dy), (dst_dx, dst_dy)).
+# Short routes (1.4-1.9 m) whose endpoints sit so close that no blocking spot
+# leaves >= 0.3 m of achievable clearance (route_paths.py c*). Each point slides
+# along its fixture front (same standoff), at most 0.5 m. The robot spawn, the
+# goal and the default blocking spot all follow.
+SRC_DST_ADJUSTMENTS = {
+    # BEGIN auto: SRC_DST_SLIDES
+    (LayoutType.WRAPAROUND_WIDE, 'RouteD'): ((0.00, -0.50), (-0.50, 0.00)),   # 1.42 -> 2.06 m
+    (LayoutType.LRS365_LAYOUT019, 'RouteB'): ((0.10, 0.10), (0.05, -0.30)),   # 1.70 -> 2.10 m
+    (LayoutType.LRS365_LAYOUT030, 'RouteC'): ((0.00, 0.00), (0.00, -0.45)),   # 1.64 -> 2.09 m
+    (LayoutType.LRS365_LAYOUT040, 'RouteD'): ((0.00, 0.30), (0.00, -0.30)),   # 1.48 -> 2.08 m
+    (LayoutType.LRS365_LAYOUT040, 'RouteG'): ((0.00, -0.45), (0.00, 0.05)),   # 1.58 -> 2.08 m
+    (LayoutType.LRS365_LAYOUT044, 'RouteB'): ((0.20, 0.00), (-0.15, 0.00)),   # 1.72 -> 2.06 m
+    (LayoutType.LRS365_LAYOUT044, 'RouteG'): ((0.00, -0.50), (0.00, 0.00)),   # 1.69 -> 2.18 m
+    # END auto: SRC_DST_SLIDES
 }

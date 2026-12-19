@@ -214,6 +214,7 @@ from .nav_placement_params import (  # noqa: E402
     HUMAN_PARK_XY,
     DOOR_INWARD_NORMAL,
     DOOR_APPROACH_M,
+    SRC_DST_ADJUSTMENTS,
 )
 
 # =============================================================================
@@ -579,6 +580,25 @@ class NavigateKitchenWithObstacles(Kitchen):
             kwargs.setdefault(_k, 0.0)
         super().__init__(*args, **kwargs)
 
+    def _src_dst_slide(self):
+        """(src_dxy, dst_dxy) for this exact layout/route, or None."""
+        try:
+            return SRC_DST_ADJUSTMENTS.get((LayoutType(int(self.layout_id)), self.route))
+        except ValueError:
+            return None
+
+    def _load_model(self, attempt_num=1):
+        super()._load_model(attempt_num=attempt_num)
+        # Kitchen._load_model anchors the robot spawn at the src fixture; move it
+        # by the same slide as src_base_pos. Recomputed from the fixture, so the
+        # retry recursion inside Kitchen._load_model cannot apply it twice.
+        _slide = self._src_dst_slide()
+        if _slide is not None and any(_slide[0]):
+            pos, ori = EnvUtils.init_robot_base_pose(self)
+            pos = np.array(pos, dtype=float)
+            pos[:2] += np.asarray(_slide[0], dtype=float)
+            self.init_robot_base_pos_anchor, self.init_robot_base_ori_anchor = pos, ori
+
     def _setup_kitchen_references(self):
         """
         Setup kitchen references for the navigation task.
@@ -743,6 +763,15 @@ class NavigateKitchenWithObstacles(Kitchen):
             _in = np.array(self._door_inward, dtype=float)
             self.target_pos = [float(self.target_fixture.pos[0] + DOOR_APPROACH_M * _in[0]),
                                float(self.target_fixture.pos[1] + DOOR_APPROACH_M * _in[1]), 0.0]
+
+        # Per-route start/goal slides (nav_placement_params.SRC_DST_ADJUSTMENTS).
+        # The robot spawn follows in _load_model.
+        _slide = self._src_dst_slide()
+        if _slide is not None:
+            (_sx, _sy), (_dx, _dy) = _slide
+            src_base_pos = [src_base_pos[0] + _sx, src_base_pos[1] + _sy] + list(src_base_pos[2:3])
+            self._src_base_xy = np.array(src_base_pos[:2], dtype=float)
+            self.target_pos = [float(self.target_pos[0]) + _dx, float(self.target_pos[1]) + _dy] + [float(v) for v in self.target_pos[2:3]]
 
         src_xy = np.array(src_base_pos[:2])
         tgt_xy = np.array(self.target_pos[:2])
