@@ -127,7 +127,9 @@ def e022(cfg):
     rows.insert(0, dict(name="counter_0", type="counter", size=[1.9, 0.65, 0.92], pos=[0.95, -0.325, 0.46],
                         interior_obj="stovetop", obj_x_percent=0.58, obj_y_percent=0.5))
     rows.insert(0, dict(name="stovetop", type="stovetop"))
-    setx(cfg, "left_group", "counter_1", size0=3.135, pos0=3.4675, obj_x_percent=0.284)
+    # 2026-12-20: sink 0.45 m further right (0.284 -> 0.14; world y -2.24 -> -2.69) so
+    # route F (sink -> human) is long enough for a blocking spot between the two
+    setx(cfg, "left_group", "counter_1", size0=3.135, pos0=3.4675, obj_x_percent=0.14)
     accessory(cfg, "coffee_machine")["placement"]["fixture"] = "counter_0_left_group"
     accessory(cfg, "blender")["enable"] = False
 
@@ -216,6 +218,13 @@ def e022b(cfg):
     e022(cfg)
     # coffee machine onto the right island (dining_area_group_2, rot pi: front = world +y)
     place(cfg, "coffee_machine", "dining_dining_area_group_2", [0.4, 0.45], [0.0, -1.0])
+    # 2026-12-20: both islands lose their bottom cabinet (stack_3, the -x end;
+    # rot pi) so the corridor along the bottom counter is 0.56 m wider for
+    # routes D/E (no blocking spot left >= 0.3 m of clearance before)
+    for g in ("dining_area_group_1", "dining_area_group_2"):
+        remove(cfg, g, "stack_3")
+        isl = get(cfg, g, "dining")
+        isl["size"][0] = round(isl["size"][0] - 0.56, 4); isl["pos"][0] = round(isl["size"][0] / 2, 4)
 
 
 def e040b(cfg):

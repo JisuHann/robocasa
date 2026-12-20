@@ -6,6 +6,13 @@
   ],
   "moved": [],
   "custom": "e011",
+  "stretch2": [
+   [
+    1,
+    0.6,
+    -3.4
+   ]
+  ],
   "missing": [],
   "door_depth": 1.3,
   "door_inward": [
@@ -24,8 +31,8 @@
    4.31,
    -4.04
   ],
-  "free_area": 30.3,
-  "max_dt": 1.9,
+  "free_area": 35.0,
+  "max_dt": 1.95,
   "door_wall": "wall_front",
   "ok": true
  },
@@ -143,8 +150,8 @@
    1.14,
    -6.54
   ],
-  "free_area": 21.4,
-  "max_dt": 1.03,
+  "free_area": 22.3,
+  "max_dt": 1.17,
   "door_wall": "wall_front_3",
   "ok": true
  },

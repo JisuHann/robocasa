@@ -62,7 +62,11 @@ STRETCH = {
 # 2026-12-19 round 3: "bigger overall", applied after edits2.py; split None =
 # middle of the widest strip that no fixture group crosses
 STRETCH2 = {19: [(0, 0.8, None), (1, 0.8, None)],
-            36: [(1, 0.8, None)]}   # x: the first stretch grew instead (left run spans the room)
+            36: [(1, 0.8, None)],   # x: the first stretch grew instead (left run spans the room)
+            # 2026-12-20: wider left-right; the split sits between the centre island
+            # (y >= -3.04) and the right wall, so the right-hand corridor (routes D/F)
+            # grows from 1.68 to 2.28 m and the door / table / human band stays put
+            11: [(1, 0.6, -3.4)]}
 # parked human: region mask and/or a target spot (closest free spot wins)
 HUMAN_REGION = {}
 # (x, y[, min clearance to fixtures/walls]); a small clearance puts the human against a wall

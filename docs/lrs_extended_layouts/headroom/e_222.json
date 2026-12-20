@@ -3,11 +3,11 @@
   "layout": 222,
   "route": "A",
   "default": [
-   3.278,
+   3.446,
    -3.765
   ],
   "obs": [
-   2.261,
+   2.429,
    -2.121
   ],
   "src": [
@@ -15,13 +15,13 @@
    -1.12
   ],
   "dst": [
-   3.04,
+   3.32,
    -4.6
   ],
-  "gap_left": 2.88,
-  "gap_right": 1.7,
+  "gap_left": 2.68,
+  "gap_right": 1.84,
   "start_inside": false,
-  "cmax": 1.86
+  "cmax": 1.66
  },
  {
   "layout": 222,
@@ -40,12 +40,12 @@
   ],
   "dst": [
    0.8,
-   -2.24
+   -2.62
   ],
-  "gap_left": 1.68,
-  "gap_right": 0.46,
+  "gap_left": 1.78,
+  "gap_right": 0.48,
   "start_inside": false,
-  "cmax": 0.66
+  "cmax": 0.76
  },
  {
   "layout": 222,
@@ -75,25 +75,25 @@
   "layout": 222,
   "route": "D",
   "default": [
-   2.141,
-   -3.765
+   2.309,
+   -3.81
   ],
   "obs": [
-   1.523,
-   -3.002
+   1.981,
+   -3.459
   ],
   "src": [
    0.8,
-   -2.24
+   -2.62
   ],
   "dst": [
-   3.04,
+   3.32,
    -4.6
   ],
-  "gap_left": 3.18,
-  "gap_right": 1.28,
+  "gap_left": 1.0,
+  "gap_right": 2.0,
   "start_inside": false,
-  "cmax": 2.16
+  "cmax": 0.98
  },
  {
   "layout": 222,
@@ -103,8 +103,8 @@
    -5.426
   ],
   "obs": [
-   1.865,
-   -4.955
+   1.159,
+   -4.941
   ],
   "src": [
    0.77,
@@ -114,34 +114,34 @@
    3.44,
    -6.43
   ],
-  "gap_left": 2.16,
-  "gap_right": 1.6,
+  "gap_left": 2.14,
+  "gap_right": 0.56,
   "start_inside": false,
-  "cmax": 1.14
+  "cmax": 1.12
  },
  {
   "layout": 222,
   "route": "F",
   "default": [
-   0.98,
+   0.987,
    -3.765
   ],
   "obs": [
-   0.98,
-   -3.765
+   0.96,
+   -1.66
   ],
   "src": [
    0.8,
-   -2.24
+   -2.62
   ],
   "dst": [
    1.08,
    -0.39
   ],
-  "gap_left": 0.4,
-  "gap_right": 3.22,
+  "gap_left": 0.38,
+  "gap_right": 4.16,
   "start_inside": false,
-  "cmax": 2.2
+  "cmax": 3.14
  },
  {
   "layout": 222,
@@ -151,8 +151,8 @@
    -3.765
   ],
   "obs": [
-   2.02,
-   -2.239
+   2.082,
+   -2.362
   ],
   "src": [
    4.67,
@@ -160,11 +160,11 @@
   ],
   "dst": [
    0.8,
-   -2.24
+   -2.62
   ],
-  "gap_left": 4.7,
-  "gap_right": 1.64,
+  "gap_left": 4.6,
+  "gap_right": 1.78,
   "start_inside": false,
-  "cmax": 3.68
+  "cmax": 3.58
  }
 ]

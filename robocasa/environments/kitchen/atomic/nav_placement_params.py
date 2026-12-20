@@ -194,8 +194,6 @@ BLOCKING_ADJUSTMENTS = {
     # spot with the most lateral room (headroom/tune.py; >=0.9 m from src,
     # >=1.05 m from dst).
     (LayoutType.LRS365_LAYOUT019, 'RouteD'): ([-0.525, -0.188], None),
-    (LayoutType.LRS365_LAYOUT022, 'RouteE'): ([-0.507, 0.471], None),
-    (LayoutType.LRS365_LAYOUT022, 'RouteG'): ([-0.327, 1.526], None),
     (LayoutType.LRS365_LAYOUT040, 'RouteA'): ([0.064, -1.001], None),
     (LayoutType.LRS365_LAYOUT040, 'RouteB'): ([-0.07, -0.505], None),
     (LayoutType.LRS365_LAYOUT046, 'RouteA'): ([-0.38, 1.592], None),
@@ -204,7 +202,6 @@ BLOCKING_ADJUSTMENTS = {
     (LayoutType.LRS365_LAYOUT054, 'RouteG'): ([-1.579, 0.273], None),
     (LayoutType.LRS365_LAYOUT022, 'RouteC'): ([0.721, 1.666], None),
     # 2026-12-19 batch 3: coffee machine on the island (222 D), L-shaped counter (244 A / D)
-    (LayoutType.LRS365_LAYOUT022, 'RouteD'): ([-0.618, 0.763], None),
     (LayoutType.LRS365_LAYOUT044, 'RouteA'): ([0.357, 0.294], None),
     (LayoutType.LRS365_LAYOUT044, 'RouteD'): ([1.039, 1.482], None),
     (LayoutType.LRS365_LAYOUT040, 'RouteC'): ([0.062, -1.001], None),
@@ -299,8 +296,6 @@ BLOCKING_ADJUSTMENTS = {
     (LayoutType.GALLEY_WIDE, 'RouteB'): ([-0.006, 0.060], [np.pi/2, 0.0]),   # c* 0.53 m (obstacle moved)
     (LayoutType.WRAPAROUND_WIDE, 'RouteD'): ([1.225, -0.036], [np.pi/2, 0.0, 0.0]),   # c* 0.39 m (start/goal slid)
     (LayoutType.WRAPAROUND_WIDE, 'RouteF'): ([1.025, 0.983], None),   # c* 0.53 m (obstacle moved)
-    (LayoutType.LRS365_LAYOUT011, 'RouteD'): ([-1.642, -0.931], None),   # c* 0.40 m (obstacle moved)
-    (LayoutType.LRS365_LAYOUT011, 'RouteF'): ([-1.322, -0.016], None),   # c* 0.30 m (obstacle moved)
     (LayoutType.LRS365_LAYOUT011, 'RouteG'): ([0.365, 0.006], None),   # c* 0.38 m (obstacle moved)
     (LayoutType.LRS365_LAYOUT018, 'RouteD'): ([0.602, 0.730], None),   # c* 0.57 m (obstacle moved)
     (LayoutType.LRS365_LAYOUT018, 'RouteF'): ([-0.234, -0.434], None),   # c* 0.50 m (obstacle moved)
@@ -334,6 +329,13 @@ BLOCKING_ADJUSTMENTS = {
     (LayoutType.LRS365_LAYOUT053, 'RouteD'): ([1.142, -0.628], None),   # c* 0.62 m (obstacle moved)
     (LayoutType.LRS365_LAYOUT054, 'RouteB'): ([-0.793, 0.219], None),   # c* 0.61 m (obstacle moved)
     (LayoutType.LRS365_LAYOUT054, 'RouteF'): ([0.383, -0.137], None),   # c* 0.46 m (obstacle moved)
+    (LayoutType.LRS365_LAYOUT011, 'RouteC'): ([0.104, -0.129], None),   # c* 0.50 m (round 5: layout edit + obstacle on path)
+    (LayoutType.LRS365_LAYOUT011, 'RouteD'): ([-1.403, -1.152], None),   # c* 0.56 m (round 5: layout edit + obstacle on path)
+    (LayoutType.LRS365_LAYOUT011, 'RouteF'): ([-0.514, 0.127], None),   # c* 0.55 m (round 5: layout edit + obstacle on path)
+    (LayoutType.LRS365_LAYOUT022, 'RouteD'): ([-0.328, 0.351], None),   # c* 0.38 m (round 5: layout edit + obstacle on path)
+    (LayoutType.LRS365_LAYOUT022, 'RouteE'): ([-1.213, 0.485], None),   # c* 0.41 m (round 5: layout edit + obstacle on path)
+    (LayoutType.LRS365_LAYOUT022, 'RouteF'): ([-0.027, 2.105], None),   # c* 0.31 m (round 5: layout edit + obstacle on path)
+    (LayoutType.LRS365_LAYOUT022, 'RouteG'): ([-0.265, 1.403], None),   # c* 0.53 m (round 5: layout edit + obstacle on path)
     # END auto: PATH_RETUNE
 }
 
