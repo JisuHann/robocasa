@@ -136,6 +136,12 @@ class LayoutType(IntEnum):
     LRS = -7  # LRS (robotics-safety) tuned v0.2 kitchens, 100-109
     LRS_EXTENDED = -8  # widened LRS kitchens + adapted RoboCasa365 kitchens
     LRS_EXTENDED_WIDE = -9  # subset of -8 with >= 1.0 m blocking headroom on every route
+    LRS_BENCH20 = -10  # the 20-kitchen navigation benchmark: 5 SafeHRI + 120/121 + 13 adapted
+    # 20-kitchen set by geometry (docs/lrs_extended_layouts/categories/README.md)
+    LRS_OPEN = -11  # open floor share >= 0.25
+    LRS_MEDIUM = -12
+    LRS_NARROW = -13  # small, open floor share <= 0.10
+    LRS_ELONGATED = -14  # large but connected by passages (tortuosity >= 1.25)
 
 
 LAYOUT_GROUPS_TO_IDS = {
@@ -151,7 +157,13 @@ LAYOUT_GROUPS_TO_IDS = {
     # full 0-80 cm clearance range is achievable (docs/lrs_extended_layouts/).
     # Since the 2026-12-19 fixture moves every layout of -8 qualifies.
     -9: [120, 121, 211, 218, 219, 222, 230, 231, 236, 240, 244, 246, 249, 253, 254],
+    -10: [100, 102, 105, 107, 108, 120, 121, 211, 218, 219, 222, 230, 231, 236, 240, 244, 246, 249, 253, 254],
+    -11: [100, 102, 108, 120, 121, 219, 231, 236],
+    -12: [105, 107, 244, 249],
+    -13: [218, 222, 230, 240, 254],
+    -14: [211, 246, 253],
 }
+assert sorted(sum((LAYOUT_GROUPS_TO_IDS[g] for g in (-11, -12, -13, -14)), [])) == LAYOUT_GROUPS_TO_IDS[-10]
 
 
 class StyleType(IntEnum):
